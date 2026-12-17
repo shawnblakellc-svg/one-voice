@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Voice prayer line</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6fb,#0f0e24);--card:light-dark(#ffffff,#1b1a3a);--ink:light-dark(#17163a,#f1eefc);--soft:light-dark(#55537a,#b9b5d8);
+--line:light-dark(#e2e0ef,#2e2c55);--deep:#1f1c55;--deep2:#2d2878;--gold:#f4b63f;--gold-ink:light-dark(#8a5a00,#f7c96a);--teal:light-dark(#0e7a6e,#5fd4c2);--danger:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 .4em;font-weight:700}
+h2{font-size:28px}h3{font-size:20px}
+p{margin:.3em 0 .8em}
+a{color:var(--teal)}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{background:var(--deep);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 0;position:relative;overflow:hidden}
+header.top .wrap{display:flex;align-items:center;gap:12px;position:relative;z-index:1;padding-bottom:14px}
+header.top .brand{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.01em}
+header.top .sub{font-size:13px;color:#c9c4f2}
+.hero{background:linear-gradient(180deg,var(--deep) 0%,var(--deep2) 70%,#4a3c8f 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-top:8px;padding-bottom:26px}
+.hero svg.sky{position:absolute;inset:auto 0 0 0;width:100%;height:100%;z-index:0}
+.hero h1{font-size:clamp(32px,8vw,48px);color:#fff}
+.hero p{color:#e6e1ff;max-width:34ch}
+.view{display:none;padding:18px 0 24px}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.card.gold{background:light-dark(#fff6e2,#2a2346);border-color:light-dark(#f2d99b,#5a4a7a)}
+.label{font-size:13px;color:var(--soft);font-weight:600;margin:0 0 4px}
+.big{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;line-height:1.15}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:var(--deep2);color:#fff;font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);color:#241c00}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{min-height:44px;padding:8px 14px;font-size:15px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.5}
+.call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.call:first-of-type{border-top:0}
+.num{font-size:22px;font-weight:700;letter-spacing:.02em}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:light-dark(#e7f6f3,#123b36);color:var(--teal)}
+.pill.live{background:#ffe7a8;color:#5a3d00}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e2483d;margin-right:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.sched{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.sched b{white-space:nowrap}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.daynav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:center}
+.daynav .t{font-weight:700}
+.passage h3{margin-top:18px}
+.chap{margin:0 0 18px}
+.chap h4{font-family:Fraunces,Georgia,serif;font-size:19px;margin:16px 0 6px}
+.chap .sup{font-style:italic;color:var(--soft);font-size:.92em}
+.verses{font-size:var(--rs,18px);line-height:1.7}
+.verses sup{font-size:.62em;color:var(--gold-ink);font-weight:700;margin-right:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+textarea,input[type=text],input[type=number],input[type=time]{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+input[type=number],input[type=time]{min-height:48px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hgrid .label input,.hgrid .label select{margin-top:4px;width:100%}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px}
+.chk input{width:22px;height:22px}
+.chk.big{font-size:17px;border-top:1px solid var(--line)}
+.flag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.flag.green{background:light-dark(#dff5e8,#163a27);color:light-dark(#17663b,#8fe0b2)}
+.flag.yellow{background:light-dark(#fff1c2,#4a3a08);color:light-dark(#6b4d00,#ffd76b)}
+.flag.red{background:light-dark(#ffe0dc,#4a1612);color:light-dark(#a02518,#ff9d90)}
+.hlist{list-style:none;padding:0;margin:10px 0 0}
+.hlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.hlist li:first-child{border-top:0}
+.week7{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.week7 .col{display:flex;align-items:flex-end;height:70px;background:var(--line);border-radius:8px;overflow:hidden}
+.week7 .col i{display:block;width:100%;background:var(--gold)}
+.week7 .v{color:var(--soft);font-size:12px}
+.checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.checks li{display:grid;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.checks li.ok{border-color:var(--teal)}
+.checks li.late{border-color:var(--gold)}
+.dvitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:56px;margin:8px 0 0;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-size:18px;font-weight:700}
+.dvitem .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:17px}
+.dvitem.on{background:var(--deep2);color:#fff;border-color:var(--deep2)}
+.dvitem.on .ck{background:#fff;color:var(--deep2);border-color:#fff}
+body.sabbath .streak{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.fgrid .wd{font-size:13px;font-weight:700;color:var(--soft)}
+.fd{min-height:46px;border-radius:10px;border:2px solid transparent;background:light-dark(#f0eef8,#22204a);color:var(--ink);font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.fd small{font-size:11px;line-height:1}
+.fd.on{background:var(--deep2);color:#fff}
+.fd.today{border-color:var(--gold)}
+.fd.sel{outline:3px solid var(--gold);outline-offset:1px}
+.req{border-top:1px solid var(--line);padding:12px 0}
+.req:first-child{border-top:0}
+.req .d{font-size:13px;color:var(--soft)}
+.req .t{white-space:pre-wrap;overflow-wrap:anywhere}
+.req.done .t{color:var(--soft)}
+.req .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:14px;color:var(--soft)}
+.linkbtn{background:none;border:0;padding:2px 0;color:var(--gold-ink);font-weight:700;text-decoration:underline;font-size:inherit;cursor:pointer}
+.pillar{border-radius:18px;margin:0 0 12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.pillar summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:64px}
+.pillar summary::-webkit-details-marker{display:none}
+.pillar .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1d1700;font-size:18px}
+.pillar .nm{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:700;line-height:1.1}
+.pillar .mn{font-size:14px;color:var(--soft)}
+.pillar .chev{font-size:20px;color:var(--soft);transition:transform .2s}
+.pillar[open] .chev{transform:rotate(90deg)}
+.pillar .body{padding:0 16px 16px}
+.verse{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:6px 0 12px;font-size:17px}
+.verse cite{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--gold-ink);margin-top:4px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.steps li b{color:var(--gold-ink)}
+@media (max-width:420px){.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.ask{background:light-dark(#f1effa,#24224a);border-radius:12px;padding:10px 12px;margin-top:10px}
+#gamebox{min-height:calc(100vh - 230px);height:calc(100vh - 230px)}
+#gamebox a{font-weight:700}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--soft);text-decoration:none;font-size:10.5px;font-weight:600;min-height:60px;text-align:center;line-height:1.1}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--ink)}
+nav.tabs a.on svg{color:var(--gold-ink)}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid2 .card{margin:0}
+body.sabbath .prog{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2d2878"/><path d="M8 26a12 12 0 0 1 24 0" fill="none" stroke="#f4b63f" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="26" r="4.5" fill="#f4b63f"/><path d="M4 26a16 16 0 0 1 32 0" fill="none" stroke="#f4b63f" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><div class="brand">One Voice</div><div class="sub">Prayer line · Make Room</div></div>
+  </div>
+</header>
+
+<main>
+<section class="view" id="v-today">
+  <div class="hero">
+    <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="320" cy="200" r="70" fill="#f4b63f" opacity=".95"/>
+      <circle cx="320" cy="200" r="100" fill="none" stroke="#f4b63f" stroke-opacity=".35" stroke-width="3"/>
+      <circle cx="320" cy="200" r="132" fill="none" stroke="#f4b63f" stroke-opacity=".2" stroke-width="3"/>
+      <circle cx="320" cy="200" r="166" fill="none" stroke="#f4b63f" stroke-opacity=".1" stroke-width="3"/>
+      <circle cx="60" cy="40" r="1.6" fill="#fff"/><circle cx="130" cy="22" r="1.2" fill="#fff"/><circle cx="200" cy="56" r="1.4" fill="#fff" opacity=".7"/><circle cx="30" cy="110" r="1.1" fill="#fff" opacity=".7"/><circle cx="250" cy="18" r="1.2" fill="#fff"/>
+    </svg>
+    <div class="wrap">
+      <p class="label" style="color:#c9c4f2" id="greet">Good morning</p>
+      <h1>Pray together.<br>One voice.</h1>
+      <p id="heroLine">Join the prayer line, read today's Bible passage, and bring your requests to God.</p>
+      <div class="row"><a class="btn gold" href="#pray" id="heroCall">Join the prayer line</a></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:18px">
+    <div class="grid2">
+      <div class="card" id="todayLine"></div>
+      <div class="card" id="todayRead"></div>
+      <div class="card gold" id="todayPillar"></div>
+      <div class="card" id="todayList"></div>
+    </div>
+    <div class="card" id="morning" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="view" id="v-bible"><div class="wrap">
+  <h2>Bible in a year</h2>
+  <p class="note">Genesis to Revelation in 2027, about 4 chapters a day. World English Bible (public domain).</p>
+  <div class="card prog">
+    <div class="row" style="justify-content:space-between"><span class="label" id="progLabel">0 of 365 days read</span><span class="label" id="monthLens"></span></div>
+    <div class="bar"><i id="progBar" style="width:0%"></i></div>
+  </div>
+  <div class="card">
+    <div class="daynav">
+      <button class="btn ghost small" id="prevDay" aria-label="Previous day">‹</button>
+      <div><div class="t" id="dayTitle">Day 1</div><div class="note" id="dayDate"></div></div>
+      <button class="btn ghost small" id="nextDay" aria-label="Next day">›</button>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost small" id="goToday">Go to today</button></div>
+  </div>
+  <div class="tools" style="margin:0 0 6px">
+    <span class="label" style="margin:0">Text size</span>
+    <button class="btn ghost small" id="sizeDown" aria-label="Smaller text">A−</button>
+    <button class="btn ghost small" id="sizeUp" aria-label="Bigger text">A+</button>
+  </div>
+  <div class="passage" id="passage"></div>
+  <button class="btn gold wide" id="markRead">Mark day as read</button>
+  <div class="card" id="reflBox" style="margin-top:14px">
+    <label class="label" for="refl" id="reflLabel">My reflection (optional)</label>
+    <textarea id="refl" maxlength="4000" placeholder="What did God show you today?"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn small ghost" id="reflSave">Save reflection</button></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Read any chapter</h3>
+    <div class="row"><select id="pickBook" aria-label="Book"></select><select id="pickChap" aria-label="Chapter"></select><button class="btn small" id="openChap">Open</button></div>
+  </div>
+  <div class="card">
+    <h3>More reading plans</h3>
+    <div id="xplans"></div>
+  </div>
+</div></section>
+
+<section class="view" id="v-pray"><div class="wrap">
+  <h2>Prayer line</h2>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="label" style="margin:0">Call either number. No access code needed.</span><span id="liveTag"></span></div>
+    <div class="call"><div><div class="label">Line 1</div><a class="num" href="tel:+19549001250">954-900-1250</a></div><div class="row"><a class="btn gold" href="tel:+19549001250">Call</a><button class="btn ghost small" data-copy="954-900-1250">Copy</button></div></div>
+    <div class="call"><div><div class="label">Line 2</div><a class="num" href="tel:+12402131079">240-213-1079</a></div><div class="row"><a class="btn gold" href="tel:+12402131079">Call</a><button class="btn ghost small" data-copy="240-213-1079">Copy</button></div></div>
+    <p class="note">If Call doesn't open your phone app, tap Copy and paste the number into your phone.</p>
+    <div class="row" id="waRow" hidden style="margin-top:10px"><a class="btn wide" id="waJoin" href="#" target="_blank" rel="noopener" style="background:#1f8f4e;color:#fff">Join our WhatsApp</a></div>
+  </div>
+  <div class="card">
+    <h3>When we pray</h3>
+    <div class="sched"><b>Every morning</b><span>5:00 to 6:30 AM, with rotating leaders</span><b>Friday evening</b><span>9:00 to 10:00 PM</span></div>
+    <p class="note" style="margin-top:10px">Times are Eastern. We pray for the church, families, leaders and community.</p>
+  </div>
+
+  <h2 style="margin-top:22px">Prayer wall</h2>
+  <p class="note">Share a request with the whole group, and pray for each other.</p>
+  <div class="card" id="wallJoin" hidden>
+    <label class="label" for="wallJoinName">Your name</label>
+    <input id="wallJoinName" maxlength="40" autocomplete="name">
+    <label class="label" for="wallJoinCode" style="margin-top:8px;display:block">Group code</label>
+    <input id="wallJoinCode" maxlength="40" autocomplete="off" autocapitalize="characters">
+    <p class="note">Ask the prayer line leader for the group code.</p>
+    <div class="row" style="margin-top:8px"><button class="btn gold" id="wallJoinBtn">Join the prayer wall</button></div>
+  </div>
+  <div class="card" id="wallForm">
+    <label class="label" for="wallText">Prayer request</label>
+    <textarea id="wallText" maxlength="1000" placeholder="What can we pray with you about?"></textarea>
+    <div class="row" style="margin-top:8px"><select id="wallCat" aria-label="Who is it for?"><option value="personal">Personal</option><option value="family">Family</option><option value="others">Others</option></select><label class="chk"><input type="checkbox" id="wallName" checked> Show my name</label></div>
+    <div class="row" style="margin-top:10px"><button class="btn gold" id="wallPost">Share on the wall</button></div>
+    <p class="note" style="margin-top:10px">Everyone in the group can read the wall. Before you share about someone else, make sure they're okay with it. You can remove your own requests at any time.</p>
+  </div>
+  <p class="note" id="wallStatus">Loading the prayer wall…</p>
+  <div class="card" id="wall"></div>
+  <p class="note"><button class="linkbtn" id="wallLeave">Leave the prayer wall on this phone</button></p>
+
+  <h2 style="margin-top:22px">My prayer list</h2>
+  <div class="card">
+    <label class="label" for="reqText">Prayer request</label>
+    <textarea id="reqText" placeholder="What would you like to pray about?"></textarea>
+    <label class="label" for="reqVerse" style="margin-top:10px">Scripture for this request (optional)</label>
+    <input type="text" id="reqVerse" placeholder="For example, Philippians 4:6">
+    <label class="label" for="reqCat" style="margin-top:10px">Who is it for?</label>
+    <select id="reqCat"><option value="personal">Personal</option><option value="family">Family</option><option value="others">Others</option></select>
+    <div class="row" style="margin-top:12px"><button class="btn gold" id="addReq">Add to my list</button></div>
+    <p class="note" style="margin-top:10px">Your private list stays on this phone. Nobody else can see it.</p>
+  </div>
+  <div class="row" style="margin:0 0 8px"><span class="label" style="margin:0">Show</span><select id="reqFilter" aria-label="Show"><option value="all">All requests</option><option value="personal">Personal</option><option value="family">Family</option><option value="others">Others</option><option value="answered">Answered</option></select></div>
+  <div class="card" id="reqList"></div>
+
+  <h2 style="margin-top:22px">Fasting</h2>
+  <p class="note">Consult your doctor before fasting if you have a health condition or take medication.</p>
+  <div class="card">
+    <div class="daynav"><button class="btn ghost small" id="fPrev" aria-label="Previous month">‹</button><div class="t" id="fMonth"></div><button class="btn ghost small" id="fNext" aria-label="Next month">›</button></div>
+    <div class="fgrid" id="fGrid"></div>
+    <p class="note" style="margin-top:8px">Tap a day to mark it as a fast day. F is Full, P is Partial, D is Daniel, O is Other.</p>
+  </div>
+  <div class="card" id="fPanel" hidden>
+    <h3 id="fPanelT"></h3>
+    <p class="label">Type of fast</p>
+    <div class="row"><label class="chk"><input type="radio" name="ftype" value="full"> Full</label><label class="chk"><input type="radio" name="ftype" value="partial"> Partial</label><label class="chk"><input type="radio" name="ftype" value="daniel"> Daniel</label><label class="chk"><input type="radio" name="ftype" value="other"> Other</label></div>
+    <label class="label" for="fNotes" style="margin-top:8px;display:block">Notes (optional)</label>
+    <textarea id="fNotes" maxlength="2000" placeholder="Prayer focus, how the day went"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="fSave">Mark as fast day</button><button class="btn ghost small" id="fClose">Close</button><button class="btn ghost small" id="fDel" hidden>Remove</button></div>
+  </div>
+  <div class="card">
+    <div id="fSum"></div>
+    <label class="label" for="fIntent" style="margin-top:10px;display:block">Fasting intention or focus for this month</label>
+    <textarea id="fIntent" maxlength="1000"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn small ghost" id="fIntentSave">Save intention</button></div>
+  </div>
+</div></section>
+
+<section class="view" id="v-make-room"><div class="wrap">
+  <h2>Make Room</h2>
+  <p>A weekly rhythm for you and your family, built on seven pillars. Six days we build; one day belongs to God.</p>
+  <h3 style="margin-top:18px">Our weekly rhythm</h3>
+  <div class="card"><p class="label">Every day</p><p style="margin:0">Morning prayer line at 5 AM · today's Bible reading · your 3 priorities</p></div>
+  <div id="week"></div>
+  <h3 style="margin-top:22px">The seven pillars</h3>
+  <p>MAKE ROOM is our approach to becoming spiritually and personally whole.</p>
+  <div class="card gold">
+    <div class="label">How to get there</div>
+    <p style="margin:0">For each pillar we use the same four steps: <b>Deconstruct</b> (look at what is happening), <b>Diagnose</b> (name what needs attention), <b>Develop</b> (make a plan from the Bible) and <b>Deliver</b> (put it into practice).</p>
+  </div>
+  <div id="pillars"></div>
+  <div class="card gold" id="sabbathCard">
+    <h3>The Sabbath: one day belongs</h3>
+    <p><b>Friday is Preparation Day.</b> Finish needed work, cook ahead, lay out clothes and close as many open loops as you can.</p>
+    <p><b>Saturday is the Sabbath.</b> Worship, read Scripture, rest, share a meal and enjoy each other. It is a gift, not another checklist.</p>
+    <div id="sabbathVerses"></div>
+  </div>
+  <div class="card">
+    <p class="label">From Make Room: The Family Operating System</p>
+    <div class="verse">Do not allow the urgent to consume the important. Schedule what matters before the calendar fills itself.<cite>Chapter 1</cite></div>
+    <div class="verse">Six days we build; one day we remember whom the building belongs to.<cite>Chapter 4</cite></div>
+    <div class="verse">Make room for God, grow in the Word, and then make room for somebody else to encounter the Gospel through you.<cite>Chapter 6</cite></div>
+  </div>
+</div></section>
+
+<section class="view" id="v-study"><div class="wrap">
+  <h2>Bible Study</h2>
+  <p class="note">A study manual in nine parts: the eight main areas of Bible teaching, plus the study of angels. Take one area each week. Bible text is the World English Bible.</p>
+  <p class="label" id="studyProg"></p>
+  <details class="pillar" open><summary><span class="n" style="background:var(--gold)">?</span><span><span class="nm">How to study the Bible</span><br><span class="mn">Seven steps for every study</span></span><span class="chev">›</span></summary><div class="body"><ol class="steps" id="howto"></ol></div></details>
+  <div id="studyList"></div>
+</div></section>
+<section class="view" id="v-game"><div class="wrap">
+  <h2>Make Room Run</h2>
+  <p class="note">Run, jump and learn God's Word through the seven pillars.</p>
+  <p><a class="btn" id="gameOpen" href="game.html" target="_blank" rel="noopener">Open the game full screen</a></p>
+  <p class="note" id="gameNote">If the game doesn't start below, tap the button above.</p>
+  <div id="gamebox" title="Make Room Run"><iframe src="game.html" title="Make Room Run" loading="lazy" style="border:0;width:100%;height:100%;border-radius:14px" allow="fullscreen; autoplay"></iframe></div>
+</div></section>
+<section class="view" id="v-health"><div class="wrap">
+  <h2>Health</h2>
+  <p class="note">Everything here stays on this phone only. For tracking only. This app does not give medical advice. Contact your doctor or call 911 for emergencies.</p>
+
+  <div class="card">
+    <h3>Blood pressure</h3>
+    <div class="hgrid">
+      <label class="label">Top number<input type="number" inputmode="numeric" id="hSys" placeholder="120"></label>
+      <label class="label">Bottom number<input type="number" inputmode="numeric" id="hDia" placeholder="80"></label>
+      <label class="label">Pulse (optional)<input type="number" inputmode="numeric" id="hPulse" placeholder="70"></label>
+    </div>
+    <label class="label" style="display:block;margin-top:8px">Notes (optional)<input type="text" id="hBpNote" maxlength="1000"></label>
+    <button class="btn wide" id="hBpSave" style="margin-top:10px">Save blood pressure</button>
+  </div>
+
+  <div class="card">
+    <h3>Blood sugar</h3>
+    <div class="hgrid">
+      <label class="label">Glucose (mg/dL)<input type="number" inputmode="numeric" id="hGlu" placeholder="100"></label>
+      <label class="label">When<select id="hGluWhen"><option value="fasting">Fasting</option><option value="before_meal">Before meal</option><option value="after_meal_2h">2 hours after meal</option><option value="bedtime">Bedtime</option><option value="other">Other</option></select></label>
+    </div>
+    <label class="label" style="display:block;margin-top:8px">Notes (optional)<input type="text" id="hGluNote" maxlength="1000"></label>
+    <button class="btn wide" id="hGluSave" style="margin-top:10px">Save blood sugar</button>
+  </div>
+
+  <div class="card" id="hMedCard">
+    <h3>Medications</h3>
+    <div id="hMedToday"></div>
+    <details style="margin-top:10px"><summary class="label" style="cursor:pointer;font-size:15px">Add a medication</summary>
+      <div class="hgrid" style="margin-top:8px">
+        <label class="label">Name<input type="text" id="hMedName" maxlength="80"></label>
+        <label class="label">Dose (optional)<input type="text" id="hMedDose" maxlength="40" placeholder="10 mg"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><label class="chk"><input type="checkbox" id="hMedAm" checked> Morning</label><label class="chk"><input type="checkbox" id="hMedPm"> Evening</label></div>
+      <button class="btn small" id="hMedAdd" style="margin-top:8px">Add medication</button>
+    </details>
+    <div id="hMedHist"></div>
+  </div>
+
+  <div class="card">
+    <h3>Water today</h3>
+    <p class="big" id="hWaterTotal" style="margin:4px 0"></p>
+    <div class="bar" aria-hidden="true"><i id="hWaterBar"></i></div>
+    <p class="note" id="hWaterLeft" style="margin-top:6px"></p>
+    <div class="row" id="hWaterQuick" style="margin-top:6px"></div>
+    <div class="row" style="margin-top:8px"><input type="number" inputmode="decimal" id="hWaterOther" placeholder="Other oz" style="max-width:140px"><button class="btn small ghost" id="hWaterAdd">Add</button><button class="btn small ghost" id="hWaterUndo" hidden>Undo last</button></div>
+    <p class="label" style="margin-top:14px">Last 7 days</p>
+    <ul class="week7" id="hWater7"></ul>
+    <p class="label" style="margin-top:14px">Today's water plan</p>
+    <p class="note" id="hPlanStatus" style="margin:0 0 6px"></p>
+    <ol class="checks" id="hPlanSteps"></ol>
+    <details style="margin-top:8px"><summary class="label" style="cursor:pointer">Change goal and schedule</summary>
+      <div class="hgrid" style="margin-top:8px">
+        <label class="label">Daily goal (oz)<input type="number" inputmode="numeric" id="hWaterGoal"></label>
+        <label class="label">Wake up<input type="time" id="hWake"></label>
+        <label class="label">Bedtime<input type="time" id="hBed"></label>
+      </div>
+      <button class="btn small" id="hPlanSave" style="margin-top:8px">Save</button>
+      <p class="note">64 oz is 8 cups. Ask your doctor what is right for you, especially with kidney or heart conditions.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Weight and blood oxygen</h3>
+    <div class="grid2">
+      <div><p class="label">Weight</p><p class="big" id="hWtNow">–</p><p class="note" id="hWtChange"></p>
+        <div class="row"><input type="number" inputmode="decimal" id="hWt" placeholder="lb" style="max-width:110px"><button class="btn small" id="hWtSave">Save</button></div></div>
+      <div><p class="label">Blood oxygen</p><p class="big" id="hOxNow">–</p><p class="note" id="hOxStatus"></p>
+        <div class="row"><input type="number" inputmode="numeric" id="hOx" placeholder="%" style="max-width:110px"><button class="btn small" id="hOxSave">Save</button></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Food today</h3>
+    <div class="hgrid">
+      <label class="label">Food or drink<input type="text" id="hFood" maxlength="120"></label>
+      <label class="label">Portion<input type="text" id="hFoodPortion" maxlength="60" placeholder="1 plate"></label>
+      <label class="label">Calories (optional)<input type="number" inputmode="numeric" id="hFoodCal"></label>
+    </div>
+    <button class="btn small" id="hFoodAdd" style="margin-top:8px">Add food</button>
+    <ul class="hlist" id="hFoodList"></ul>
+  </div>
+
+  <div class="card">
+    <h3>My readings</h3>
+    <div class="row"><select id="hHistType" aria-label="Show"><option value="all">All readings</option><option value="bp">Blood pressure</option><option value="glucose">Blood sugar</option></select><button class="btn small ghost" id="hCopy">Copy for my doctor</button></div>
+    <ul class="hlist" id="hHist"></ul>
+  </div>
+
+  <details class="card"><summary class="label" style="cursor:pointer;font-size:15px">Flag levels</summary>
+    <p class="note">Readings turn yellow or red at these levels. Set them with your doctor.</p>
+    <div class="hgrid" id="hTh"></div>
+    <div class="row" style="margin-top:8px"><button class="btn small" id="hThSave">Save levels</button><button class="btn small ghost" id="hThReset">Use the usual levels</button></div>
+  </details>
+</div></section>
+</main>
+
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <a href="#today" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18a9 9 0 0 1 18 0"/><circle cx="12" cy="18" r="3"/><path d="M12 4v3M4.9 8.9l2 2M19.1 8.9l-2 2"/></svg>Today</a>
+  <a href="#bible" data-t="bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Bible</a>
+  <a href="#pray" data-t="pray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Pray</a>
+  <a href="#make-room" data-t="make-room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Make Room</a>
+  <a href="#study" data-t="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10a2 2 0 0 1 2 2v3"/><path d="M4 4v14h7"/><circle cx="16" cy="15" r="4"/><path d="M19 18l3 3"/></svg>Study</a>
+  <a href="#health" data-t="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Health</a>
+  <a href="#game" data-t="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Game</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const META={"books":[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]],"plan":[[[0,1,3]],[[0,4,6]],[[0,7,10]],[[0,11,13]],[[0,14,17]],[[0,18,20]],[[0,21,23]],[[0,24,25]],[[0,26,27]],[[0,28,29]],[[0,30,31]],[[0,32,34]],[[0,35,37]],[[0,38,40]],[[0,41,42]],[[0,43,44]],[[0,45,47]],[[0,48,50]],[[1,1,4]],[[1,5,7]],[[1,8,9]],[[1,10,12]],[[1,13,15]],[[1,16,19]],[[1,20,22]],[[1,23,24]],[[1,25,27]],[[1,28,29]],[[1,30,32]],[[1,33,35]],[[1,36,37]],[[1,38,39]],[[1,40,40],[2,1,3]],[[2,4,6]],[[2,7,9]],[[2,10,12]],[[2,13,14]],[[2,15,16]],[[2,17,19]],[[2,20,22]],[[2,23,24]],[[2,25,26]],[[2,27,27],[3,1,1]],[[3,2,3]],[[3,4,5]],[[3,6,7]],[[3,8,9]],[[3,10,12]],[[3,13,15]],[[3,16,17]],[[3,18,20]],[[3,21,22]],[[3,23,25]],[[3,26,28]],[[3,29,30]],[[3,31,32]],[[3,33,34]],[[3,35,36],[4,1,1]],[[4,2,3]],[[4,4,6]],[[4,7,10]],[[4,11,13]],[[4,14,16]],[[4,17,20]],[[4,21,24]],[[4,25,27]],[[4,28,29]],[[4,30,32]],[[4,33,34],[5,1,1]],[[5,2,6]],[[5,7,8]],[[5,9,11]],[[5,12,14]],[[5,15,17]],[[5,18,20]],[[5,21,23]],[[5,24,24],[6,1,2]],[[6,3,5]],[[6,6,7]],[[6,8,9]],[[6,10,13]],[[6,14,17]],[[6,18,19]],[[6,20,21],[7,1,1]],[[7,2,4],[8,1,1]],[[8,2,5]],[[8,6,9]],[[8,10,13]],[[8,14,15]],[[8,16,17]],[[8,18,20]],[[8,21,23]],[[8,24,26]],[[8,27,30]],[[8,31,31],[9,1,2]],[[9,3,6]],[[9,7,10]],[[9,11,13]],[[9,14,15]],[[9,16,18]],[[9,19,21]],[[9,22,23]],[[9,24,24],[10,1,1]],[[10,2,4]],[[10,5,6]],[[10,7,8]],[[10,9,10]],[[10,11,13]],[[10,14,15]],[[10,16,18]],[[10,19,20]],[[10,21,22],[11,1,1]],[[11,2,4]],[[11,5,6]],[[11,7,9]],[[11,10,13]],[[11,14,15]],[[11,16,18]],[[11,19,21]],[[11,22,24]],[[11,25,25],[12,1,1]],[[12,2,3]],[[12,4,5]],[[12,6,7]],[[12,8,9]],[[12,10,11]],[[12,12,15]],[[12,16,18]],[[12,19,22]],[[12,23,25]],[[12,26,28]],[[12,29,29],[13,1,3]],[[13,4,6]],[[13,7,10]],[[13,11,15]],[[13,16,19]],[[13,20,23]],[[13,24,26]],[[13,27,30]],[[13,31,33]],[[13,34,36]],[[14,1,2]],[[14,3,6]],[[14,7,9]],[[14,10,10],[15,1,3]],[[15,4,6]],[[15,7,8]],[[15,9,11]],[[15,12,13]],[[16,1,4]],[[16,5,9]],[[16,10,10],[17,1,4]],[[17,5,7]],[[17,8,11]],[[17,12,14]],[[17,15,18]],[[17,19,21]],[[17,22,24]],[[17,25,29]],[[17,30,31]],[[17,32,34]],[[17,35,37]],[[17,38,40]],[[17,41,42],[18,1,4]],[[18,5,10]],[[18,11,18]],[[18,19,22]],[[18,23,29]],[[18,30,34]],[[18,35,37]],[[18,38,43]],[[18,44,48]],[[18,49,54]],[[18,55,61]],[[18,62,67]],[[18,68,71]],[[18,72,75]],[[18,76,78]],[[18,79,83]],[[18,84,88]],[[18,89,92]],[[18,93,99]],[[18,100,104]],[[18,105,106]],[[18,107,108]],[[18,109,115]],[[18,116,118]],[[18,119,119]],[[18,120,123]],[[18,124,135]],[[18,136,140]],[[18,141,146]],[[18,147,150],[19,1,2]],[[19,3,5]],[[19,6,7]],[[19,8,10]],[[19,11,13]],[[19,14,16]],[[19,17,19]],[[19,20,22]],[[19,23,24]],[[19,25,28]],[[19,29,30]],[[19,31,31],[20,1,3]],[[20,4,8]],[[20,9,12],[21,1,1]],[[21,2,7]],[[21,8,8],[22,1,3]],[[22,4,7]],[[22,8,11]],[[22,12,16]],[[22,17,21]],[[22,22,26]],[[22,27,30]],[[22,31,34]],[[22,35,38]],[[22,39,41]],[[22,42,45]],[[22,46,49]],[[22,50,54]],[[22,55,59]],[[22,60,65]],[[22,66,66],[23,1,2]],[[23,3,5]],[[23,6,8]],[[23,9,11]],[[23,12,15]],[[23,16,19]],[[23,20,23]],[[23,24,26]],[[23,27,30]],[[23,31,32]],[[23,33,35]],[[23,36,39]],[[23,40,43]],[[23,44,48]],[[23,49,50]],[[23,51,51]],[[23,52,52],[24,1,2]],[[24,3,4]],[[24,5,5],[25,1,3]],[[25,4,8]],[[25,9,12]],[[25,13,15]],[[25,16,18]],[[25,19,21]],[[25,22,23]],[[25,24,26]],[[25,27,30]],[[25,31,33]],[[25,34,36]],[[25,37,39]],[[25,40,41]],[[25,42,45]],[[25,46,48]],[[26,1,2]],[[26,3,5]],[[26,6,8]],[[26,9,11]],[[26,12,12],[27,1,4]],[[27,5,10]],[[27,11,14],[28,1,1]],[[28,2,3],[29,1,3]],[[29,4,8]],[[29,9,9],[30,1,1],[31,1,4]],[[32,1,6]],[[32,7,7],[33,1,3],[34,1,1]],[[34,2,3],[35,1,3]],[[36,1,2],[37,1,3]],[[37,4,8]],[[37,9,14]],[[38,1,4],[39,1,1]],[[39,2,5]],[[39,6,7]],[[39,8,9]],[[39,10,12]],[[39,13,13]],[[39,14,16]],[[39,17,18]],[[39,19,21]],[[39,22,23]],[[39,24,24]],[[39,25,26]],[[39,27,27]],[[39,28,28],[40,1,2]],[[40,3,4]],[[40,5,6]],[[40,7,8]],[[40,9,10]],[[40,11,12]],[[40,13,14]],[[40,15,15]],[[40,16,16],[41,1,1]],[[41,2,3]],[[41,4,5]],[[41,6,7]],[[41,8,8]],[[41,9,10]],[[41,11,11]],[[41,12,13]],[[41,14,16]],[[41,17,18]],[[41,19,20]],[[41,21,22]],[[41,23,23]],[[41,24,24],[42,1,1]],[[42,2,3]],[[42,4,5]],[[42,6,6]],[[42,7,8]],[[42,9,9]],[[42,10,11]],[[42,12,13]],[[42,14,16]],[[42,17,18]],[[42,19,21]],[[43,1,3]],[[43,4,5]],[[43,6,7]],[[43,8,9]],[[43,10,12]],[[43,13,14]],[[43,15,16]],[[43,17,19]],[[43,20,21]],[[43,22,23]],[[43,24,26]],[[43,27,28],[44,1,1]],[[44,2,3]],[[44,4,7]],[[44,8,10]],[[44,11,13]],[[44,14,16]],[[45,1,4]],[[45,5,8]],[[45,9,11]],[[45,12,14]],[[45,15,16]],[[46,1,4]],[[46,5,9]],[[46,10,13]],[[47,1,3]],[[47,4,6],[48,1,1]],[[48,2,4]],[[48,5,6],[49,1,1]],[[49,2,4],[50,1,1]],[[50,2,4],[51,1,1]],[[51,2,5]],[[52,1,3],[53,1,2]],[[53,3,6],[54,1,1]],[[54,2,4],[55,1,1]],[[55,2,3],[56,1,1],[57,1,2]],[[57,3,7]],[[57,8,10]],[[57,11,12]],[[57,13,13],[58,1,3]],[[58,4,5],[59,1,2]],[[59,3,5],[60,1,1]],[[60,2,3],[61,1,2]],[[61,3,5],[62,1,1],[63,1,1]],[[64,1,1],[65,1,3]],[[65,4,8]],[[65,9,13]],[[65,14,18]],[[65,19,22]]]};
+const VERSES={"Psalm 46:10": "“Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.”", "Matthew 6:6": "But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret, and your Father who sees in secret will reward you openly.", "3 John 1:2": "Beloved, I pray that you may prosper in all things and be healthy, even as your soul prospers.", "1 Corinthians 6:19": "Or don’t you know that your body is a temple of the Holy Spirit who is in you, whom you have from God? You are not your own,", "Matthew 11:28": "“Come to me, all you who labor and are heavily burdened, and I will give you rest.", "Ecclesiastes 3:1": "For everything there is a season, and a time for every purpose under heaven:", "Ephesians 4:32": "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.", "Hebrews 10:24": "Let’s consider how to provoke one another to love and good works,", "2 Corinthians 9:7": "Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver.", "Acts 20:35": "In all things I gave you an example, that so laboring you ought to help the weak, and to remember the words of the Lord Jesus, that he himself said, ‘It is more blessed to give than to receive.’”", "Joshua 1:9": "Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.”", "Micah 6:8": "He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?", "Proverbs 13:22": "A good man leaves an inheritance to his children’s children, but the wealth of the sinner is stored for the righteous.", "Psalm 145:4": "One generation will commend your works to another, and will declare your mighty acts.", "Exodus 20:8": "“Remember the Sabbath day, to keep it holy.", "Mark 2:27": "He said to them, “The Sabbath was made for man, not man for the Sabbath."};
+const BOOKS=META.books, PLAN=META.plan;
+const YEAR=2027;
+const LENS=[['Bibliology','Genesis, Exodus, and the foundations of Scripture.'],['Theology Proper',"God's character, covenant, holiness, and faithfulness."],['Cosmology',"Creation, humanity, the fall, and God's created order."],['Christology','The promises, prophecies, and identity of the Messiah.'],['Christology and Soteriology','The life, death, and resurrection of Jesus.'],['Soteriology','Grace, faith, repentance, redemption, and transformed living.'],['Pneumatology','The Holy Spirit, spiritual gifts, and Christian character.'],['Ecclesiology','The early church, fellowship, worship, and discipleship.'],['Ecclesiology','Church leadership, service, unity, and spiritual maturity.'],['Eschatology','Prophecy, the kingdom, resurrection, and judgment.'],['Eschatology',"The hope of Christ's return and God's final restoration."],['Whole-Bible Review','Connecting the biblical story from Genesis to Revelation.']];
+const RHYTHM=['Presence','Wholeness','Balance','Connection','Generosity','Courage','Legacy','Presence and Wholeness','Balance and Connection','Generosity and Courage','Legacy','Renewal'];
+const COLORS=['#f4b63f','#7fd6a7','#8fc3ff','#ff9f8a','#ffd36b','#c7a6ff','#6fd9cf'];
+const PILLARS=[
+ {p:'Presence',h:"Give God a protected time in your home's day, like family prayer before breakfast, not the leftovers.",m:'Making room for God through prayer, worship, and obedience.',v:['Psalm 46:10','Matthew 6:6'],
+  s:['Notice what fills your first and last minutes each day.','Name one thing that crowds out time with God, like your phone, rushing or worry.','Pick a set time and place to pray and read, even 10 minutes. The 5 AM prayer line is a good start.','Keep that time for 7 days. Write down one thing God showed you.'],q:'When is your best time to talk with God?'},
+ {p:'Wholeness',h:"Protect sleep for everyone. Exhaustion is not a badge of honor.",m:'Developing spiritual, physical, mental, and emotional health.',v:['3 John 1:2','1 Corinthians 6:19'],
+  s:['Check in on your body, your mind and your feelings this week.','Name one habit that drains you, like late nights, too much sugar or carrying stress alone.','Choose one small change: water instead of soda, a daily walk, or a talk with someone you trust.','Do it every day this week, and thank God for the body He gave you.'],q:'What is one healthy change you can make this week?'},
+ {p:'Balance',h:"Ask together: what must we do, what should we do, what can we hand off, and what should we stop? Leave some empty space in the week.",m:'Establishing healthy priorities and responsibilities.',v:['Matthew 11:28','Ecclesiastes 3:1'],
+  s:['Write down where your hours went yesterday.','Name what is taking more than its share of your time.','Put God, family, work and rest in order, and choose one thing to say no to.','Keep the Sabbath as true rest this week.'],q:'What could you say no to so you can rest?'},
+ {p:'Connection',h:"Put family meals, marriage time and one-on-one time with each child on the calendar before the week fills up.",m:'Building healthy relationships with God, family, church, and community.',v:['Ephesians 4:32','Hebrews 10:24'],
+  s:['Think about the people closest to you.','Name one relationship that needs care or forgiveness.','Decide how you will reach out: a call, a visit or an apology.','Reach out this week, and pray for that person by name.'],q:'Is there someone you need to forgive or call?'},
+ {p:'Generosity',h:"Teach children to split money three ways: give, save and spend.",m:'Giving our time, resources, compassion, and service.',v:['2 Corinthians 9:7','Acts 20:35'],
+  s:['List what God has put in your hands: time, skills, money and kindness.','Name a need around you that you can help meet.','Choose what you will give and when, from a willing heart.','Give it this week, quietly and with joy.'],q:'Who could you help this week?'},
+ {p:'Courage',h:"Practice telling what God has done for you in 30 seconds, and pray for one neighbor or classmate by name.",m:'Living out our faith with conviction and integrity.',v:['Joshua 1:9','Micah 6:8'],
+  s:['Notice where you hold back from doing what is right.','Name the fear behind it.','Pick one right step you will take anyway, and a verse to stand on.','Take that step, and tell someone you trust how it went.'],q:'What right step have you been afraid to take?'},
+ {p:'Legacy',h:"The home is the first classroom. Let children see you pray, read the Bible and handle money well.",m:'Building a life that positively influences future generations.',v:['Proverbs 13:22','Psalm 145:4'],
+  s:['Ask yourself what you want younger people to learn from your life.','Name one habit with money, faith or family that you want to pass on.','Write one goal, like saving a little each week or teaching a child a Bible story.','Start this week, and tell someone younger how God has been faithful to you.'],q:'What do you want to pass on to others?'}];
+const STEP=['Deconstruct','Diagnose','Develop','Deliver'];
+const WEEK=[["Sunday", "Plan the week", 2, ["Hold a short family meeting and look at the week together.", "Each person picks 3 main priorities for the week.", "Put family meals, marriage time and one-on-one time with each child on the calendar first.", "Look back: where did last week's hours go? This is to learn, not to feel guilty."], "First Sunday of the month: family money meeting. Review the budget, savings goals and giving. Children join at their own level."], ["Monday", "Work with purpose", 5, ["Start from your 3 priorities, not your notifications.", "Work in focused blocks with short breaks.", "Give each child a chore that teaches ownership.", "Do your work with honesty, as if working for the Lord."], ""], ["Tuesday", "Study the Word", 0, ["Read today's whole passage, not just one verse.", "Ask together: What does it say? What did it mean then? What should change in me?", "Finish with one action and a short prayer."], ""], ["Wednesday", "Family connection", 3, ["Share a meal with no phones at the table.", "Plan something fun together: a game night, a walk or a long talk.", "Husband and wife: take time to talk, plan and laugh.", "Give each child some one-on-one time."], ""], ["Thursday", "Give and reach out", 4, ["Pray by name for a neighbor, classmate or coworker.", "Practice telling what God has done for you in 30 seconds.", "Children: split money into give, save and spend.", "Find one way to serve someone or invite someone."], ""], ["Friday", "Preparation Day", 6, ["Finish needed work and close as many open loops as you can.", "Cook ahead, clean up and lay out clothes for the Sabbath.", "Join the prayer line at 9 PM.", "Welcome the Sabbath at sunset."], ""], ["Saturday", "Sabbath rest", 1, ["Worship with your church family.", "Rest, share a meal, take a walk and enjoy each other.", "Talk about what you learned this week.", "No work reminders and no scores today."], ""]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('ov.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ov.'+k,JSON.stringify(v))}catch(e){}}};
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)}
+
+// dates
+const fmtDate=d=>d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const dayDate=n=>new Date(YEAR,0,n);
+function todayNum(){const t=new Date(),s=new Date(YEAR,0,1);const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((t0-s)/864e5)+1}
+const clampDay=n=>Math.min(365,Math.max(1,n));
+function refText(seg){return seg.map(([b,c1,c2])=>BOOKS[b][0]+' '+(c1===c2?c1:c1+'–'+c2)).join('; ')}
+
+// prayer line times (Eastern)
+function etNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{wd:g('weekday'),m:(+g('hour')%24)*60+(+g('minute'))}}
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function lineStatus(){const {wd,m}=etNow();const d=WD.indexOf(wd);
+  if(m>=300&&m<390)return{live:true,text:'Morning prayer is on now, until 6:30 AM.'};
+  if(d===5&&m>=1260&&m<1320)return{live:true,text:'Friday evening prayer is on now, until 10:00 PM.'};
+  let next;if(m<300)next='Morning prayer starts at 5:00 AM today.';
+  else if(d===5&&m<1260)next='Friday evening prayer starts at 9:00 PM tonight.';
+  else next='Next prayer: 5:00 AM tomorrow morning.';
+  return{live:false,text:next}}
+
+// sabbath: Friday 6 PM to Saturday evening
+function sabbath(){const n=new Date(),d=n.getDay(),h=n.getHours();return (d===5&&h>=18)||(d===6&&h<20)}
+function prepDay(){const n=new Date();return n.getDay()===5&&n.getHours()<18}
+// today
+function renderToday(){
+  const sab=sabbath();document.body.classList.toggle('sabbath',sab);
+  const h=new Date().getHours();$('greet').textContent=sab?'Sabbath peace':prepDay()?'Happy Preparation Day':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  $('heroLine').textContent=sab?'Rest, worship and enjoy the day God made. Six days we build; one day belongs.':"Join the prayer line, read today's Bible passage, and bring your requests to God.";
+  const st=lineStatus();
+  $('todayLine').innerHTML='<p class="label">Prayer line</p>'+(st.live?'<p><span class="pill live"><span class="dot"></span>On now</span></p>':'')+'<p class="big" style="font-size:20px">'+esc(st.text)+'</p><div class="row"><a class="btn gold" href="tel:+19549001250">Call 954-900-1250</a><a class="btn ghost small" href="#pray">Other number</a></div>';
+  $('heroCall').textContent=st.live?'Join the prayer line now':'Join the prayer line';
+  const tn=todayNum(),read=new Set(store.get('read',[]));
+  let rh;
+  if(tn<1){rh='<p class="label">Bible in a year</p><p class="big">Starts January 1, 2027</p><p>Day 1 is '+esc(refText(PLAN[0]))+'.</p><a class="btn" href="#bible" data-day="1">Preview day 1</a>'}
+  else if(tn>365){rh='<p class="label">Bible in a year</p><p class="big">The 2027 journey is complete</p><p>You read '+read.size+' of 365 days.</p><a class="btn" href="#bible">Open the Bible</a>'}
+  else{rh='<p class="label">Today\'s reading · Day '+tn+'</p><p class="big">'+esc(refText(PLAN[tn-1]))+'</p><p class="note">'+(sab?'Read at your own pace today.':read.has(tn)?'You read today\'s passage.':'About 15 minutes.')+'</p><a class="btn" href="#bible" data-day="'+tn+'">'+(read.has(tn)?'Read again':'Start reading')+'</a>'}
+  $('todayRead').innerHTML=rh;
+  const wd=new Date().getDay(),Wd=WEEK[wd],P=PILLARS[Wd[2]];
+  const month=new Date().getMonth();
+  $('todayPillar').innerHTML='<p class="label">Today\'s rhythm · '+esc(Wd[0])+'</p><p class="big">'+esc(Wd[1])+'</p><ul style="margin:4px 0 10px;padding-left:20px">'+Wd[3].slice(0,2).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><p class="note">Pillar for today: '+esc(P.p)+'</p><div class="row"><a class="btn small" href="#make-room" data-week="'+wd+'">See today\'s plan</a><a class="btn ghost small" href="#make-room" data-pillar="'+Wd[2]+'">Read about '+esc(P.p)+'</a></div>';
+  const L=store.get('prayers',[]),open=L.filter(r=>!r.done).length,ans=L.length-open;
+  $('todayList').innerHTML='<p class="label">My prayer list</p><p class="big">'+(L.length?open+' praying, '+ans+' answered':'Nothing added yet')+'</p><p class="note">Kept on this phone only.</p><a class="btn ghost small" href="#pray" data-focus="reqText">Add a request</a>';
+  $('liveTag').innerHTML=st.live?'<span class="pill live"><span class="dot"></span>On now</span>':'';
+}
+
+// bible
+let cur=clampDay(todayNum()),cache={};
+let size=store.get('size',18);
+function setSize(){document.documentElement.style.setProperty('--rs',size+'px');store.set('size',size)}
+async function book(b){if(cache[b])return cache[b];const r=await fetch('bible/'+String(b+1).padStart(2,'0')+'.json');if(!r.ok)throw new Error('load');return cache[b]=await r.json()}
+function chapHTML(bk,c){const vs=bk.c[c-1]||[];return '<div class="chap"><h4>'+esc(bk.n==='Psalms'?'Psalm':bk.n)+' '+c+'</h4>'+(bk.h[c]?'<p class="sup">'+esc(bk.h[c])+'</p>':'')+'<div class="verses">'+vs.map((t,i)=>t?'<sup>'+(i+1)+'</sup>'+esc(t)+' ':'').join('')+'</div></div>'}
+async function showSegs(segs,title){
+  const box=$('passage');box.innerHTML='<p class="note">Loading…</p>';
+  try{let h='';for(const [b,c1,c2] of segs){const bk=await book(b);for(let c=c1;c<=c2;c++)h+=chapHTML(bk,c)}box.innerHTML=(title?'<h3>'+esc(title)+'</h3>':'')+h}
+  catch(e){box.innerHTML='<div class="card"><p>The Bible text could not load just now. Check your connection and try again.</p><button class="btn small" id="retry">Try again</button></div>';$('retry').onclick=()=>showSegs(segs,title)}
+}
+function renderDay(scroll){
+  const read=new Set(store.get('read',[]));
+  $('dayTitle').textContent='Day '+cur+' · '+refText(PLAN[cur-1]);
+  $('dayDate').textContent=fmtDate(dayDate(cur));
+  const L=LENS[dayDate(cur).getMonth()];$('monthLens').textContent=dayDate(cur).toLocaleDateString(undefined,{month:'long'})+' study lens: '+L[0];
+  $('progLabel').textContent=read.size+' of 365 days read';$('progBar').style.width=(read.size/365*100).toFixed(1)+'%';
+  const mr=$('markRead');mr.hidden=false;mr.textContent=read.has(cur)?'Read ✓  Tap to undo':'Mark day '+cur+' as read';mr.classList.toggle('ghost',read.has(cur));mr.classList.toggle('gold',!read.has(cur));
+  $('prevDay').disabled=cur<=1;$('nextDay').disabled=cur>=365;
+  $('reflBox').hidden=false;renderRefl();
+  showSegs(PLAN[cur-1],'');
+  if(scroll)window.scrollTo(0,0);
+}
+$('prevDay').onclick=()=>{cur=clampDay(cur-1);renderDay(1)};
+$('nextDay').onclick=()=>{cur=clampDay(cur+1);renderDay(1)};
+$('goToday').onclick=()=>{cur=clampDay(todayNum());renderDay(1);if(todayNum()<1)toast('The plan starts January 1, 2027')};
+$('markRead').onclick=()=>{const r=new Set(store.get('read',[]));if(r.has(cur)){r.delete(cur)}else{r.add(cur);toast('Day '+cur+' marked as read')}store.set('read',[...r]);renderDay(0)};
+$('sizeUp').onclick=()=>{size=Math.min(28,size+2);setSize()};
+$('sizeDown').onclick=()=>{size=Math.max(14,size-2);setSize()};
+$('pickBook').innerHTML=BOOKS.map((b,i)=>'<option value="'+i+'">'+esc(b[0])+'</option>').join('');
+function fillChaps(){const n=BOOKS[+$('pickBook').value][1];$('pickChap').innerHTML=Array.from({length:n},(_,i)=>'<option>'+(i+1)+'</option>').join('')}
+$('pickBook').onchange=fillChaps;fillChaps();
+$('openChap').onclick=()=>{const b=+$('pickBook').value,c=+$('pickChap').value;$('markRead').hidden=true;$('reflBox').hidden=true;showSegs([[b,c,c]],'');$('passage').scrollIntoView({behavior:'smooth'})};
+
+// prayer list
+function renderReqs(){
+  const L=store.get('prayers',[]);const box=$('reqList'),F=$('reqFilter').value,CAT={personal:'Personal',family:'Family',others:'Others'},today=dk();
+  if(L.length&&F!=='all'){const shown=L.map((r,i)=>[r,i]).filter(([r])=>F==='answered'?r.done:(r.c||'personal')===F&&!r.done);
+    box.innerHTML=shown.length?shown.map(([r,i])=>reqHTML(r,i,CAT,today)).join(''):'<p class="note" style="margin:0">Nothing here yet.</p>';return}
+  if(!L.length){box.innerHTML='<p class="note" style="margin:0">Your requests will show here. When God answers, mark it answered and write what happened.</p>';return}
+  box.innerHTML=L.map((r,i)=>reqHTML(r,i,CAT,today)).join('');
+}
+function reqHTML(r,i,CAT,today){const days=r.days||[],pt=days.includes(today);
+  return '<div class="req'+(r.done?' done':'')+'"><div class="d">'+esc(CAT[r.c||'personal'])+' · '+esc(new Date(r.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))+(r.v?' · '+esc(r.v):'')+(r.done?' · <b style="color:var(--teal)">Answered</b>':'')+(days.length?' · Prayed '+days.length+' '+(days.length===1?'day':'days'):'')+'</div><div class="t">'+esc(r.t)+'</div>'+(r.done&&r.ts?'<div class="ask"><b>Testimony:</b> '+esc(r.ts)+'</div>':'')+'<div class="acts">'+(r.done?'<button class="btn ghost small" data-undo="'+i+'">Still praying</button>':'<button class="btn '+(pt?'ghost ':'')+'small" data-prayed="'+i+'">'+(pt?'Prayed today ✓':'I prayed today')+'</button><button class="btn small ghost" data-ans="'+i+'">Answered</button>')+'<button class="btn ghost small" data-del="'+i+'">Remove</button></div><div data-form="'+i+'"></div></div>'}
+$('reqFilter').onchange=renderReqs;
+$('addReq').onclick=()=>{const t=$('reqText').value.trim();if(!t){$('reqText').focus();return}
+  const L=store.get('prayers',[]);L.unshift({t,v:$('reqVerse').value.trim(),c:$('reqCat').value,at:Date.now(),done:false,days:[]});store.set('prayers',L);$('reqText').value='';$('reqVerse').value='';renderReqs();toast('Added to your prayer list')};
+$('reqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=store.get('prayers',[]);
+  if(b.dataset.ans!=null){const i=+b.dataset.ans,f=$('reqList').querySelector('[data-form="'+i+'"]');f.innerHTML='<label class="label" for="ts'+i+'" style="margin-top:8px;display:block">What did God do? (optional)</label><textarea id="ts'+i+'"></textarea><div class="row" style="margin-top:8px"><button class="btn gold small" data-save="'+i+'">Save as answered</button></div>';$('ts'+i).focus();return}
+  if(b.dataset.save!=null){const i=+b.dataset.save;L[i].done=true;L[i].ts=($('ts'+i)||{}).value||'';store.set('prayers',L);renderReqs();toast('Praise God!');return}
+  if(b.dataset.prayed!=null){const i=+b.dataset.prayed,d=dk(),s=new Set(L[i].days||[]);s.has(d)?s.delete(d):s.add(d);L[i].days=[...s];store.set('prayers',L);renderReqs();return}
+  if(b.dataset.undo!=null){const i=+b.dataset.undo;L[i].done=false;store.set('prayers',L);renderReqs();return}
+  if(b.dataset.del!=null){const i=+b.dataset.del;if(b.dataset.sure){L.splice(i,1);store.set('prayers',L);renderReqs()}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}});
+
+// copy buttons
+const WA_LINK='';(function(){const r=document.getElementById('waRow');if(r&&/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(WA_LINK)){document.getElementById('waJoin').href=WA_LINK;r.hidden=false}})();
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast('Number copied')}catch(err){toast('Press and hold the number to copy it')}});
+
+// devotional
+$('pillars').innerHTML=PILLARS.map((P,i)=>'<details class="pillar" id="pillar-'+i+'"><summary><span class="n" style="background:'+COLORS[i]+'">'+(i+1)+'</span><span><span class="nm">'+esc(P.p)+'</span><br><span class="mn">'+esc(P.m)+'</span></span><span class="chev">›</span></summary><div class="body">'+
+  P.v.map(r=>'<div class="verse">'+esc(VERSES[r]||'')+'<cite>'+esc(r)+'</cite></div>').join('')+
+  '<p class="label" style="margin-top:12px">How to get there</p><ol class="steps">'+P.s.map((s,k)=>'<li><b>'+STEP[k]+'</b><span>'+esc(s)+'</span></li>').join('')+'</ol>'+
+  '<div class="ask"><b>At home:</b> '+esc(P.h)+'</div><div class="ask"><b>Think about it:</b> '+esc(P.q)+'</div></div></details>').join('')+
+  '<p class="note">Pillars and meanings are from the Make Room handbook. Verses are from the World English Bible.</p>';
+$('week').innerHTML=WEEK.map((D,i)=>'<details class="pillar" id="week-'+i+'"'+(i===new Date().getDay()?' open':'')+'><summary><span class="n" style="background:'+COLORS[D[2]]+'">'+D[0].slice(0,2)+'</span><span><span class="nm">'+esc(D[0])+': '+esc(D[1])+'</span><br><span class="mn">Pillar: '+esc(PILLARS[D[2]].p)+(i===new Date().getDay()?' · today':'')+'</span></span><span class="chev">›</span></summary><div class="body"><ul style="margin:0 0 8px;padding-left:20px">'+D[3].map(s=>'<li style="margin:4px 0">'+esc(s)+'</li>').join('')+'</ul>'+(D[4]?'<div class="ask">'+esc(D[4])+'</div>':'')+'<p style="margin-top:10px"><a href="#make-room" data-pillar="'+D[2]+'">Read the '+esc(PILLARS[D[2]].p)+' devotional</a></p></div></details>').join('');
+$('sabbathVerses').innerHTML=['Exodus 20:8','Mark 2:27'].map(r=>'<div class="verse">'+esc(VERSES[r]||'')+'<cite>'+esc(r)+'</cite></div>').join('');
+
+// health (kept on this device only)
+const H=Object.assign({bp:[],glu:[],wt:[],ox:[],water:[],goal:64,wake:'07:00',bed:'21:00',meds:[],doses:{},food:[],th:null},store.get('health',{}));
+const saveH=()=>store.set('health',H);
+const DEF_TH={sy:130,dy:80,sr:140,dr:90,ly:70,hy:180,lr:54,hr:250};
+const TH_LABEL={sy:'Top number, yellow',dy:'Bottom number, yellow',sr:'Top number, red',dr:'Bottom number, red',ly:'Low sugar, yellow',hy:'High sugar, yellow',lr:'Low sugar, red',hr:'High sugar, red'};
+const th=()=>H.th||DEF_TH;
+const WHEN={fasting:'Fasting',before_meal:'Before meal',after_meal_2h:'2 hours after meal',bedtime:'Bedtime',other:'Other'};
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const dayBack=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
+const num=id=>{const s=$(id).value.trim();return s===''?null:Number(s)};
+const r1=x=>Math.round(x*10)/10;
+const whenTxt=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function bpFlag(s,d){const t=th();return s>=t.sr||d>=t.dr?'red':s>=t.sy||d>=t.dy?'yellow':'green'}
+function gluFlag(g){const t=th();return g>t.hr||g<t.lr?'red':g<t.ly||g>t.hy?'yellow':'green'}
+const FLAG={green:'Green',yellow:'Yellow',red:'Red'};
+const flagPill=f=>'<span class="flag '+f+'">'+FLAG[f]+'</span>';
+function intIn(v,lo,hi){return v!==null&&Number.isInteger(v)&&v>=lo&&v<=hi}
+$('hBpSave').onclick=()=>{const s=num('hSys'),d=num('hDia'),p=num('hPulse');
+  if(!intIn(s,20,400))return toast('Enter the top number as a whole number from 20 to 400');
+  if(!intIn(d,10,300))return toast('Enter the bottom number as a whole number from 10 to 300');
+  if(s<=d)return toast('The top number must be higher than the bottom number');
+  if(p!==null&&!intIn(p,10,400))return toast('Enter the pulse as a whole number from 10 to 400');
+  H.bp.unshift({at:Date.now(),s,d,p,n:$('hBpNote').value.trim()});saveH();['hSys','hDia','hPulse','hBpNote'].forEach(i=>$(i).value='');
+  toast('Saved '+s+'/'+d+' · '+FLAG[bpFlag(s,d)]);renderHealth()};
+$('hGluSave').onclick=()=>{const g=num('hGlu');if(!intIn(g,1,2000))return toast('Enter glucose as a whole number from 1 to 2000');
+  H.glu.unshift({at:Date.now(),g,w:$('hGluWhen').value,n:$('hGluNote').value.trim()});saveH();$('hGlu').value='';$('hGluNote').value='';
+  toast('Saved '+g+' mg/dL · '+FLAG[gluFlag(g)]);renderHealth()};
+// medications
+$('hMedAdd').onclick=()=>{const n=$('hMedName').value.trim();if(!n){$('hMedName').focus();return toast('Enter the medication name')}
+  H.meds.push({id:'m'+Date.now(),n,d:$('hMedDose').value.trim(),am:$('hMedAm').checked,pm:$('hMedPm').checked});saveH();$('hMedName').value='';$('hMedDose').value='';toast('Medication added');renderHealth()};
+const medLabel=m=>m.d?m.n+' '+m.d:m.n;
+function renderMeds(){const today=dk(),done=H.doses[today]||{};let h='';
+  if(!H.meds.length)h='<p class="note">Add your medications below. Then check them off each morning and evening.</p>';
+  [['am','Morning'],['pm','Evening']].forEach(([k,lab])=>{const due=H.meds.filter(m=>m[k]);if(!due.length)return;const got=due.filter(m=>done[m.id+'_'+k]).length;
+    h+='<p class="label" style="margin-top:8px">'+lab+' · '+got+' of '+due.length+' taken</p>'+due.map(m=>'<label class="chk big"><input type="checkbox" data-dose="'+m.id+'_'+k+'"'+(done[m.id+'_'+k]?' checked':'')+'> '+esc(medLabel(m))+'</label>').join('')});
+  const none=H.meds.filter(m=>!m.am&&!m.pm);if(none.length)h+='<p class="note" style="color:var(--gold-ink)">'+none.length+' with no time chosen yet</p>';
+  if(H.meds.length)h+='<p class="label" style="margin-top:12px">Your list</p>'+H.meds.map(m=>'<div class="req" style="padding:8px 0"><div class="t">'+esc(medLabel(m))+'</div><div class="d">'+[m.am?'Morning':'',m.pm?'Evening':''].filter(Boolean).join(' and ')+'</div><div class="acts"><button class="btn small ghost" data-medt="'+m.id+'_am">'+(m.am?'Stop morning':'Add morning')+'</button><button class="btn small ghost" data-medt="'+m.id+'_pm">'+(m.pm?'Stop evening':'Add evening')+'</button><button class="btn small ghost" data-medx="'+m.id+'">Remove</button></div></div>').join('');
+  $('hMedToday').innerHTML=h;
+  const past=Object.keys(H.doses).filter(d=>d<today).sort().reverse().slice(0,7);
+  $('hMedHist').innerHTML=past.length?'<p class="label" style="margin-top:12px">Past days</p>'+past.map(d=>{const e=H.doses[d];const L=k=>Object.keys(e).filter(x=>x.endsWith('_'+k)&&e[x]).map(x=>e[x]===true?'':e[x]).filter(Boolean);
+    return '<p style="margin:4px 0"><b>'+esc(new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+':</b> Morning '+(L('am').join(', ')||'none')+' · Evening '+(L('pm').join(', ')||'none')+'</p>'}).join(''):''}
+$('hMedCard').addEventListener('change',e=>{const c=e.target.closest('[data-dose]');if(!c)return;const today=dk();H.doses[today]=H.doses[today]||{};
+  const id=c.dataset.dose,m=H.meds.find(x=>id.startsWith(x.id+'_'));if(c.checked)H.doses[today][id]=m?medLabel(m):true;else delete H.doses[today][id];saveH();renderMeds()});
+$('hMedCard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.medt){const [id,k]=b.dataset.medt.split('_');const m=H.meds.find(x=>x.id===id);if(m){m[k]=!m[k];saveH();renderMeds()}}
+  if(b.dataset.medx){if(b.dataset.sure){H.meds=H.meds.filter(x=>x.id!==b.dataset.medx);saveH();renderMeds();toast('Removed. Past check-offs stay in your history.')}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}});
+// water
+const ozTxt=o=>r1(o)+' oz';
+[[8,'Cup'],[16.9,'Bottle'],[12,'Can'],[20,'Large']].forEach(([o,l])=>{const b=document.createElement('button');b.className='btn small';b.textContent=l+' '+o+' oz';b.onclick=()=>addWater(o);$('hWaterQuick').appendChild(b)});
+function addWater(o){H.water.push({day:dk(),oz:o,at:Date.now()});saveH();toast('Added '+ozTxt(o)+' of water');renderWater()}
+$('hWaterAdd').onclick=()=>{const o=num('hWaterOther');if(o===null||!(o>0&&o<=128))return toast('Enter an amount from 1 to 128 oz');$('hWaterOther').value='';addWater(o)};
+$('hWaterUndo').onclick=()=>{const today=dk();for(let i=H.water.length-1;i>=0;i--){if(H.water[i].day===today){const o=H.water[i].oz;H.water.splice(i,1);saveH();toast('Removed '+ozTxt(o));break}}renderWater()};
+const mins=s=>{const [h,m]=s.split(':');return (+h||0)*60+(+m||0)};
+const tLab=m=>new Date(2000,0,1,Math.floor(m/60),m%60).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+$('hPlanSave').onclick=()=>{const g=num('hWaterGoal');if(!intIn(g,8,300))return toast('Enter a goal from 8 to 300 oz');H.goal=g;H.wake=$('hWake').value||'07:00';H.bed=$('hBed').value||'21:00';saveH();toast('Water goal and schedule saved');renderWater()};
+function renderWater(){const today=dk(),tot=H.water.filter(w=>w.day===today).reduce((a,w)=>a+w.oz,0),goal=H.goal;
+  $('hWaterTotal').innerHTML=esc(ozTxt(tot))+' <span class="note">of '+goal+' oz</span>';$('hWaterBar').style.width=Math.min(100,tot/goal*100)+'%';
+  const n=H.water.filter(w=>w.day===today).length;$('hWaterLeft').textContent=tot>=goal?'You reached your goal today.':ozTxt(goal-tot)+' to go · '+n+' '+(n===1?'drink':'drinks')+' logged';
+  $('hWaterUndo').hidden=!n;$('hWaterGoal').value=goal;$('hWake').value=H.wake;$('hBed').value=H.bed;
+  const days=Array.from({length:7},(_,i)=>dayBack(6-i)),amt=days.map(d=>H.water.filter(w=>w.day===d).reduce((a,w)=>a+w.oz,0)),mx=Math.max(goal,...amt);
+  $('hWater7').innerHTML=days.map((d,i)=>'<li title="'+d+': '+ozTxt(amt[i])+'"><span class="col"><i style="height:'+Math.round(amt[i]/mx*100)+'%;'+(amt[i]>=goal?'background:var(--teal)':'')+'"></i></span><span>'+new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'narrow'})+'</span><span class="v">'+Math.round(amt[i])+'</span></li>').join('');
+  const wake=mins(H.wake),bed=mins(H.bed)>wake?mins(H.bed):wake+60,now=new Date().getHours()*60+new Date().getMinutes();
+  const exp=Math.round(goal*Math.max(0,Math.min(1,(now-wake)/(bed-wake)))),behind=Math.max(0,exp-tot);
+  $('hPlanStatus').textContent=tot>=goal?'Goal reached. Well done.':now<wake?'Your water plan starts at '+tLab(wake)+'.':behind<=0?'On track: about '+ozTxt(exp)+' by now.':'Behind plan by '+ozTxt(behind)+'. Try a cup (8 oz) now.';
+  $('hPlanSteps').innerHTML=Array.from({length:4},(_,i)=>{const at=Math.round(wake+(bed-wake)*(i+1)/4),oz=Math.round(goal*(i+1)/4),ok=tot>=oz;return '<li class="'+(ok?'ok':now>=at?'late':'')+'"><b>'+tLab(at)+'</b><span>'+oz+' oz</span><span>'+(ok?'Done':now>=at?'Due':'Later')+'</span></li>'}).join('')}
+// weight and oxygen
+function oxStatus(v){return v>=95?['Normal range','var(--teal)']:v>=92?['A little low. Sit and rest, then check again.','var(--gold-ink)']:['Low. Check again now. If it stays low or you feel short of breath, call your doctor or 911.','#c0392b']}
+$('hWtSave').onclick=()=>{const v=num('hWt');if(v===null||!(v>=50&&v<=900))return toast('Enter your weight in pounds, from 50 to 900');H.wt.push({day:dk(),v:r1(v),at:Date.now()});saveH();$('hWt').value='';toast('Weight saved: '+r1(v)+' lb');renderVitals()};
+$('hOxSave').onclick=()=>{const v=num('hOx');if(!intIn(Math.round(v??-1),50,100))return toast('Enter blood oxygen as a percent, from 50 to 100');H.ox.push({day:dk(),v:Math.round(v),at:Date.now()});saveH();$('hOx').value='';toast('Blood oxygen saved: '+Math.round(v)+'%');renderVitals()};
+function renderVitals(){const w=H.wt,last=w[w.length-1];$('hWtNow').textContent=last?last.v+' lb':'–';
+  if(last){const prev=[...w].reverse().find(x=>x.day!==last.day),first=w[0];let t=last.day===dk()?'Today':'Last saved '+new Date(last.day+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    if(prev){const c=r1(last.v-prev.v);t+=' · '+(c===0?'same as':(c>0?'+':'')+c+' lb since')+' last time'}if(first!==last&&first.day!==last.day){const c=r1(last.v-first.v);t+=' · '+(c>0?'+':'')+c+' lb since you started'}$('hWtChange').textContent=t}else $('hWtChange').textContent='No weight saved yet';
+  const o=H.ox[H.ox.length-1];$('hOxNow').textContent=o?o.v+'%':'–';if(o){const [s,c]=oxStatus(o.v);$('hOxStatus').textContent=s;$('hOxStatus').style.color=c}else{$('hOxStatus').textContent='No reading saved yet';$('hOxStatus').style.color=''}}
+// food
+$('hFoodAdd').onclick=()=>{const n=$('hFood').value.trim();if(!n){$('hFood').focus();return toast('Enter what you ate or drank')}const c=num('hFoodCal');if(c!==null&&!(c>=0&&c<=5000))return toast('Enter calories from 0 to 5000');
+  H.food.push({day:dk(),n,p:$('hFoodPortion').value.trim(),c,at:Date.now()});saveH();['hFood','hFoodPortion','hFoodCal'].forEach(i=>$(i).value='');toast('Food added');renderFood()};
+function renderFood(){const today=dk(),L=H.food.map((f,i)=>[f,i]).filter(([f])=>f.day===today),cal=L.reduce((a,[f])=>a+(f.c||0),0);
+  $('hFoodList').innerHTML=L.length?L.map(([f,i])=>'<li><span><b>'+esc(f.n)+'</b>'+(f.p?' · '+esc(f.p):'')+(f.c!=null?' · '+f.c+' cal':'')+'</span><button class="btn small ghost" data-foodx="'+i+'" aria-label="Remove '+esc(f.n)+'">Remove</button></li>').join('')+'<li class="note">About '+cal+' calories today</li>':'<li class="note">Nothing logged today.</li>'}
+$('hFoodList').addEventListener('click',e=>{const b=e.target.closest('[data-foodx]');if(!b)return;H.food.splice(+b.dataset.foodx,1);saveH();renderFood()});
+// history
+function readings(){const t=$('hHistType').value;let L=[];if(t!=='glucose')L=L.concat(H.bp.map(r=>({k:'bp',r})));if(t!=='bp')L=L.concat(H.glu.map(r=>({k:'g',r})));return L.sort((a,b)=>b.r.at-a.r.at)}
+function renderHist(){const L=readings();
+  $('hHist').innerHTML=L.length?L.slice(0,30).map(({k,r})=>'<li><span><b>'+(k==='bp'?r.s+'/'+r.d+' mmHg'+(r.p?' · pulse '+r.p:''):r.g+' mg/dL · '+esc(WHEN[r.w]||''))+'</b> '+flagPill(k==='bp'?bpFlag(r.s,r.d):gluFlag(r.g))+'<br><span class="note">'+esc(whenTxt(r.at))+(r.n?' · '+esc(r.n):'')+'</span></span><button class="btn small ghost" data-hdel="'+k+'_'+r.at+'">Delete</button></li>').join('')+(L.length>30?'<li class="note">Showing the newest 30 of '+L.length+'.</li>':''):'<li class="note">No readings yet. Save one above.</li>'}
+$('hHistType').onchange=renderHist;
+$('hHist').addEventListener('click',e=>{const b=e.target.closest('[data-hdel]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}
+  const [k,at]=b.dataset.hdel.split('_');const arr=k==='bp'?H.bp:H.glu;const i=arr.findIndex(r=>r.at===+at);if(i>=0)arr.splice(i,1);saveH();renderHist()});
+$('hCopy').onclick=async()=>{const L=readings();if(!L.length)return toast('No readings to copy yet');
+  const cell=v=>{let s=v==null?'':String(v);if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const rows=[['Date','Time','Type','Top (mmHg)','Bottom (mmHg)','Pulse','Glucose (mg/dL)','When','Flag','Notes']].concat(L.map(({k,r})=>{const d=new Date(r.at);return [dk(d),p2(d.getHours())+':'+p2(d.getMinutes()),k==='bp'?'Blood pressure':'Glucose',r.s,r.d,r.p,r.g,k==='g'?WHEN[r.w]:'',k==='bp'?bpFlag(r.s,r.d):gluFlag(r.g),r.n]}));
+  try{await navigator.clipboard.writeText(rows.map(x=>x.map(cell).join(',')).join('\n'));toast('Copied. Paste it into a message or a spreadsheet.')}catch(err){toast('Copy did not work on this phone')}};
+// flag levels
+function renderTh(){const t=th();$('hTh').innerHTML=Object.keys(DEF_TH).map(k=>'<label class="label">'+TH_LABEL[k]+'<input type="number" inputmode="numeric" id="th_'+k+'" value="'+t[k]+'"></label>').join('')}
+$('hThSave').onclick=()=>{const t={};for(const k in DEF_TH){const v=num('th_'+k);if(!intIn(v,1,2000))return toast(TH_LABEL[k]+' must be a whole number');t[k]=v}
+  if(!(t.sy<t.sr))return toast('Top number red must be higher than yellow');if(!(t.dy<t.dr))return toast('Bottom number red must be higher than yellow');
+  if(!(t.lr<t.ly&&t.ly<t.hy&&t.hy<t.hr))return toast('Sugar levels must go low red, low yellow, high yellow, high red');H.th=t;saveH();toast('Flag levels saved');renderHealth()};
+$('hThReset').onclick=()=>{H.th=null;saveH();renderTh();renderHist();toast('Using the usual levels')};
+function renderHealth(){renderMeds();renderWater();renderVitals();renderFood();renderHist();renderTh()}
+
+// daily devotion: morning routine
+const DV=Object.assign({items:['Quiet time','Scripture reading','Prayer','Gratitude','Plan the day'].map((l,i)=>({id:'i'+i,l})),done:{},remind:''},store.get('dv',{}));
+const saveDV=()=>store.set('dv',DV);
+let dvEdit=false;
+function dvStreak(){const days=new Set(Object.keys(DV.done).filter(d=>DV.done[d].length));let c=new Date();if(!days.has(dk(c)))c.setDate(c.getDate()-1);let n=0;while(days.has(dk(c))){n++;c.setDate(c.getDate()-1)}return n}
+function renderMorning(){const t=dk(),done=new Set(DV.done[t]||[]),got=DV.items.filter(i=>done.has(i.id)).length,s=dvStreak();
+  let h='<div class="row" style="justify-content:space-between"><h3 style="margin:0">Morning routine</h3><span class="pill streak">'+s+' '+(s===1?'day':'days')+' in a row</span></div>'+
+   '<div class="bar" style="margin:10px 0 4px"><i style="width:'+(DV.items.length?got/DV.items.length*100:0)+'%"></i></div><p class="label">'+got+' of '+DV.items.length+' done</p>';
+  if(dvEdit){h+=DV.items.map((it,i)=>'<div class="req" style="padding:8px 0"><input type="text" data-dvren="'+i+'" value="'+esc(it.l)+'" maxlength="80" aria-label="Rename '+esc(it.l)+'"><div class="acts"><button class="btn ghost small" data-dvup="'+i+'"'+(i===0?' disabled':'')+'>Up</button><button class="btn ghost small" data-dvdn="'+i+'"'+(i===DV.items.length-1?' disabled':'')+'>Down</button><button class="btn ghost small" data-dvdel="'+i+'">Delete</button></div></div>').join('')+
+   '<div class="row" style="margin-top:8px"><input type="text" id="dvNew" maxlength="80" placeholder="New item, like Worship" style="flex:1;min-width:0"><button class="btn small" id="dvAdd">Add item</button></div>'+
+   '<p class="label" style="margin-top:12px">Reminder time</p><div class="row"><input type="time" id="dvTime" value="'+esc(DV.remind)+'" style="max-width:160px"><button class="btn small ghost" id="dvTimeSave">Save time</button></div><p class="note">This is shown here only. No notification is sent.</p>';}
+  else h+=DV.items.length?DV.items.map(it=>'<button class="dvitem'+(done.has(it.id)?' on':'')+'" role="checkbox" aria-checked="'+done.has(it.id)+'" data-dvt="'+it.id+'"><span class="ck">'+(done.has(it.id)?'✓':'')+'</span><span>'+esc(it.l)+'</span></button>').join(''):'<p class="note">Your checklist is empty. Tap Edit checklist to add an item.</p>';
+  if(!dvEdit&&DV.remind){const [hh,mm]=DV.remind.split(':').map(Number);h+='<p class="note">Your morning reminder time is '+((hh%12)||12)+':'+p2(mm)+' '+(hh<12?'AM':'PM')+'.</p>'}
+  h+='<button class="btn ghost wide" id="dvEditBtn" style="margin-top:10px">'+(dvEdit?'Done editing':'Edit checklist')+'</button>';
+  $('morning').innerHTML=h}
+$('morning').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=dk();
+  if(b.dataset.dvt){const L=new Set(DV.done[t]||[]);L.has(b.dataset.dvt)?L.delete(b.dataset.dvt):L.add(b.dataset.dvt);DV.done[t]=[...L];saveDV();renderMorning();return}
+  if(b.id==='dvEditBtn'){dvEdit=!dvEdit;renderMorning();return}
+  if(b.id==='dvAdd'){const v=$('dvNew').value.trim();if(!v)return toast('Give the item a name');DV.items.push({id:'i'+Date.now(),l:v});saveDV();renderMorning();toast('Item added');return}
+  if(b.id==='dvTimeSave'){DV.remind=$('dvTime').value||'';saveDV();toast(DV.remind?'Reminder time saved':'Reminder time cleared');return}
+  const sw=(i,j)=>{[DV.items[i],DV.items[j]]=[DV.items[j],DV.items[i]];saveDV();renderMorning()};
+  if(b.dataset.dvup)return sw(+b.dataset.dvup,+b.dataset.dvup-1);
+  if(b.dataset.dvdn)return sw(+b.dataset.dvdn,+b.dataset.dvdn+1);
+  if(b.dataset.dvdel){if(b.dataset.sure){DV.items.splice(+b.dataset.dvdel,1);saveDV();renderMorning();toast('Item deleted')}else{b.dataset.sure=1;b.textContent='Confirm'}}});
+$('morning').addEventListener('change',e=>{const i=e.target.dataset.dvren;if(i==null)return;const v=e.target.value.trim();if(v){DV.items[+i].l=v;saveDV();toast('Item renamed')}else e.target.value=DV.items[+i].l});
+
+// fasting
+const FT={full:'Full',partial:'Partial',daniel:'Daniel',other:'Other'};
+const FS=Object.assign({days:{},intent:{}},store.get('fast',{}));const saveFS=()=>store.set('fast',FS);
+let fMonth=dk().slice(0,7),fSel=null;
+function renderFast(){const [y,m]=fMonth.split('-').map(Number),first=new Date(y,m-1,1),n=new Date(y,m,0).getDate(),today=dk(),name=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  $('fMonth').textContent=name;
+  let g=['S','M','T','W','T','F','S'].map(d=>'<span class="wd">'+d+'</span>').join('')+'<span></span>'.repeat(first.getDay());
+  for(let d=1;d<=n;d++){const k=fMonth+'-'+p2(d),f=FS.days[k];g+='<button class="fd'+(f?' on':'')+(k===today?' today':'')+(k===fSel?' sel':'')+'" data-fd="'+k+'" aria-label="'+esc(new Date(y,m-1,d).toLocaleDateString(undefined,{month:'long',day:'numeric'}))+', '+(f?FT[f.t]+' fast':'not a fast day')+'">'+d+(f?'<small>'+FT[f.t][0]+'</small>':'')+'</button>'}
+  $('fGrid').innerHTML=g;
+  const mine=Object.keys(FS.days).filter(k=>k.startsWith(fMonth)).sort(),br=Object.keys(FT).map(t=>[FT[t],mine.filter(k=>FS.days[k].t===t).length]).filter(x=>x[1]);
+  $('fSum').innerHTML='<p class="big" style="font-size:20px">Days fasted in '+esc(name)+': '+mine.length+'</p>'+(br.length?'<p class="note">'+br.map(x=>x[0]+' '+x[1]).join(' · ')+'</p>':'')+mine.map(k=>'<p style="margin:4px 0"><b>'+esc(new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+' · '+FT[FS.days[k].t]+' fast</b>'+(FS.days[k].n?'<br><span class="note">'+esc(FS.days[k].n)+'</span>':'')+'</p>').join('');
+  $('fIntent').value=FS.intent[fMonth]||'';
+  const P=$('fPanel');if(!fSel||!fSel.startsWith(fMonth)){P.hidden=true;return}P.hidden=false;const f=FS.days[fSel];
+  $('fPanelT').textContent=new Date(fSel+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  P.querySelectorAll('input[name=ftype]').forEach(r=>r.checked=r.value===(f?f.t:'full'));$('fNotes').value=f?f.n:'';$('fSave').textContent=f?'Save changes':'Mark as fast day';$('fDel').hidden=!f;$('fDel').textContent='Remove';delete $('fDel').dataset.sure}
+$('fPrev').onclick=()=>{const [y,m]=fMonth.split('-').map(Number),d=new Date(y,m-2,1);fMonth=d.getFullYear()+'-'+p2(d.getMonth()+1);renderFast()};
+$('fNext').onclick=()=>{const [y,m]=fMonth.split('-').map(Number),d=new Date(y,m,1);fMonth=d.getFullYear()+'-'+p2(d.getMonth()+1);renderFast()};
+$('fGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(!b)return;fSel=b.dataset.fd;renderFast();$('fPanel').scrollIntoView({block:'nearest'})});
+$('fSave').onclick=()=>{const t=($('fPanel').querySelector('input[name=ftype]:checked')||{}).value||'full';FS.days[fSel]={t,n:$('fNotes').value.trim().slice(0,2000)};saveFS();fSel=null;renderFast();toast('Fast day saved')};
+$('fDel').onclick=()=>{const b=$('fDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}delete FS.days[fSel];saveFS();fSel=null;renderFast();toast('Fast day removed')};
+$('fClose').onclick=()=>{fSel=null;renderFast()};
+$('fIntentSave').onclick=()=>{FS.intent[fMonth]=$('fIntent').value.trim().slice(0,1000);saveFS();toast('Intention saved')};
+
+// reflections and more reading plans
+const REFL=store.get('refl',{});
+function renderRefl(){$('reflLabel').textContent='My reflection for day '+cur+' (optional)';$('refl').value=REFL[cur]||''}
+$('reflSave').onclick=()=>{const v=$('refl').value.trim().slice(0,4000);if(v)REFL[cur]=v;else delete REFL[cur];store.set('refl',REFL);toast(v?'Reflection saved':'Reflection cleared')};
+const XPLANS=[['nt90','New Testament in 90 days',90,39,66],['pp60','Psalms and Proverbs in 60 days',60,18,20]];
+function planChapters(from,to){const L=[];for(let b=from;b<to;b++)for(let c=1;c<=BOOKS[b][1];c++)L.push([b,c]);return L}
+function planSegs(ch,days,day){const s=ch.slice(Math.floor((day-1)*ch.length/days),Math.floor(day*ch.length/days)),out=[];for(const [b,c] of s){const l=out[out.length-1];if(l&&l[0]===b&&l[2]===c-1)l[2]=c;else out.push([b,c,c])}return out}
+const XP=Object.assign({},store.get('xplans',{}));
+function renderXPlans(){$('xplans').innerHTML=XPLANS.map(([k,nm,days,f,t])=>{const done=new Set(XP[k]||[]);let next=0;for(let d=1;d<=days;d++)if(!done.has(d)){next=d;break}
+  return '<div class="req"><div class="t"><b>'+esc(nm)+'</b></div><div class="bar" style="margin:6px 0"><i style="width:'+(done.size/days*100).toFixed(1)+'%"></i></div><div class="d">'+done.size+' of '+days+' days read'+(next?' · Next: day '+next+', '+esc(refText(planSegs(planChapters(f,t),days,next))):' · Plan complete')+'</div>'+(next?'<div class="acts"><button class="btn small" data-xopen="'+k+'_'+next+'">Read day '+next+'</button><button class="btn ghost small" data-xdone="'+k+'_'+next+'">Mark day '+next+' read</button></div>':'')+'</div>'}).join('')}
+$('xplans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [k,d]=(b.dataset.xopen||b.dataset.xdone||'').split('_');const P=XPLANS.find(x=>x[0]===k);if(!P)return;
+  if(b.dataset.xopen){$('markRead').hidden=true;$('reflBox').hidden=true;showSegs(planSegs(planChapters(P[3],P[4]),P[2],+d),P[1]+', day '+d);$('passage').scrollIntoView({behavior:'smooth'})}
+  else{XP[k]=[...new Set([...(XP[k]||[]),+d])];store.set('xplans',XP);renderXPlans();toast('Day '+d+' marked as read')}});
+
+// Bible study manual: eight areas of study plus angels
+const STUDY=[
+{k:'bib',n:'Bibliology',p:'The study of the Bible',m:'Where the Bible came from, why we can trust it, and how to use it.',
+ q:['Where did the Bible come from?','Why can I trust what it says?','How should the Bible shape my daily life?'],
+ t:[['God breathed out all Scripture, and it equips us for every good work.','2 Timothy 3:16-17'],['The prophets spoke from God as the Holy Spirit moved them.','2 Peter 1:20-21'],['The grass withers, but God\'s word stands forever.','Isaiah 40:8'],['God\'s word is living and sharp, and it judges the thoughts of the heart.','Hebrews 4:12'],['Jesus said that Scripture cannot be broken.','John 10:35']],
+ mv:'Psalms 119:105',fam:'What is one verse that has helped our family this year?',live:'Read one chapter a day this week before you check your phone.'},
+{k:'god',n:'Theology Proper',p:'The study of God',m:'Who God is and what He is like.',
+ q:['Who is God?','What is God like?','How can I know Him and not just know about Him?'],
+ t:[['The LORD our God is one, and we love Him with all our heart.','Deuteronomy 6:4-5'],['God has no beginning and no end.','Psalms 90:2'],['God is holy, holy, holy.','Isaiah 6:3'],['God is love.','1 John 4:7-8'],['God does not change.','Malachi 3:6'],['God knows us fully and is with us everywhere.','Psalms 139:1-10'],['Whoever has seen Jesus has seen the Father.','John 14:9']],
+ mv:'Psalms 90:2',fam:'Which thing about God are you most thankful for today?',live:'Each morning this week, thank God for one thing about who He is.'},
+{k:'cos',n:'Cosmology',p:'The study of creation',m:'How and why God made the world, and our place in it.',
+ q:['Who made the world, and how?','What does it mean that people are made in God\'s image?','How should I care for what God made?'],
+ t:[['In the beginning, God created the heavens and the earth.','Genesis 1:1'],['God made people in His image, male and female.','Genesis 1:26-27'],['God saw everything He made, and it was very good.','Genesis 1:31'],['God rested on the seventh day, blessed it and made it holy.','Genesis 2:1-3'],['The worlds were made by the word of God.','Hebrews 11:3'],['All things were made through Christ, and in Him all things hold together.','Colossians 1:16-17'],['The heavens declare the glory of God.','Psalms 19:1']],
+ mv:'Genesis 1:1',fam:'Where did you see God\'s creation this week?',live:'Take a family walk on the Sabbath and name ten things God made.'},
+{k:'chr',n:'Christology',p:'The study of Jesus Christ',m:'Who Jesus is and what He has done.',
+ q:['Who is Jesus?','Why did He come, die and rise again?','What is He doing now, and what will He do?'],
+ t:[['The Word was with God in the beginning, and the Word became flesh.','John 1:1-14'],['Jesus was born of a virgin, and His name is Immanuel, God with us.','Matthew 1:20-23'],['Jesus was tempted in every way, yet without sin.','Hebrews 4:15'],['Christ died for our sins, was buried and was raised on the third day.','1 Corinthians 15:3-4'],['Jesus humbled Himself, and every knee will bow to Him.','Philippians 2:5-11'],['Jesus lives to pray for those who come to God through Him.','Hebrews 7:25'],['This same Jesus will come back.','Acts 1:9-11']],
+ mv:'John 1:14',fam:'What is your favorite story about Jesus, and why?',live:'Read one chapter of the Gospel of Mark each day this week.'},
+{k:'sot',n:'Soteriology',p:'The study of salvation',m:'How God saves people and makes them new.',
+ q:['Why do people need to be saved?','How does God save us?','How does a saved person live?'],
+ t:[['All have sinned and fall short of the glory of God.','Romans 3:23'],['The wages of sin is death, but God\'s gift is eternal life.','Romans 6:23'],['God so loved the world that He gave His only Son.','John 3:16'],['We are saved by grace through faith, not by works, and made for good works.','Ephesians 2:8-10'],['Repent and be baptized in the name of Jesus.','Acts 2:38'],['Anyone in Christ is a new creation.','2 Corinthians 5:17'],['Work out your salvation, because God is working in you.','Philippians 2:12-13']],
+ mv:'Ephesians 2:8-9',fam:'What does grace mean? Try to say it in your own words.',live:'Write down your own story of how God found you, and share it with one person.'},
+{k:'pne',n:'Pneumatology',p:'The study of the Holy Spirit',m:'Who the Holy Spirit is and what He does in us and through us.',
+ q:['Who is the Holy Spirit?','What does the Spirit do in a believer?','How do I walk by the Spirit day by day?'],
+ t:[['The Helper teaches us and reminds us of what Jesus said.','John 14:26'],['The Spirit guides us into all truth.','John 16:13'],['We must be born of water and the Spirit.','John 3:5-8'],['The Spirit gives power to tell others about Jesus.','Acts 1:8'],['The Spirit helps us pray when we do not know what to say.','Romans 8:26-27'],['The Spirit gives gifts to each person for the good of all.','1 Corinthians 12:4-11'],['The fruit of the Spirit is love, joy, peace and more.','Galatians 5:22-25']],
+ mv:'Galatians 5:22-23',fam:'Which fruit of the Spirit do you want to grow in this week?',live:'Before each day starts, pray: "Holy Spirit, lead me today."'},
+{k:'ecc',n:'Ecclesiology',p:'The study of the church',m:'What God\'s people are, how they gather and what they are sent to do.',
+ q:['What is the church?','Why do believers need each other?','What has Jesus sent His church to do?'],
+ t:[['Jesus said, "I will build my assembly."','Matthew 16:18'],['The first believers devoted themselves to teaching, fellowship, the breaking of bread and prayer.','Acts 2:42-47'],['We are one body with many parts, and every part matters.','1 Corinthians 12:12-27'],['Do not stop meeting together. Encourage one another.','Hebrews 10:24-25'],['Go and make disciples, baptizing and teaching them.','Matthew 28:19-20'],['The Lord\'s Supper is done in remembrance of Him.','1 Corinthians 11:23-26'],['Leaders shepherd God\'s flock willingly, as examples.','1 Peter 5:1-4']],
+ mv:'Hebrews 10:24-25',fam:'Who in our church family could we encourage this week?',live:'Call or text one person from the prayer line to encourage them.'},
+{k:'esc',n:'Eschatology',p:'The study of last things',m:'What the Bible says about Jesus\' return, the resurrection and the world to come.',
+ q:['What does the Bible promise about Jesus\' return?','What happens to those who have died in Christ?','How should I live while I wait?'],
+ t:[['No one knows the day or the hour.','Matthew 24:36-44'],['The dead in Christ will rise, and we will be with the Lord.','1 Thessalonians 4:13-18'],['We will be changed in a moment, and death will lose its sting.','1 Corinthians 15:51-57'],['We must all appear before the judgment seat of Christ.','2 Corinthians 5:10'],['God will make a new heaven and a new earth, and wipe away every tear.','Revelation 21:1-5'],['Since all this is coming, live holy lives and look forward to it.','2 Peter 3:10-14']],
+ mv:'Revelation 21:4',fam:'What are you most looking forward to when Jesus comes back?',live:'Ask: if Jesus came back this week, what would I want Him to find me doing?',
+ note:'Christians hold different views on the order of end-time events. Study the passages together and talk them over with your pastor.'},
+{k:'ang',n:'Angelology',p:'The study of angels',m:'What the Bible says about angels, and about Satan and the angels who fell.',
+ q:['What are angels, and who made them?','What do angels do?','How do I stand firm against the enemy?'],
+ t:[['God created all things, in heaven and on earth, seen and unseen.','Colossians 1:16'],['Angels are spirits sent to serve those who will receive salvation.','Hebrews 1:14'],['The angel of the LORD camps around those who fear Him.','Psalms 34:7'],['Angels carry God\'s messages, as Gabriel did to Mary.','Luke 1:26-38'],['Countless angels worship the Lamb.','Revelation 5:11-12'],['Do not worship angels. Worship God.','Revelation 22:8-9'],['Some angels did not keep their place and are kept for judgment.','Jude 1:6'],['The devil and his angels were thrown down.','Revelation 12:7-9'],['Satan can pretend to be an angel of light, so test every message by God\'s word.','2 Corinthians 11:14'],['Submit to God, resist the devil, and he will flee.','James 4:7'],['Put on the whole armor of God.','Ephesians 6:10-18']],
+ mv:'Psalms 34:7',fam:'How does it help to know God sends His angels to care for us?',live:'Read Ephesians 6:10-18 each morning this week and pray through each piece of armor.'}];
+const HOWTO=[['Pray first','Ask God to open your eyes before you read.','Psalms 119:18'],['Read it all','Read the whole passage, and the verses before and after it.',''],['Look closely','Ask who, what, where and when. Write down what stands out.',''],['Ask what it meant then','Think about the first people who heard it. Let other verses explain this one.','Acts 17:11'],['Ask what it means now','What does this teach about God, and what should change in me?','2 Timothy 2:15'],['Live it','Pick one thing to do this week. Hearing is not enough.','James 1:22'],['Share it','Tell your family or the prayer line what you learned.','Deuteronomy 6:6-7']];
+const BIDX={};BOOKS.forEach((b,i)=>BIDX[b[0]]=i);
+function parseRef(r){const m=r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/);if(!m||!(m[1] in BIDX))return null;return {b:BIDX[m[1]],c:+m[2],v1:m[3]?+m[3]:0,v2:m[4]?+m[4]:(m[3]?+m[3]:0)}}
+async function refHTML(r){const R=parseRef(r);if(!R)return '';const bk=await book(R.b);const ch=bk.c[R.c-1]||[];
+  const vs=R.v1?ch.slice(R.v1-1,R.v2).map((t,i)=>'<sup>'+(R.v1+i)+'</sup> '+esc(t)).join(' '):ch.map((t,i)=>'<sup>'+(i+1)+'</sup> '+esc(t)).join(' ');
+  return '<div class="verse" style="font-size:16px">'+vs+'<cite>'+esc(r)+' (WEB)</cite></div>'}
+const refBtn=r=>'<button class="linkbtn" data-sref="'+esc(r)+'">'+esc(r)+'</button>';
+function renderStudy(){
+  const done=new Set(store.get('studied',[])),notes=store.get('studyn',{});
+  $('studyProg').textContent=done.size+' of '+STUDY.length+' areas studied';
+  $('howto').innerHTML=HOWTO.map((h,i)=>'<li><b>'+(i+1)+'. '+esc(h[0])+'</b><span>'+esc(h[1])+(h[2]?' '+refBtn(h[2]):'')+'<span data-sbox="'+esc(h[2])+'"></span></span></li>').join('');
+  $('studyList').innerHTML=STUDY.map((S,i)=>'<details class="pillar" id="study-'+S.k+'"><summary><span class="n" style="background:'+(done.has(S.k)?'var(--teal)':'var(--gold)')+'">'+String(i+1).padStart(2,'0')+'</span><span><span class="nm">'+esc(S.n)+'</span><br><span class="mn">'+esc(S.p)+(done.has(S.k)?' · studied':'')+'</span></span><span class="chev">›</span></summary><div class="body">'+
+    '<p>'+esc(S.m)+'</p><p class="label">Questions to ask</p><ul style="margin:0 0 10px;padding-left:20px">'+S.q.map(x=>'<li style="margin:4px 0">'+esc(x)+'</li>').join('')+'</ul>'+
+    '<p class="label">What the Bible says</p><p class="note" style="margin-top:0">Tap a verse to read it.</p><ul style="margin:0 0 10px;padding-left:20px">'+S.t.map(x=>'<li style="margin:6px 0">'+esc(x[0])+' '+refBtn(x[1])+'<span data-sbox="'+esc(x[1])+'"></span></li>').join('')+'</ul>'+
+    (S.note?'<div class="ask">'+esc(S.note)+'</div>':'')+
+    '<p class="label" style="margin-top:12px">Memory verse</p><p>'+refBtn(S.mv)+'<span data-sbox="'+esc(S.mv)+'"></span></p>'+
+    '<div class="ask"><b>Talk about it as a family:</b> '+esc(S.fam)+'</div><div class="ask"><b>Live it this week:</b> '+esc(S.live)+'</div>'+
+    '<label class="label" style="margin-top:12px;display:block">My notes<textarea data-snote="'+S.k+'" placeholder="What did God show you?">'+esc(notes[S.k]||'')+'</textarea></label>'+
+    '<div class="row" style="margin-top:8px"><button class="btn small'+(done.has(S.k)?' ghost':'')+'" data-sdone="'+S.k+'">'+(done.has(S.k)?'Studied ✓':'Mark as studied')+'</button></div></div></details>').join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sref]');if(b){const box=b.parentElement.querySelector('[data-sbox="'+b.dataset.sref+'"]');if(!box)return;if(box.innerHTML){box.innerHTML='';return}
+    box.innerHTML='<p class="note">Loading…</p>';try{box.innerHTML=await refHTML(b.dataset.sref)}catch(err){box.innerHTML='<p class="note">The verse could not load just now. Check your connection.</p>'}return}
+  const d=e.target.closest('[data-sdone]');if(d){const s=new Set(store.get('studied',[]));s.has(d.dataset.sdone)?s.delete(d.dataset.sdone):(s.add(d.dataset.sdone),toast('Well done'));store.set('studied',[...s]);const op=document.getElementById('study-'+d.dataset.sdone);renderStudy();const np=document.getElementById('study-'+d.dataset.sdone);if(np)np.open=true}});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-snote]');if(!t)return;const n=store.get('studyn',{});n[t.dataset.snote]=t.value.slice(0,5000);store.set('studyn',n)});
+renderStudy();
+
+// shared prayer wall (website: Supabase functions, group code)
+const OVDB={url:'https://qqxwloykepvuviytwtib.supabase.co',key:'sb_publishable_M5_HcaBHtbkCRDCaxzyY8Q_b_t-thyq'};
+const WALL={token:localStorage.getItem('ov.wtoken')||'',me:null,posts:[],timer:null,busy:false};
+const CATW={personal:'Personal',family:'Family',others:'Others'};
+function wallStatus(t){$('wallStatus').textContent=t}
+async function rpc(fn,args){
+  const r=await fetch(OVDB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:OVDB.key,Authorization:'Bearer '+OVDB.key},body:JSON.stringify(args)});
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){const m=(j&&(j.message||j.hint))||'error';const e=new Error(m);e.code=m;throw e}
+  return j}
+const errText=e=>{const c=String(e&&e.code||'');
+  if(c.includes('wrong_code'))return 'That group code did not match. Ask the prayer line leader for it.';
+  if(c.includes('name_needed'))return 'Please type your name.';
+  if(c.includes('too_many'))return 'You have shared 10 requests today. You can share more tomorrow.';
+  if(c.includes('removed'))return 'Your access to the wall was removed. Ask the prayer line leader.';
+  if(c.includes('not_allowed'))return 'Only the person who posted it or the leader can remove it.';
+  return 'That did not work. Check your connection and try again.'};
+function showJoin(on){$('wallJoin').hidden=!on;$('wallForm').hidden=on;$('wall').hidden=on}
+async function startWall(){
+  if(!WALL.token){showJoin(true);wallStatus('');return}
+  showJoin(false);await loadWall();
+  clearInterval(WALL.timer);WALL.timer=setInterval(()=>{if($('v-pray').classList.contains('on')&&!document.hidden)loadWall()},20000)}
+async function loadWall(){
+  try{const d=await rpc('ov_wall',{p_token:WALL.token});WALL.me=d.me;WALL.posts=d.posts||[];wallStatus(WALL.me.admin?'You are the wall leader. You can remove any post.':'');renderWall()}
+  catch(e){const c=String(e.code||'');if(c.includes('not_joined')||c.includes('removed')){localStorage.removeItem('ov.wtoken');WALL.token='';showJoin(true);wallStatus(c.includes('removed')?errText(e):'')}
+    else wallStatus('The prayer wall could not load just now. Check your connection.')}}
+function renderWall(){
+  const L=WALL.posts;
+  if(!L.length){$('wall').innerHTML='<p class="note" style="margin:0">No requests on the wall yet. Be the first to share one.</p>';return}
+  $('wall').innerHTML=L.map(p=>{const nm=p.mine?(p.anon?'You (name hidden)':'You'):(p.name||'A member'),n=+p.prayed||0;
+    return '<div class="req'+(p.done?' done':'')+'"><div class="d">'+esc(nm)+' · '+esc(CATW[p.cat]||'Others')+' · '+esc(new Date(+p.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+(p.done?' · <b style="color:var(--teal)">Answered</b>':'')+'</div><div class="t">'+esc(p.body)+'</div>'+(p.done&&p.testimony?'<div class="ask"><b>Testimony:</b> '+esc(p.testimony)+'</div>':'')+
+    '<div class="d" style="margin-top:4px">'+(n?n+' '+(n===1?'person has':'people have')+' prayed':'Be the first to pray')+'</div><div class="acts">'+(!p.done?'<button class="btn small'+(p.iprayed?' ghost':'')+'" data-wpray="'+p.id+'">'+(p.iprayed?'I prayed ✓':'I prayed')+'</button>':'')+
+    (p.mine?(p.done?'<button class="btn ghost small" data-wundo="'+p.id+'">Still praying</button>':'<button class="btn ghost small" data-wans="'+p.id+'">Answered</button>'):'')+
+    ((p.mine||WALL.me&&WALL.me.admin)?'<button class="btn ghost small" data-wdel="'+p.id+'">Remove</button>':'')+
+    (!p.mine&&WALL.me&&WALL.me.admin?'<button class="btn ghost small" data-wblock="'+p.id+'">Remove and block</button>':'')+'</div><div data-wform="'+p.id+'"></div></div>'}).join('')+(L.length>=50?'<p class="note">Showing the newest 50.</p>':'')}
+async function act(fn,args,ok){if(WALL.busy)return;WALL.busy=true;try{await rpc(fn,Object.assign({p_token:WALL.token},args));if(ok)toast(ok);await loadWall()}catch(e){toast(errText(e))}finally{WALL.busy=false}}
+$('wallJoinBtn').onclick=async()=>{const nm=$('wallJoinName').value.trim(),code=$('wallJoinCode').value.trim();
+  if(!nm){$('wallJoinName').focus();return}if(!code){$('wallJoinCode').focus();return}
+  try{const r=await rpc('ov_join',{p_code:code,p_name:nm});WALL.token=r.token;localStorage.setItem('ov.wtoken',r.token);$('wallJoinCode').value='';toast(r.admin?'Welcome, leader':'Welcome to the prayer wall');startWall()}catch(e){wallStatus(errText(e))}};
+$('wallPost').onclick=async()=>{const t=$('wallText').value.trim();if(!t){$('wallText').focus();return}
+  await act('ov_post',{p_body:t.slice(0,1000),p_cat:$('wallCat').value,p_anon:!$('wallName').checked},'Shared on the prayer wall');$('wallText').value=''};
+$('wall').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.wpray)return act('ov_pray',{p_post:+b.dataset.wpray});
+  if(b.dataset.wans){const f=$('wall').querySelector('[data-wform="'+b.dataset.wans+'"]');f.innerHTML='<label class="label" style="margin-top:8px;display:block">What did God do? (optional)<textarea data-wts></textarea></label><div class="row" style="margin-top:6px"><button class="btn small" data-wsave="'+b.dataset.wans+'">Save</button></div>';return}
+  if(b.dataset.wsave)return act('ov_answer',{p_post:+b.dataset.wsave,p_done:true,p_testimony:(b.closest('[data-wform]').querySelector('[data-wts]').value||'').trim().slice(0,1000)},'Praise God!');
+  if(b.dataset.wundo)return act('ov_answer',{p_post:+b.dataset.wundo,p_done:false,p_testimony:''});
+  const id=b.dataset.wdel||b.dataset.wblock;if(id){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to '+(b.dataset.wblock?'remove and block':'remove');return}
+    return act('ov_remove',{p_post:+id,p_block:!!b.dataset.wblock},'Removed from the wall')}});
+$('wallLeave').onclick=()=>{if(!confirm('Leave the prayer wall on this phone? You can join again with the group code.'))return;localStorage.removeItem('ov.wtoken');WALL.token='';WALL.me=null;showJoin(true);wallStatus('')};
+startWall();
+
+
+// routing
+const VIEWS=['today','bible','pray','make-room','study','health','game'];
+let gameOn=false,bibleShown=false;
+function route(){let v=(location.hash||'#today').slice(1);if(!VIEWS.includes(v))v='today';
+  VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
+  document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.dataset.t===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='today'){renderToday();renderMorning()}
+  if(v==='bible'){renderXPlans();if(!bibleShown){bibleShown=true;renderDay(0)}}
+  if(v==='pray'){renderReqs();renderToday();renderFast()}
+  if(v==='health')renderHealth();
+  if(v==='study')renderStudy();
+  if(v==='game'&&!gameOn){gameOn=true;window.ovStartGame&&window.ovStartGame()}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-day],a[data-pillar],a[data-focus],a[data-sabbath],a[data-week]');
+  if(a&&a.dataset.week){setTimeout(()=>{const d=$('week-'+a.dataset.week);if(d){d.open=true;d.scrollIntoView()}},30)}
+  if(a&&a.dataset.sabbath){setTimeout(()=>$('sabbathCard').scrollIntoView(),30)}if(!a)return;
+  if(a.dataset.day){cur=clampDay(+a.dataset.day);bibleShown=true;setTimeout(()=>renderDay(1),0)}
+  if(a.dataset.pillar){setTimeout(()=>{const d=$('pillar-'+a.dataset.pillar);if(d){d.open=true;d.scrollIntoView()}},30)}
+  if(a.dataset.focus){setTimeout(()=>{const f=$(a.dataset.focus);f&&f.scrollIntoView({block:'center'});f&&f.focus()},30)}});
+window.addEventListener('hashchange',route);
+document.body.classList.toggle('sabbath',sabbath());setSize();route();
+setInterval(()=>{if($('v-today').classList.contains('on')||$('v-pray').classList.contains('on'))renderToday()},60000);
+}
+</script>
+<script>
+window.ovStartGame=()=>{document.getElementById("gameNote").textContent="Tap the game to start. You can also open it full screen."};
+if(document.getElementById('v-game').classList.contains('on'))window.ovStartGame();
+</script>
+
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
