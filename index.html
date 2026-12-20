@@ -177,7 +177,9 @@ body.sabbath .prog{display:none}
       <div class="card gold" id="todayPillar"></div>
       <div class="card" id="todayList"></div>
     </div>
+    <div class="card gold" id="todayGates" style="margin-top:14px"></div>
     <div class="card gold" id="todayFocus" style="margin-top:14px"></div>
+    <div class="card" id="todayBetter" style="margin-top:14px"></div>
     <div class="card" id="morning" style="margin-top:14px"></div>
   </div>
 </section>
@@ -319,9 +321,20 @@ body.sabbath .prog{display:none}
   </div>
 </div></section>
 
+<section class="view" id="v-gates"><div class="wrap">
+  <h2>Guard Your Gates</h2>
+  <p class="note">Every day: saw, desired, took. Win at the first gate.</p>
+  <div id="gatesBody"></div>
+</div></section>
+
 <section class="view" id="v-focus"><div class="wrap">
   <h2>Focus of the month</h2>
   <div id="focusBody"></div>
+</div></section>
+
+<section class="view" id="v-better"><div class="wrap">
+  <h2>1% better</h2>
+  <div id="betterBody"></div>
 </div></section>
 
 <section class="view" id="v-study"><div class="wrap">
@@ -811,41 +824,90 @@ function renderStudy(){
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sref]');if(b){const box=b.parentElement.querySelector('[data-sbox="'+b.dataset.sref+'"]');if(!box)return;if(box.innerHTML){box.innerHTML='';return}
     box.innerHTML='<p class="note">Loading…</p>';try{box.innerHTML=await refHTML(b.dataset.sref)}catch(err){box.innerHTML='<p class="note">The verse could not load just now. Check your connection.</p>'}return}
   const d=e.target.closest('[data-sdone]');if(d){const s=new Set(store.get('studied',[]));s.has(d.dataset.sdone)?s.delete(d.dataset.sdone):(s.add(d.dataset.sdone),toast('Well done'));store.set('studied',[...s]);const op=document.getElementById('study-'+d.dataset.sdone);renderStudy();const np=document.getElementById('study-'+d.dataset.sdone);if(np)np.open=true}});
-// Focus of the month. To change it, add a new entry at the end of FOCUS with the month it starts.
-const FOCUS=[
- {month:"2027-01",title:"Guard Your Gates",sub:"Saw, desired, took",
-  intro:"Eve, Achan and Samson fell the same way: they saw, they desired, they took. This month we win the battle at the first gate, our eyes, before a look grows into wanting.",
-  verses:["Genesis 3:6","Joshua 7:21","Judges 16:21","James 1:14-15"],
-  memory:"Job 31:1",
-  steps:[["Morning covenant","Before you pick up your phone, give your eyes to God for the day. Pray this verse in your own words.","Job 31:1"],
-   ["Name today's gates","Think of where your eyes could wander today: your phone, a screen, a place. Decide now how you will turn away.",""],
-   ["Catch the first look","When something starts to pull your eyes, notice it right away. That is the first gate, and the easiest place to win.",""],
-   ["Turn, replace, pray","Look away within a few seconds. Say this verse, then pray one short line asking God for help.","Psalms 119:37"],
-   ["Evening review","Before bed, ask: where did I win at the first gate today? Where did a look grow into wanting? Confess it, thank God and start fresh.","1 John 1:9"]],
-  days:[["The first gate","Eve saw, desired and took.",["Genesis 3:1-13"]],
-   ["Achan's confession","He saw, he coveted, he took.",["Joshua 7:16-26"]],
-   ["Samson's eyes","What his eyes chased, he lost.",["Judges 14:1-3","Judges 16:15-22"]],
-   ["David on the rooftop","A look that was not turned away.",["2 Samuel 11:1-5"]],
-   ["How desire grows","Desire conceives, and then it gives birth to sin.",["James 1:12-18"]],
-   ["The covenant","Job made a promise with his eyes.",["Job 31:1-4","Psalms 101:2-3"]],
-   ["What to look at instead","Fill your eyes and mind with what is good.",["Philippians 4:8","1 Corinthians 10:13","Proverbs 4:23-27"]]],
-  prayer:"Lord, I make a covenant with my eyes today. When I see what pulls me, help me turn away quickly. Fill my heart with what is true and pure, and show me the way out you have promised. Amen.",
-  family:"What do our eyes see most each day, and what should we choose to look at instead?"}
-];
-function focusNow(){const m=dk().slice(0,7);let f=FOCUS[0];for(const x of FOCUS)if(x.month<=m)f=x;return f}
+// Focus of the month: a theme such as finance or mental health. To set one, add an entry to FOCUS with the month it starts, like
+// {month:"2027-01",title:"Finance",sub:"Faithful with what God gives",intro:"...",verses:["Proverbs 3:9"],memory:"Luke 16:10",steps:[["Title","What to do","Ref"]],days:[["Title","Thought",["Ref"]]],prayer:"...",family:"..."}
+const FOCUS=[];
+function focusNow(){if(!FOCUS.length)return null;const m=dk().slice(0,7);let f=FOCUS[0];for(const x of FOCUS)if(x.month<=m)f=x;return f}
 const fMonthName=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
 const fRef=r=>refBtn(r)+'<span data-sbox="'+esc(r)+'"></span>';
-function renderFocus(){const F=focusNow(),key='focus.'+F.month,done=new Set(store.get(key,[])),n=F.days.length;
- $('todayFocus').innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub)+' · '+done.size+' of '+n+' days read</p><a class="btn small" href="#focus">Open this month\'s focus</a>';
- $('focusBody').innerHTML='<p class="label">'+esc(fMonthName(F.month))+'</p><h2 style="margin-top:0">'+esc(F.title)+'</h2><p class="note" style="margin-top:-6px">'+esc(F.sub)+'</p>'+
-  '<div class="card"><p style="margin-top:0">'+esc(F.intro)+'</p><p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+F.verses.map(fRef).join(' ')+'</p></div>'+
-  '<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+fRef(F.memory)+'</p></div>'+
-  '<h3 style="margin-top:18px">Every day</h3><div class="card"><ol class="steps">'+F.steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+'</span></li>').join('')+'</ol></div>'+
-  '<h3 style="margin-top:18px">'+n+' days of reading</h3><p class="label">'+done.size+' of '+n+' read</p><div class="card"><ol class="steps">'+F.days.map((s,i)=>'<li><b>Day '+(i+1)+(done.has(i+1)?' ✓':'')+'</b><span><b>'+esc(s[0])+'.</b> '+esc(s[1])+'<br>'+s[2].map(fRef).join(' ')+'<br><button class="btn small'+(done.has(i+1)?' ghost':'')+'" style="margin-top:6px" data-fday="'+(i+1)+'">'+(done.has(i+1)?'Read ✓':'Mark day '+(i+1)+' read')+'</button></span></li>').join('')+'</ol></div>'+
-  '<div class="ask"><b>Pray:</b> '+esc(F.prayer)+'</div>'+(F.family?'<div class="ask"><b>Talk about it as a family:</b> '+esc(F.family)+'</div>':'')+
+function renderFocus(){const F=focusNow(),card=$('todayFocus');
+ if(!F){card.hidden=true;$('focusBody').innerHTML='<div class="card"><p style="margin:0">This month\'s focus is coming soon. Each month the prayer line takes one theme, like finance or mental health, with verses, daily steps and a prayer.</p></div><div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>';return}
+ card.hidden=false;const key='focus.'+F.month,done=new Set(store.get(key,[])),days=F.days||[],steps=F.steps||[],n=days.length;
+ card.innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub||'')+(n?' · '+done.size+' of '+n+' days read':'')+'</p><a class="btn small" href="#focus">Open this month\'s focus</a>';
+ $('focusBody').innerHTML='<p class="label">'+esc(fMonthName(F.month))+'</p><h2 style="margin-top:0">'+esc(F.title)+'</h2>'+(F.sub?'<p class="note" style="margin-top:-6px">'+esc(F.sub)+'</p>':'')+
+  '<div class="card">'+(F.intro?'<p style="margin-top:0">'+esc(F.intro)+'</p>':'')+((F.verses||[]).length?'<p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+F.verses.map(fRef).join(' ')+'</p>':'')+'</div>'+
+  (F.memory?'<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+fRef(F.memory)+'</p></div>':'')+
+  (steps.length?'<h3 style="margin-top:18px">Every day</h3><div class="card"><ol class="steps">'+steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+'</span></li>').join('')+'</ol></div>':'')+
+  (n?'<h3 style="margin-top:18px">'+n+' days of reading</h3><p class="label">'+done.size+' of '+n+' read</p><div class="card"><ol class="steps">'+days.map((s,i)=>'<li><b>Day '+(i+1)+(done.has(i+1)?' ✓':'')+'</b><span><b>'+esc(s[0])+'.</b> '+esc(s[1])+'<br>'+s[2].map(fRef).join(' ')+'<br><button class="btn small'+(done.has(i+1)?' ghost':'')+'" style="margin-top:6px" data-fday="'+(i+1)+'">'+(done.has(i+1)?'Read ✓':'Mark day '+(i+1)+' read')+'</button></span></li>').join('')+'</ol></div>':'')+
+  (F.prayer?'<div class="ask"><b>Pray:</b> '+esc(F.prayer)+'</div>':'')+(F.family?'<div class="ask"><b>Talk about it as a family:</b> '+esc(F.family)+'</div>':'')+
   '<div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>'}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if(!g)return;const F=focusNow(),key='focus.'+F.month,s=new Set(store.get(key,[])),d=+g.dataset.fday;s.has(d)?s.delete(d):(s.add(d),toast('Well done'));store.set(key,[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if(!g)return;const F=focusNow();if(!F)return;const key='focus.'+F.month,s=new Set(store.get(key,[])),d=+g.dataset.fday;s.has(d)?s.delete(d):(s.add(d),toast('Well done'));store.set(key,[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
 renderFocus();
+// Guard Your Gates: every day. Steps and readings are kept on this phone only.
+const GATES={
+ intro:"Eve, Achan and Samson fell the same way: they saw, they desired, they took. Every day we win the battle at the first gate, our eyes, before a look grows into wanting.",
+ verses:["Genesis 3:6","Joshua 7:21","Judges 16:21","James 1:14-15"],memory:"Job 31:1",
+ steps:[["Morning covenant","Before you pick up your phone, give your eyes to God for the day. Pray this verse in your own words.","Job 31:1"],
+  ["Name today's gates","Think of where your eyes could wander today: your phone, a screen, a place. Decide now how you will turn away.",""],
+  ["Catch the first look","When something starts to pull your eyes, notice it right away. That is the first gate, and the easiest place to win.",""],
+  ["Turn, replace, pray","Look away within a few seconds. Say this verse, then pray one short line asking God for help.","Psalms 119:37"],
+  ["Evening review","Before bed, ask: where did I win at the first gate today? Where did a look grow into wanting? Confess it, thank God and start fresh.","1 John 1:9"]],
+ days:[["The first gate","Eve saw, desired and took.",["Genesis 3:1-13"]],
+  ["Achan's confession","He saw, he coveted, he took.",["Joshua 7:16-26"]],
+  ["Samson's eyes","What his eyes chased, he lost.",["Judges 14:1-3","Judges 16:15-22"]],
+  ["David on the rooftop","A look that was not turned away.",["2 Samuel 11:1-5"]],
+  ["How desire grows","Desire conceives, and then it gives birth to sin.",["James 1:12-18"]],
+  ["The covenant","Job made a promise with his eyes.",["Job 31:1-4","Psalms 101:2-3"]],
+  ["What to look at instead","Fill your eyes and mind with what is good.",["Philippians 4:8","1 Corinthians 10:13","Proverbs 4:23-27"]]],
+ prayer:"Lord, I make a covenant with my eyes today. When I see what pulls me, help me turn away quickly. Fill my heart with what is true and pure, and show me the way out you have promised. Amen.",
+ family:"What do our eyes see most each day, and what should we choose to look at instead?"};
+const gRef=r=>refBtn(r)+'<span data-sbox="'+esc(r)+'"></span>';
+const gBack=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
+const gWeekDay=()=>new Date().getDay();// 0 = Sunday = reading 1
+const gKept=e=>!!e&&(e.s||[]).length>=3;
+function gStreak(all){const t=dk();let k=gKept(all[t])?t:gBack(t,-1),c=0;while(gKept(all[k])&&c<5000){c++;k=gBack(k,-1)}return c}
+function renderGates(){const all=store.get('gates',{}),t=dk(),e=all[t]||{s:[],r:false},s=new Set(e.s||[]),w=gWeekDay(),R=GATES.days[w],st=gStreak(all);
+ $('todayGates').innerHTML='<p class="label">Guard Your Gates · every day</p><p class="big">'+s.size+' of 5 steps today</p><p class="note">'+st+(st===1?' day':' days')+' in a row · today\'s reading: '+esc(R[0])+'</p><a class="btn small" href="#gates">Open Guard Your Gates</a>';
+ $('gatesBody').innerHTML='<div class="card"><p style="margin-top:0">'+esc(GATES.intro)+'</p><p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+GATES.verses.map(gRef).join(' ')+'</p></div>'+
+  '<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+gRef(GATES.memory)+'</p></div>'+
+  '<h3 style="margin-top:18px">Today\'s steps</h3><p class="label">'+s.size+' of 5 done · '+st+(st===1?' day':' days')+' in a row</p><p class="note" style="margin-top:0">Tick 3 or more steps to keep your streak.</p><div class="card"><ol class="steps">'+
+  GATES.steps.map((x,i)=>'<li><b>'+(i+1)+'. '+esc(x[0])+(s.has(i)?' ✓':'')+'</b><span>'+esc(x[1])+(x[2]?' '+gRef(x[2]):'')+'<br><button class="btn small'+(s.has(i)?' ghost':'')+'" style="margin-top:6px" data-gstep="'+i+'">'+(s.has(i)?'Done ✓':'Mark done')+'</button></span></li>').join('')+'</ol></div>'+
+  '<h3 style="margin-top:18px">Today\'s reading</h3><div class="card gold"><p class="label">Day '+(w+1)+' of 7</p><p class="big" style="margin-top:0">'+esc(R[0])+'</p><p>'+esc(R[1])+'</p><p>'+R[2].map(gRef).join(' ')+'</p><button class="btn small'+(e.r?' ghost':'')+'" data-gread="1">'+(e.r?'Read ✓':'Mark today\'s reading read')+'</button></div>'+
+  '<details class="pillar"><summary><span class="n" style="background:var(--gold)">7</span><span><span class="nm">The weekly readings</span><br><span class="mn">They start again every Sunday</span></span><span class="chev">›</span></summary><div class="body"><ol class="steps">'+
+  GATES.days.map((x,i)=>'<li><b>'+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]+'</b><span><b>'+esc(x[0])+'.</b> '+esc(x[1])+'<br>'+x[2].map(gRef).join(' ')+'</span></li>').join('')+'</ol></div></details>'+
+  '<div class="ask"><b>Pray:</b> '+esc(GATES.prayer)+'</div><div class="ask"><b>Talk about it as a family:</b> '+esc(GATES.family)+'</div>'+
+  '<div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>'}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gstep],[data-gread]');if(!g)return;const all=store.get('gates',{}),t=dk(),x=all[t]||{s:[],r:false};
+ if(g.dataset.gstep!=null){const i=+g.dataset.gstep,s=new Set(x.s||[]);s.has(i)?s.delete(i):(s.add(i),toast('Well done'));x.s=[...s].sort()}else{x.r=!x.r;if(x.r)toast('Well done')}
+ all[t]=x;store.set('gates',all);const y=window.scrollY;renderGates();window.scrollTo(0,y)});
+renderGates();
+// 1% better: one small step a day for me, the church and the community. Kept on this phone only.
+const BETTER=[["me","For me","Pray 5 more minutes; read one more chapter; drink 2 more glasses of water"],
+ ["church","For the church","Call a member; pray for a leader by name; help set up for service"],
+ ["comm","For the community","Encourage a neighbor; share a meal; pick up litter on your street"]];
+const bDay=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
+const bIsSat=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getDay()===6};
+function bStreak(all,area){const t=dk();let c=0,k=all[t]&&all[t][area]&&all[t][area].d?t:bDay(t,-1),guard=0;
+ while(guard++<800){const e=all[k]&&all[k][area];if(e&&e.d){c++}else if(!bIsSat(k)){break}k=bDay(k,-1)}return c}
+function renderBetter(){const all=store.get('better',{}),t=dk(),day=all[t]||{},y=all[bDay(t,-1)]||{};
+ const doneN=BETTER.filter(([k])=>day[k]&&day[k].d).length,kept=Object.keys(all).filter(k=>BETTER.some(([a])=>all[k][a]&&all[k][a].d)).length;
+ $('todayBetter').innerHTML='<p class="label">1% better today</p><p class="big">'+doneN+' of 3 steps done</p><p class="note">For me, the church and the community · kept on this phone only</p><a class="btn small" href="#better">Open 1% better</a>';
+ $('betterBody').innerHTML='<div class="card"><p style="margin-top:0">Get a little better each day: one small step for yourself, one for the church and one for the community. Small steps, kept daily, add up.</p><p class="note" style="margin-bottom:0">Your steps stay on this phone. Saturday is the Sabbath, so a rest day never breaks your streak.</p></div>'+
+  '<p class="label" style="margin-top:14px">'+doneN+' of 3 done today · '+kept+(kept===1?' day':' days')+' kept so far</p>'+
+  BETTER.map(([k,nm,ideas])=>{const e=day[k]||{t:'',d:false},s=bStreak(all,k),prev=y[k]&&y[k].t;
+   return '<div class="card'+(e.d?' gold':'')+'"><p class="label">'+esc(nm)+' · '+s+(s===1?' day':' days')+' in a row</p>'+
+    '<input data-bstep="'+k+'" maxlength="140" placeholder="My one small step today" value="'+esc(e.t)+'">'+
+    '<p class="note">Ideas: '+esc(ideas)+'</p>'+
+    '<div class="row"><button class="btn small'+(e.d?' ghost':'')+'" data-bdone="'+k+'">'+(e.d?'Done ✓':'Mark done')+'</button>'+(prev&&!e.t?'<button class="btn ghost small" data-bsame="'+k+'">Same as yesterday</button>':'')+'</div></div>'}).join('')+
+  '<div class="ask"><b>Pray:</b> Lord, help me take one step closer to You today, and one step toward the people You put around me. Amen.</div>'+
+  '<div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>'}
+function bSet(k,f){const all=store.get('better',{}),t=dk();all[t]=all[t]||{};all[t][k]=Object.assign({t:'',d:false},all[t][k]||{});f(all[t][k],all);store.set('better',all)}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-bdone]'),s=e.target.closest('[data-bsame]');if(!d&&!s)return;const y=window.scrollY;
+ if(d)bSet(d.dataset.bdone,x=>{x.d=!x.d;if(x.d)toast('Well done')});
+ if(s)bSet(s.dataset.bsame,(x,all)=>{const p=all[bDay(dk(),-1)];x.t=(p&&p[s.dataset.bsame]&&p[s.dataset.bsame].t)||''});
+ renderBetter();window.scrollTo(0,y)});
+document.addEventListener('input',e=>{const i=e.target.closest('[data-bstep]');if(!i)return;bSet(i.dataset.bstep,x=>{x.t=i.value.slice(0,140)})});
+renderBetter();
 document.addEventListener('input',e=>{const t=e.target.closest('[data-snote]');if(!t)return;const n=store.get('studyn',{});n[t.dataset.snote]=t.value.slice(0,5000);store.set('studyn',n)});
 renderStudy();
 
@@ -902,7 +964,7 @@ startWall();
 
 
 // routing
-const VIEWS=['today','bible','pray','make-room','study','health','game','focus'];
+const VIEWS=['today','bible','pray','make-room','study','health','game','focus','better','gates'];
 let gameOn=false,bibleShown=false;
 function route(){let v=(location.hash||'#today').slice(1);if(!VIEWS.includes(v))v='today';
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
@@ -913,6 +975,8 @@ function route(){let v=(location.hash||'#today').slice(1);if(!VIEWS.includes(v))
   if(v==='health')renderHealth();
   if(v==='study')renderStudy();
   if(v==='focus'||v==='today')renderFocus();
+  if(v==='gates'||v==='today')renderGates();
+  if(v==='better'||v==='today')renderBetter();
   if(v==='game'&&!gameOn){gameOn=true;window.ovStartGame&&window.ovStartGame()}
   window.scrollTo(0,0);
 }
