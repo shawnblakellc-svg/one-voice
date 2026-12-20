@@ -177,6 +177,7 @@ body.sabbath .prog{display:none}
       <div class="card gold" id="todayPillar"></div>
       <div class="card" id="todayList"></div>
     </div>
+    <div class="card gold" id="todayFocus" style="margin-top:14px"></div>
     <div class="card" id="morning" style="margin-top:14px"></div>
   </div>
 </section>
@@ -316,6 +317,11 @@ body.sabbath .prog{display:none}
     <div class="verse">Six days we build; one day we remember whom the building belongs to.<cite>Chapter 4</cite></div>
     <div class="verse">Make room for God, grow in the Word, and then make room for somebody else to encounter the Gospel through you.<cite>Chapter 6</cite></div>
   </div>
+</div></section>
+
+<section class="view" id="v-focus"><div class="wrap">
+  <h2>Focus of the month</h2>
+  <div id="focusBody"></div>
 </div></section>
 
 <section class="view" id="v-study"><div class="wrap">
@@ -805,6 +811,41 @@ function renderStudy(){
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sref]');if(b){const box=b.parentElement.querySelector('[data-sbox="'+b.dataset.sref+'"]');if(!box)return;if(box.innerHTML){box.innerHTML='';return}
     box.innerHTML='<p class="note">Loading…</p>';try{box.innerHTML=await refHTML(b.dataset.sref)}catch(err){box.innerHTML='<p class="note">The verse could not load just now. Check your connection.</p>'}return}
   const d=e.target.closest('[data-sdone]');if(d){const s=new Set(store.get('studied',[]));s.has(d.dataset.sdone)?s.delete(d.dataset.sdone):(s.add(d.dataset.sdone),toast('Well done'));store.set('studied',[...s]);const op=document.getElementById('study-'+d.dataset.sdone);renderStudy();const np=document.getElementById('study-'+d.dataset.sdone);if(np)np.open=true}});
+// Focus of the month. To change it, add a new entry at the end of FOCUS with the month it starts.
+const FOCUS=[
+ {month:"2027-01",title:"Guard Your Gates",sub:"Saw, desired, took",
+  intro:"Eve, Achan and Samson fell the same way: they saw, they desired, they took. This month we win the battle at the first gate, our eyes, before a look grows into wanting.",
+  verses:["Genesis 3:6","Joshua 7:21","Judges 16:21","James 1:14-15"],
+  memory:"Job 31:1",
+  steps:[["Morning covenant","Before you pick up your phone, give your eyes to God for the day. Pray this verse in your own words.","Job 31:1"],
+   ["Name today's gates","Think of where your eyes could wander today: your phone, a screen, a place. Decide now how you will turn away.",""],
+   ["Catch the first look","When something starts to pull your eyes, notice it right away. That is the first gate, and the easiest place to win.",""],
+   ["Turn, replace, pray","Look away within a few seconds. Say this verse, then pray one short line asking God for help.","Psalms 119:37"],
+   ["Evening review","Before bed, ask: where did I win at the first gate today? Where did a look grow into wanting? Confess it, thank God and start fresh.","1 John 1:9"]],
+  days:[["The first gate","Eve saw, desired and took.",["Genesis 3:1-13"]],
+   ["Achan's confession","He saw, he coveted, he took.",["Joshua 7:16-26"]],
+   ["Samson's eyes","What his eyes chased, he lost.",["Judges 14:1-3","Judges 16:15-22"]],
+   ["David on the rooftop","A look that was not turned away.",["2 Samuel 11:1-5"]],
+   ["How desire grows","Desire conceives, and then it gives birth to sin.",["James 1:12-18"]],
+   ["The covenant","Job made a promise with his eyes.",["Job 31:1-4","Psalms 101:2-3"]],
+   ["What to look at instead","Fill your eyes and mind with what is good.",["Philippians 4:8","1 Corinthians 10:13","Proverbs 4:23-27"]]],
+  prayer:"Lord, I make a covenant with my eyes today. When I see what pulls me, help me turn away quickly. Fill my heart with what is true and pure, and show me the way out you have promised. Amen.",
+  family:"What do our eyes see most each day, and what should we choose to look at instead?"}
+];
+function focusNow(){const m=dk().slice(0,7);let f=FOCUS[0];for(const x of FOCUS)if(x.month<=m)f=x;return f}
+const fMonthName=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
+const fRef=r=>refBtn(r)+'<span data-sbox="'+esc(r)+'"></span>';
+function renderFocus(){const F=focusNow(),key='focus.'+F.month,done=new Set(store.get(key,[])),n=F.days.length;
+ $('todayFocus').innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub)+' · '+done.size+' of '+n+' days read</p><a class="btn small" href="#focus">Open this month\'s focus</a>';
+ $('focusBody').innerHTML='<p class="label">'+esc(fMonthName(F.month))+'</p><h2 style="margin-top:0">'+esc(F.title)+'</h2><p class="note" style="margin-top:-6px">'+esc(F.sub)+'</p>'+
+  '<div class="card"><p style="margin-top:0">'+esc(F.intro)+'</p><p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+F.verses.map(fRef).join(' ')+'</p></div>'+
+  '<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+fRef(F.memory)+'</p></div>'+
+  '<h3 style="margin-top:18px">Every day</h3><div class="card"><ol class="steps">'+F.steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+'</span></li>').join('')+'</ol></div>'+
+  '<h3 style="margin-top:18px">'+n+' days of reading</h3><p class="label">'+done.size+' of '+n+' read</p><div class="card"><ol class="steps">'+F.days.map((s,i)=>'<li><b>Day '+(i+1)+(done.has(i+1)?' ✓':'')+'</b><span><b>'+esc(s[0])+'.</b> '+esc(s[1])+'<br>'+s[2].map(fRef).join(' ')+'<br><button class="btn small'+(done.has(i+1)?' ghost':'')+'" style="margin-top:6px" data-fday="'+(i+1)+'">'+(done.has(i+1)?'Read ✓':'Mark day '+(i+1)+' read')+'</button></span></li>').join('')+'</ol></div>'+
+  '<div class="ask"><b>Pray:</b> '+esc(F.prayer)+'</div>'+(F.family?'<div class="ask"><b>Talk about it as a family:</b> '+esc(F.family)+'</div>':'')+
+  '<div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>'}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if(!g)return;const F=focusNow(),key='focus.'+F.month,s=new Set(store.get(key,[])),d=+g.dataset.fday;s.has(d)?s.delete(d):(s.add(d),toast('Well done'));store.set(key,[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
+renderFocus();
 document.addEventListener('input',e=>{const t=e.target.closest('[data-snote]');if(!t)return;const n=store.get('studyn',{});n[t.dataset.snote]=t.value.slice(0,5000);store.set('studyn',n)});
 renderStudy();
 
@@ -861,7 +902,7 @@ startWall();
 
 
 // routing
-const VIEWS=['today','bible','pray','make-room','study','health','game'];
+const VIEWS=['today','bible','pray','make-room','study','health','game','focus'];
 let gameOn=false,bibleShown=false;
 function route(){let v=(location.hash||'#today').slice(1);if(!VIEWS.includes(v))v='today';
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
@@ -871,6 +912,7 @@ function route(){let v=(location.hash||'#today').slice(1);if(!VIEWS.includes(v))
   if(v==='pray'){renderReqs();renderToday();renderFast()}
   if(v==='health')renderHealth();
   if(v==='study')renderStudy();
+  if(v==='focus'||v==='today')renderFocus();
   if(v==='game'&&!gameOn){gameOn=true;window.ovStartGame&&window.ovStartGame()}
   window.scrollTo(0,0);
 }
