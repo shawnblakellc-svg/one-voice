@@ -133,7 +133,7 @@ body.sabbath .streak{display:none}
 #gamebox{min-height:calc(100vh - 230px);height:calc(100vh - 230px)}
 #gamebox a{font-weight:700}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;color:var(--soft);text-decoration:none;font-size:10.5px;font-weight:600;min-height:60px;text-align:center;line-height:1.1}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a.on{color:var(--ink)}
@@ -453,6 +453,7 @@ body.sabbath .prog{display:none}
   <a href="#bible" data-t="bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Bible</a>
   <a href="#pray" data-t="pray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Pray</a>
   <a href="#make-room" data-t="make-room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Make Room</a>
+  <a href="#focus" data-t="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Focus</a>
   <a href="#study" data-t="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10a2 2 0 0 1 2 2v3"/><path d="M4 4v14h7"/><circle cx="16" cy="15" r="4"/><path d="M19 18l3 3"/></svg>Study</a>
   <a href="#health" data-t="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Health</a>
   <a href="#game" data-t="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Game</a>
@@ -826,19 +827,46 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sref
   const d=e.target.closest('[data-sdone]');if(d){const s=new Set(store.get('studied',[]));s.has(d.dataset.sdone)?s.delete(d.dataset.sdone):(s.add(d.dataset.sdone),toast('Well done'));store.set('studied',[...s]);const op=document.getElementById('study-'+d.dataset.sdone);renderStudy();const np=document.getElementById('study-'+d.dataset.sdone);if(np)np.open=true}});
 // Focus of the month: a theme such as finance or mental health. To set one, add an entry to FOCUS with the month it starts, like
 // {month:"2027-01",title:"Finance",sub:"Faithful with what God gives",intro:"...",verses:["Proverbs 3:9"],memory:"Luke 16:10",steps:[["Title","What to do","Ref"]],days:[["Title","Thought",["Ref"]]],prayer:"...",family:"..."}
-const FOCUS=[];
+const FOCUS=[
+ {month:"2027-01",title:"First Fruits",sub:"Give God the first hour of every day",
+  intro:"Before the new year fills up, we give God the first and best of it. All through January, give Him one hour each day, first, before anything else.",
+  verses:["Proverbs 3:9-10","Exodus 23:19","Mark 1:35","Psalms 5:3"],memory:"Matthew 6:33",
+  daily:"One hour with God each day",
+  stepsTitle:"How to spend your hour",
+  steps:[["Set your hour","Pick your hour, the first of your day if you can. The 5 AM prayer line counts toward it.",""],
+   ["Worship, 10 minutes","Start by thanking God and praising Him for who He is.","Psalms 100:4"],
+   ["Word, 20 minutes","Read today's Bible reading from the Bible tab, slowly.",""],
+   ["Prayer, 20 minutes","Pray for yourself, your family, the church and the community.","Matthew 6:6"],
+   ["Listen and write, 10 minutes","Sit quietly, then write down what God put on your heart.","Psalms 46:10"]],
+  unit:"Week",readTitle:"A reading for each week",
+  days:[["First and best","God asks for the first, not the leftovers.",["Proverbs 3:9-10","Exodus 23:19"]],
+   ["Seek Him first","When God comes first, He takes care of the rest.",["Matthew 6:25-34"]],
+   ["Early with God","Jesus rose early to be alone with His Father.",["Mark 1:35","Psalms 63:1-8"]],
+   ["An offering of the best","Abel brought his best, and God saw it.",["Genesis 4:3-7","Romans 12:1"]]],
+  prayer:"Lord, You come first. This month I give You the first hour of my day, before anything else. Meet me in it, and bless everything that follows. Amen.",
+  family:"What would we have to move so that God gets our first hour, not our leftover time?"}
+];
+const fDailyKey=F=>'focus.'+F.month+'.daily';
+const fDaysIn=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n,0).getDate()};
+const fDailyCount=F=>store.get(fDailyKey(F),[]).filter(d=>d.slice(0,7)===F.month).length;
+function fDailyHTML(F){const cur=dk().slice(0,7),n=fDaysIn(F.month),c=fDailyCount(F),[y,m]=F.month.split('-').map(Number);
+ if(cur<F.month)return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">Starts '+esc(new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',day:'numeric'}))+'</p><p class="note" style="margin-bottom:0">Each day you give God your hour, tap the button here to count it.</p></div>';
+ if(cur>F.month)return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p></div>';
+ const on=store.get(fDailyKey(F),[]).includes(dk());
+ return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p><button class="btn small'+(on?' ghost':'')+'" data-fdaily="1">'+(on?'Hour given today ✓':'I gave God my hour today')+'</button></div>'}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-fdaily]'))return;const F=focusNow();if(!F)return;const s=new Set(store.get(fDailyKey(F),[])),t=dk();s.has(t)?s.delete(t):(s.add(t),toast('Well done'));store.set(fDailyKey(F),[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
 function focusNow(){if(!FOCUS.length)return null;const m=dk().slice(0,7);let f=FOCUS[0];for(const x of FOCUS)if(x.month<=m)f=x;return f}
 const fMonthName=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
 const fRef=r=>refBtn(r)+'<span data-sbox="'+esc(r)+'"></span>';
 function renderFocus(){const F=focusNow(),card=$('todayFocus');
- if(!F){card.hidden=true;$('focusBody').innerHTML='<div class="card"><p style="margin:0">This month\'s focus is coming soon. Each month the prayer line takes one theme, like finance or mental health, with verses, daily steps and a prayer.</p></div><div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>';return}
+ if(!F){card.hidden=false;card.innerHTML='<p class="label">Focus of the month</p><p class="big">Coming soon</p><p class="note">One theme each month, like finance or mental health.</p><a class="btn small" href="#focus">Open Focus of the month</a>';$('focusBody').innerHTML='<div class="card"><p style="margin:0">This month\'s focus is coming soon. Each month the prayer line takes one theme, like finance or mental health, with verses, daily steps and a prayer.</p></div><div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>';return}
  card.hidden=false;const key='focus.'+F.month,done=new Set(store.get(key,[])),days=F.days||[],steps=F.steps||[],n=days.length;
- card.innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub||'')+(n?' · '+done.size+' of '+n+' days read':'')+'</p><a class="btn small" href="#focus">Open this month\'s focus</a>';
+ card.innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub||'')+(F.daily?' · '+fDailyCount(F)+' of '+fDaysIn(F.month)+' days given':(n?' · '+done.size+' of '+n+' days read':''))+'</p><a class="btn small" href="#focus">Open this month\'s focus</a>';
  $('focusBody').innerHTML='<p class="label">'+esc(fMonthName(F.month))+'</p><h2 style="margin-top:0">'+esc(F.title)+'</h2>'+(F.sub?'<p class="note" style="margin-top:-6px">'+esc(F.sub)+'</p>':'')+
   '<div class="card">'+(F.intro?'<p style="margin-top:0">'+esc(F.intro)+'</p>':'')+((F.verses||[]).length?'<p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+F.verses.map(fRef).join(' ')+'</p>':'')+'</div>'+
   (F.memory?'<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+fRef(F.memory)+'</p></div>':'')+
-  (steps.length?'<h3 style="margin-top:18px">Every day</h3><div class="card"><ol class="steps">'+steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+'</span></li>').join('')+'</ol></div>':'')+
-  (n?'<h3 style="margin-top:18px">'+n+' days of reading</h3><p class="label">'+done.size+' of '+n+' read</p><div class="card"><ol class="steps">'+days.map((s,i)=>'<li><b>Day '+(i+1)+(done.has(i+1)?' ✓':'')+'</b><span><b>'+esc(s[0])+'.</b> '+esc(s[1])+'<br>'+s[2].map(fRef).join(' ')+'<br><button class="btn small'+(done.has(i+1)?' ghost':'')+'" style="margin-top:6px" data-fday="'+(i+1)+'">'+(done.has(i+1)?'Read ✓':'Mark day '+(i+1)+' read')+'</button></span></li>').join('')+'</ol></div>':'')+
+  (F.daily?fDailyHTML(F):'')+(steps.length?'<h3 style="margin-top:18px">'+esc(F.stepsTitle||'Every day')+'</h3><div class="card"><ol class="steps">'+steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+'</span></li>').join('')+'</ol></div>':'')+
+  (n?'<h3 style="margin-top:18px">'+esc(F.readTitle||n+' days of reading')+'</h3><p class="label">'+done.size+' of '+n+' read</p><div class="card"><ol class="steps">'+days.map((s,i)=>'<li><b>'+esc(F.unit||'Day')+' '+(i+1)+(done.has(i+1)?' ✓':'')+'</b><span><b>'+esc(s[0])+'.</b> '+esc(s[1])+'<br>'+s[2].map(fRef).join(' ')+'<br><button class="btn small'+(done.has(i+1)?' ghost':'')+'" style="margin-top:6px" data-fday="'+(i+1)+'">'+(done.has(i+1)?'Read ✓':'Mark '+esc((F.unit||'Day').toLowerCase())+' '+(i+1)+' read')+'</button></span></li>').join('')+'</ol></div>':'')+
   (F.prayer?'<div class="ask"><b>Pray:</b> '+esc(F.prayer)+'</div>':'')+(F.family?'<div class="ask"><b>Talk about it as a family:</b> '+esc(F.family)+'</div>':'')+
   '<div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>'}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if(!g)return;const F=focusNow();if(!F)return;const key='focus.'+F.month,s=new Set(store.get(key,[])),d=+g.dataset.fday;s.has(d)?s.delete(d):(s.add(d),toast('Well done'));store.set(key,[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
