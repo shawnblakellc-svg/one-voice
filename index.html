@@ -828,14 +828,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sref
 // Focus of the month: a theme such as finance or mental health. To set one, add an entry to FOCUS with the month it starts, like
 // {month:"2027-01",title:"Finance",sub:"Faithful with what God gives",intro:"...",verses:["Proverbs 3:9"],memory:"Luke 16:10",steps:[["Title","What to do","Ref"]],days:[["Title","Thought",["Ref"]]],prayer:"...",family:"..."}
 const FOCUS=[
- {month:"2027-01",title:"First Fruits",sub:"Give God the first hour of every day",
-  intro:"Before the new year fills up, we give God the first and best of it. All through January, give Him one hour each day, first, before anything else.",
+ {month:"2027-01",title:"First Fruits",sub:"Give God one extra hour every day",
+  intro:"We start the year by giving God a little extra. For the first 31 days of the year, give Him one extra hour each day, on top of the time you already spend with Him.",
   verses:["Proverbs 3:9-10","Exodus 23:19","Mark 1:35","Psalms 5:3"],memory:"Matthew 6:33",
-  daily:"One hour with God each day",
-  stepsTitle:"How to spend your hour",
-  steps:[["Set your hour","Pick your hour, the first of your day if you can. The 5 AM prayer line counts toward it.",""],
+  daily:"One extra hour with God each day",
+  stepsTitle:"How to spend your extra hour",
+  steps:[["Set your extra hour","Pick a time for it, on top of your usual prayer and reading, and keep it the same each day if you can.",""],
    ["Worship, 10 minutes","Start by thanking God and praising Him for who He is.","Psalms 100:4"],
-   ["Word, 20 minutes","Read today's Bible reading from the Bible tab, slowly.",""],
+   ["Word, 20 minutes","Go deeper than your usual reading: read slowly, or read ahead in the Bible tab.",""],
    ["Prayer, 20 minutes","Pray for yourself, your family, the church and the community.","Matthew 6:6"],
    ["Listen and write, 10 minutes","Sit quietly, then write down what God put on your heart.","Psalms 46:10"]],
   unit:"Week",readTitle:"A reading for each week",
@@ -843,17 +843,17 @@ const FOCUS=[
    ["Seek Him first","When God comes first, He takes care of the rest.",["Matthew 6:25-34"]],
    ["Early with God","Jesus rose early to be alone with His Father.",["Mark 1:35","Psalms 63:1-8"]],
    ["An offering of the best","Abel brought his best, and God saw it.",["Genesis 4:3-7","Romans 12:1"]]],
-  prayer:"Lord, You come first. This month I give You the first hour of my day, before anything else. Meet me in it, and bless everything that follows. Amen.",
-  family:"What would we have to move so that God gets our first hour, not our leftover time?"}
+  prayer:"Lord, You come first. This month I give You one extra hour each day, a little more than before. Meet me in it, and bless the whole year that follows. Amen.",
+  family:"What will we set aside so that God gets an extra hour each day this month?"}
 ];
 const fDailyKey=F=>'focus.'+F.month+'.daily';
 const fDaysIn=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n,0).getDate()};
 const fDailyCount=F=>store.get(fDailyKey(F),[]).filter(d=>d.slice(0,7)===F.month).length;
 function fDailyHTML(F){const cur=dk().slice(0,7),n=fDaysIn(F.month),c=fDailyCount(F),[y,m]=F.month.split('-').map(Number);
- if(cur<F.month)return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">Starts '+esc(new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',day:'numeric'}))+'</p><p class="note" style="margin-bottom:0">Each day you give God your hour, tap the button here to count it.</p></div>';
+ if(cur<F.month)return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">Starts '+esc(new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',day:'numeric'}))+'</p><p class="note" style="margin-bottom:0">Each day you give God your extra hour, tap the button here to count it.</p></div>';
  if(cur>F.month)return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p></div>';
  const on=store.get(fDailyKey(F),[]).includes(dk());
- return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p><button class="btn small'+(on?' ghost':'')+'" data-fdaily="1">'+(on?'Hour given today ✓':'I gave God my hour today')+'</button></div>'}
+ return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p><button class="btn small'+(on?' ghost':'')+'" data-fdaily="1">'+(on?'Extra hour given today ✓':'I gave God my extra hour today')+'</button></div>'}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fdaily]'))return;const F=focusNow();if(!F)return;const s=new Set(store.get(fDailyKey(F),[])),t=dk();s.has(t)?s.delete(t):(s.add(t),toast('Well done'));store.set(fDailyKey(F),[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
 function focusNow(){if(!FOCUS.length)return null;const m=dk().slice(0,7);let f=FOCUS[0];for(const x of FOCUS)if(x.month<=m)f=x;return f}
 const fMonthName=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
