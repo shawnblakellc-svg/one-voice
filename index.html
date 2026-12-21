@@ -177,6 +177,7 @@ body.sabbath .prog{display:none}
       <div class="card gold" id="todayPillar"></div>
       <div class="card" id="todayList"></div>
     </div>
+    <div class="card" id="todaySong" style="margin-top:14px"></div>
     <div class="card gold" id="todayGates" style="margin-top:14px"></div>
     <div class="card gold" id="todayFocus" style="margin-top:14px"></div>
     <div class="card" id="todayBetter" style="margin-top:14px"></div>
@@ -533,7 +534,14 @@ function renderToday(){
   const L=store.get('prayers',[]),open=L.filter(r=>!r.done).length,ans=L.length-open;
   $('todayList').innerHTML='<p class="label">My prayer list</p><p class="big">'+(L.length?open+' praying, '+ans+' answered':'Nothing added yet')+'</p><p class="note">Kept on this phone only.</p><a class="btn ghost small" href="#pray" data-focus="reqText">Add a request</a>';
   $('liveTag').innerHTML=st.live?'<span class="pill live"><span class="dot"></span>On now</span>':'';
+  renderSong();
 }
+
+// worship song of the day (same list as the Vineyard app); opens a YouTube search so the link never breaks
+const SONGS=[['Way Maker','Sinach'],['Goodness of God','Bethel Music, Jenn Johnson'],['Total Praise','Richard Smallwood'],['Break Every Chain','Tasha Cobbs Leonard'],['Never Would Have Made It','Marvin Sapp'],['Build My Life','Pat Barrett'],['What a Beautiful Name','Hillsong Worship'],['10,000 Reasons (Bless the Lord)','Matt Redman'],['Graves Into Gardens','Elevation Worship'],['Jireh','Elevation Worship, Maverick City Music'],['Great Are You Lord','All Sons & Daughters'],['Withholding Nothing','William McDowell'],['Raise a Hallelujah','Bethel Music'],['Who Is Your God',''],['Promises','Maverick City Music'],['The Blessing','Kari Jobe, Cody Carnes'],['Living Hope','Phil Wickham'],['Imela','Nathaniel Bassey'],["Firm Foundation (He Won't)",'Cody Carnes'],['How Great Is Our God','Chris Tomlin'],['You Deserve It','J.J. Hairston & Youthful Praise'],['King of Kings','Hillsong Worship'],['I Speak Jesus','Charity Gayle'],['Your Spirit','Tasha Cobbs Leonard'],['Champion','Bethel Music'],['Same God','Elevation Worship'],['Gratitude','Brandon Lake'],['Do It Again','Elevation Worship'],['This Is Our God','Phil Wickham'],['Holy Forever','Chris Tomlin'],['Great Is Thy Faithfulness','Hymn']];
+function songToday(){const n=new Date(),doy=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(n.getFullYear(),0,1))/864e5);return SONGS[doy%SONGS.length]}
+function renderSong(){const [t,a]=songToday(),url='https://www.youtube.com/results?search_query='+encodeURIComponent((t+' '+a).trim()+' worship');
+  $('todaySong').innerHTML='<p class="label">Worship song of the day</p><p class="big">'+esc(t)+'</p>'+(a?'<p class="note">'+esc(a)+'</p>':'')+'<div class="row"><a class="btn gold" href="'+url+'" target="_blank" rel="noopener">Play on YouTube</a></div><p class="note">Opens YouTube. A new song comes each day.</p>'}
 
 // bible
 let cur=clampDay(todayNum()),cache={};
