@@ -873,13 +873,13 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if
 renderFocus();
 // Guard Your Gates: every day. Steps and readings are kept on this phone only.
 const GATES={
- intro:"Eve, Achan and Samson fell the same way: they saw, they desired, they took. Every day we win the battle at the first gate, our eyes, before a look grows into wanting.",
+ intro:"Eve, Achan and Samson fell the same way: they saw, they desired, they took. Sin starts at the gates, first the ears and then the eyes. Every day we win the battle at the first gate, before a word or a look grows into wanting.",
  verses:["Genesis 3:6","Joshua 7:21","Judges 16:21","James 1:14-15"],memory:"Job 31:1",
  steps:[["Morning covenant","Before you pick up your phone, give your eyes to God for the day. Pray this verse in your own words.","Job 31:1"],
-  ["Name today's gates","Think of where your eyes could wander today: your phone, a screen, a place. Decide now how you will turn away.",""],
-  ["Catch the first look","When something starts to pull your eyes, notice it right away. That is the first gate, and the easiest place to win.",""],
+  ["Name today's gates","Think of where your eyes could wander and what you will listen to today: your phone, music, a show, a conversation. Decide now how you will turn away, and fill your ears with God's Word first.",""],
+  ["Catch the first look or the first whisper","When something starts to pull your eyes, or a voice starts to question what God said, notice it right away. That is the first gate, and the easiest place to win.",""],
   ["Turn, replace, pray","Look away within a few seconds. Say this verse, then pray one short line asking God for help.","Psalms 119:37"],
-  ["Evening review","Before bed, ask: where did I win at the first gate today? Where did a look grow into wanting? Confess it, thank God and start fresh.","1 John 1:9"]],
+  ["Evening review","Before bed, ask: where did I win at the first gate today? Where did a look grow into wanting? Whose voice got the loudest hearing today? Confess it, thank God and start fresh.","1 John 1:9"]],
  days:[["The first gate","Eve saw, desired and took.",["Genesis 3:1-13"]],
   ["Achan's confession","He saw, he coveted, he took.",["Joshua 7:16-26"]],
   ["Samson's eyes","What his eyes chased, he lost.",["Judges 14:1-3","Judges 16:15-22"]],
@@ -887,8 +887,14 @@ const GATES={
   ["How desire grows","Desire conceives, and then it gives birth to sin.",["James 1:12-18"]],
   ["The covenant","Job made a promise with his eyes.",["Job 31:1-4","Psalms 101:2-3"]],
   ["What to look at instead","Fill your eyes and mind with what is good.",["Philippians 4:8","1 Corinthians 10:13","Proverbs 4:23-27"]]],
- prayer:"Lord, I make a covenant with my eyes today. When I see what pulls me, help me turn away quickly. Fill my heart with what is true and pure, and show me the way out you have promised. Amen.",
+ prayer:"Lord, I make a covenant with my eyes today. When I see what pulls me, help me turn away quickly. Guard my ears from every voice that questions your Word, and fill my heart with what is true and pure. Keep my whole spirit, soul and body. Amen.",
  family:"What do our eyes see most each day, and what should we choose to look at instead?"};
+// Guard Your Gates lessons adapted from Brother Ola (brotherOla on Instagram)
+const GATES_LESSONS=[
+ {title:"The first gate: your ears",paras:["The first gate the enemy attacked in Eden was not the eyes. It was the ears. The serpent did not start with the fruit. He started with a question, \"Has God really said?\", then a flat contradiction.","Eve listened before she looked. Hearing came first, and seeing followed. When God judged Adam, the first thing He named was not the eating but the listening.","The same gate that let the lie in is the gate God uses to bring faith in. What you listen to today is not neutral. Whose voice gets the loudest hearing in your life?"],refs:["Genesis 3:1-6","Genesis 3:17","Romans 10:17"]},
+ {title:"You are the city of God",paras:["The Bible pictures a person as a city with walls and gates. Cities rarely fall in the middle. They fall at the gates.","God made you spirit, soul and body, and each part has its own gates. Life is meant to flow from the inside out: from your first love for God in the spirit, through the soul, out to the body. A closed gate in the spirit starves the soul."],
+  gates:[["Body","5 gates","Sight, hearing, smell, taste and touch"],["Soul","7 gates","Conscience, reason, imagination, mind, emotions, choice and will"],["Spirit","8 gates","Revelation, intuition, prayer, reverence, faith, hope, worship and the fear of God"]],refs:["Proverbs 25:28","1 Thessalonians 5:23"]}];
+const gLessonHTML=L=>'<div class="card"><p class="label">From Brother Ola</p><p class="big" style="margin-top:0">'+esc(L.title)+'</p>'+L.paras.map(p=>'<p>'+esc(p)+'</p>').join('')+(L.gates?'<ul style="margin:0 0 10px;padding-left:20px">'+L.gates.map(g=>'<li style="margin:4px 0"><b>'+esc(g[0])+', '+esc(g[1])+':</b> '+esc(g[2])+'</li>').join('')+'</ul>':'')+'<p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+L.refs.map(r=>gRef(r)).join(' ')+'</p></div>';
 const gRef=r=>refBtn(r)+'<span data-sbox="'+esc(r)+'"></span>';
 const gBack=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
 const gWeekDay=()=>new Date().getDay();// 0 = Sunday = reading 1
@@ -897,7 +903,7 @@ function gStreak(all){const t=dk();let k=gKept(all[t])?t:gBack(t,-1),c=0;while(g
 function renderGates(){const all=store.get('gates',{}),t=dk(),e=all[t]||{s:[],r:false},s=new Set(e.s||[]),w=gWeekDay(),R=GATES.days[w],st=gStreak(all);
  $('todayGates').innerHTML='<p class="label">Guard Your Gates · every day</p><p class="big">'+s.size+' of 5 steps today</p><p class="note">'+st+(st===1?' day':' days')+' in a row · today\'s reading: '+esc(R[0])+'</p><a class="btn small" href="#gates">Open Guard Your Gates</a>';
  $('gatesBody').innerHTML='<div class="card"><p style="margin-top:0">'+esc(GATES.intro)+'</p><p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+GATES.verses.map(gRef).join(' ')+'</p></div>'+
-  '<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+gRef(GATES.memory)+'</p></div>'+
+  '<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+gRef(GATES.memory)+'</p></div>'+GATES_LESSONS.map(gLessonHTML).join('')+
   '<h3 style="margin-top:18px">Today\'s steps</h3><p class="label">'+s.size+' of 5 done · '+st+(st===1?' day':' days')+' in a row</p><p class="note" style="margin-top:0">Tick 3 or more steps to keep your streak.</p><div class="card"><ol class="steps">'+
   GATES.steps.map((x,i)=>'<li><b>'+(i+1)+'. '+esc(x[0])+(s.has(i)?' ✓':'')+'</b><span>'+esc(x[1])+(x[2]?' '+gRef(x[2]):'')+'<br><button class="btn small'+(s.has(i)?' ghost':'')+'" style="margin-top:6px" data-gstep="'+i+'">'+(s.has(i)?'Done ✓':'Mark done')+'</button></span></li>').join('')+'</ol></div>'+
   '<h3 style="margin-top:18px">Today\'s reading</h3><div class="card gold"><p class="label">Day '+(w+1)+' of 7</p><p class="big" style="margin-top:0">'+esc(R[0])+'</p><p>'+esc(R[1])+'</p><p>'+R[2].map(gRef).join(' ')+'</p><button class="btn small'+(e.r?' ghost':'')+'" data-gread="1">'+(e.r?'Read ✓':'Mark today\'s reading read')+'</button></div>'+
