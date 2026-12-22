@@ -238,25 +238,25 @@ body.sabbath .prog{display:none}
   </div>
 
   <h2 style="margin-top:22px">Prayer wall</h2>
-  <p class="note">Share a request with the whole group, and pray for each other.</p>
-  <div class="card" id="wallJoin" hidden>
-    <label class="label" for="wallJoinName">Your name</label>
-    <input id="wallJoinName" maxlength="40" autocomplete="name">
-    <label class="label" for="wallJoinCode" style="margin-top:8px;display:block">Group code</label>
+  <p class="note">Share a request and pray for each other. Anyone with the app can see the wall.</p>
+  <div class="card" id="wallLeader" hidden>
+    <label class="label" for="wallJoinCode">Leader code</label>
     <input id="wallJoinCode" maxlength="40" autocomplete="off" autocapitalize="characters">
-    <p class="note">Ask the prayer line leader for the group code.</p>
-    <div class="row" style="margin-top:8px"><button class="btn gold" id="wallJoinBtn">Join the prayer wall</button></div>
+    <p class="note">Only the prayer line leader needs this. It lets the leader remove posts.</p>
+    <div class="row" style="margin-top:8px"><button class="btn" id="wallJoinBtn">Sign in as leader</button></div>
   </div>
   <div class="card" id="wallForm">
+    <div id="wallNameRow"><label class="label" for="wallJoinName">Your name</label>
+    <input id="wallJoinName" maxlength="40" autocomplete="name" placeholder="Leave blank to share without your name" style="margin-bottom:10px"></div>
     <label class="label" for="wallText">Prayer request</label>
     <textarea id="wallText" maxlength="1000" placeholder="What can we pray with you about?"></textarea>
     <div class="row" style="margin-top:8px"><select id="wallCat" aria-label="Who is it for?"><option value="personal">Personal</option><option value="family">Family</option><option value="others">Others</option></select><label class="chk"><input type="checkbox" id="wallName" checked> Show my name</label></div>
     <div class="row" style="margin-top:10px"><button class="btn gold" id="wallPost">Share on the wall</button></div>
-    <p class="note" style="margin-top:10px">Everyone in the group can read the wall. Before you share about someone else, make sure they're okay with it. You can remove your own requests at any time.</p>
+    <p class="note" style="margin-top:10px">Anyone with the app can read the wall. No code is needed. Before you share about someone else, make sure they're okay with it. You can remove your own requests at any time.</p>
   </div>
   <p class="note" id="wallStatus">Loading the prayer wall…</p>
   <div class="card" id="wall"></div>
-  <p class="note"><button class="linkbtn" id="wallLeave">Leave the prayer wall on this phone</button></p>
+  <p class="note"><button class="linkbtn" id="wallLeave" hidden>Forget my name on this phone</button> <button class="linkbtn" id="wallLeaderLink">Leader sign in</button></p>
 
   <h2 style="margin-top:22px">My prayer list</h2>
   <div class="card">
@@ -957,9 +957,9 @@ renderBetter();
 document.addEventListener('input',e=>{const t=e.target.closest('[data-snote]');if(!t)return;const n=store.get('studyn',{});n[t.dataset.snote]=t.value.slice(0,5000);store.set('studyn',n)});
 renderStudy();
 
-// shared prayer wall (website: Supabase functions, group code)
+// shared prayer wall (website: Supabase functions, open to all, no code needed)
 const OVDB={url:'https://qqxwloykepvuviytwtib.supabase.co',key:'sb_publishable_M5_HcaBHtbkCRDCaxzyY8Q_b_t-thyq'};
-const WALL={token:localStorage.getItem('ov.wtoken')||'',me:null,posts:[],timer:null,busy:false};
+const WALL={token:localStorage.getItem('ov.wtoken')||'',me:null,posts:[],timer:null,busy:false,blocked:localStorage.getItem('ov.wblocked')==='1'};
 const CATW={personal:'Personal',family:'Family',others:'Others'};
 function wallStatus(t){$('wallStatus').textContent=t}
 async function rpc(fn,args){
@@ -968,45 +968,57 @@ async function rpc(fn,args){
   if(!r.ok){const m=(j&&(j.message||j.hint))||'error';const e=new Error(m);e.code=m;throw e}
   return j}
 const errText=e=>{const c=String(e&&e.code||'');
-  if(c.includes('wrong_code'))return 'That group code did not match. Ask the prayer line leader for it.';
-  if(c.includes('name_needed'))return 'Please type your name.';
+  if(c.includes('wrong_code'))return 'That leader code did not match.';
+  if(c.includes('name_needed'))return 'Please type your name, or untick Show my name.';
   if(c.includes('too_many'))return 'You have shared 10 requests today. You can share more tomorrow.';
-  if(c.includes('removed'))return 'Your access to the wall was removed. Ask the prayer line leader.';
+  if(c.includes('busy'))return 'The prayer wall is very busy right now. Please try again later.';
+  if(c.includes('removed'))return 'The prayer line leader removed your access to post on the wall.';
   if(c.includes('not_allowed'))return 'Only the person who posted it or the leader can remove it.';
   return 'That did not work. Check your connection and try again.'};
-function showJoin(on){$('wallJoin').hidden=!on;$('wallForm').hidden=on;$('wall').hidden=on}
-async function startWall(){
-  if(!WALL.token){showJoin(true);wallStatus('');return}
-  showJoin(false);await loadWall();
+function showMine(){const admin=!!(WALL.me&&WALL.me.admin);
+  $('wallNameRow').hidden=!!WALL.token;$('wallForm').hidden=WALL.blocked;
+  $('wallLeave').hidden=!WALL.token;$('wallLeaderLink').hidden=admin;if(admin)$('wallLeader').hidden=true}
+function forget(){localStorage.removeItem('ov.wtoken');WALL.token='';WALL.me=null}
+async function ensureJoined(nm){if(WALL.token)return;
+  const r=await rpc('ov_join',{p_code:'',p_name:nm||'A friend'});WALL.token=r.token;localStorage.setItem('ov.wtoken',r.token)}
+async function startWall(){showMine();await loadWall();
   clearInterval(WALL.timer);WALL.timer=setInterval(()=>{if($('v-pray').classList.contains('on')&&!document.hidden)loadWall()},20000)}
 async function loadWall(){
-  try{const d=await rpc('ov_wall',{p_token:WALL.token});WALL.me=d.me;WALL.posts=d.posts||[];wallStatus(WALL.me.admin?'You are the wall leader. You can remove any post.':'');renderWall()}
-  catch(e){const c=String(e.code||'');if(c.includes('not_joined')||c.includes('removed')){localStorage.removeItem('ov.wtoken');WALL.token='';showJoin(true);wallStatus(c.includes('removed')?errText(e):'')}
-    else wallStatus('The prayer wall could not load just now. Check your connection.')}}
+  try{const d=await rpc('ov_wall',{p_token:WALL.token||null});WALL.me=d.me;WALL.posts=d.posts||[];
+    wallStatus(WALL.blocked?errText({code:'removed'}):(WALL.me&&WALL.me.admin?'You are the wall leader. You can remove any post.':''));showMine();renderWall()}
+  catch(e){const c=String(e.code||'');
+    if(c.includes('not_joined')||c.includes('removed')){if(c.includes('removed')){WALL.blocked=true;localStorage.setItem('ov.wblocked','1')}forget();return loadWall()}
+    wallStatus('The prayer wall could not load just now. Check your connection.')}}
 function renderWall(){
-  const L=WALL.posts;
+  const L=WALL.posts,admin=!!(WALL.me&&WALL.me.admin);
   if(!L.length){$('wall').innerHTML='<p class="note" style="margin:0">No requests on the wall yet. Be the first to share one.</p>';return}
-  $('wall').innerHTML=L.map(p=>{const nm=p.mine?(p.anon?'You (name hidden)':'You'):(p.name||'A member'),n=+p.prayed||0;
+  $('wall').innerHTML=L.map(p=>{const nm=p.mine?(p.anon?'You (name hidden)':'You'):(p.name||'Someone'),n=+p.prayed||0;
     return '<div class="req'+(p.done?' done':'')+'"><div class="d">'+esc(nm)+' · '+esc(CATW[p.cat]||'Others')+' · '+esc(new Date(+p.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+(p.done?' · <b style="color:var(--teal)">Answered</b>':'')+'</div><div class="t">'+esc(p.body)+'</div>'+(p.done&&p.testimony?'<div class="ask"><b>Testimony:</b> '+esc(p.testimony)+'</div>':'')+
-    '<div class="d" style="margin-top:4px">'+(n?n+' '+(n===1?'person has':'people have')+' prayed':'Be the first to pray')+'</div><div class="acts">'+(!p.done?'<button class="btn small'+(p.iprayed?' ghost':'')+'" data-wpray="'+p.id+'">'+(p.iprayed?'I prayed ✓':'I prayed')+'</button>':'')+
+    '<div class="d" style="margin-top:4px">'+(n?n+' '+(n===1?'person has':'people have')+' prayed':'Be the first to pray')+'</div><div class="acts">'+(!p.done&&!WALL.blocked?'<button class="btn small'+(p.iprayed?' ghost':'')+'" data-wpray="'+p.id+'">'+(p.iprayed?'I prayed ✓':'I prayed')+'</button>':'')+
     (p.mine?(p.done?'<button class="btn ghost small" data-wundo="'+p.id+'">Still praying</button>':'<button class="btn ghost small" data-wans="'+p.id+'">Answered</button>'):'')+
-    ((p.mine||WALL.me&&WALL.me.admin)?'<button class="btn ghost small" data-wdel="'+p.id+'">Remove</button>':'')+
-    (!p.mine&&WALL.me&&WALL.me.admin?'<button class="btn ghost small" data-wblock="'+p.id+'">Remove and block</button>':'')+'</div><div data-wform="'+p.id+'"></div></div>'}).join('')+(L.length>=50?'<p class="note">Showing the newest 50.</p>':'')}
-async function act(fn,args,ok){if(WALL.busy)return;WALL.busy=true;try{await rpc(fn,Object.assign({p_token:WALL.token},args));if(ok)toast(ok);await loadWall()}catch(e){toast(errText(e))}finally{WALL.busy=false}}
-$('wallJoinBtn').onclick=async()=>{const nm=$('wallJoinName').value.trim(),code=$('wallJoinCode').value.trim();
-  if(!nm){$('wallJoinName').focus();return}if(!code){$('wallJoinCode').focus();return}
-  try{const r=await rpc('ov_join',{p_code:code,p_name:nm});WALL.token=r.token;localStorage.setItem('ov.wtoken',r.token);$('wallJoinCode').value='';toast(r.admin?'Welcome, leader':'Welcome to the prayer wall');startWall()}catch(e){wallStatus(errText(e))}};
+    ((p.mine||admin)?'<button class="btn ghost small" data-wdel="'+p.id+'">Remove</button>':'')+
+    (!p.mine&&admin?'<button class="btn ghost small" data-wblock="'+p.id+'">Remove and block</button>':'')+'</div><div data-wform="'+p.id+'"></div></div>'}).join('')+(L.length>=50?'<p class="note">Showing the newest 50.</p>':'')}
+async function act(fn,args,ok){if(WALL.busy)return false;WALL.busy=true;try{await rpc(fn,Object.assign({p_token:WALL.token},args));if(ok)toast(ok);await loadWall();return true}catch(e){toast(errText(e));if(String(e.code||'').includes('removed'))loadWall();return false}finally{WALL.busy=false}}
 $('wallPost').onclick=async()=>{const t=$('wallText').value.trim();if(!t){$('wallText').focus();return}
-  await act('ov_post',{p_body:t.slice(0,1000),p_cat:$('wallCat').value,p_anon:!$('wallName').checked},'Shared on the prayer wall');$('wallText').value=''};
+  const nm=$('wallJoinName').value.trim(),show=$('wallName').checked;
+  if(!WALL.token&&show&&!nm){wallStatus('Please type your name, or untick Show my name.');$('wallJoinName').focus();return}
+  try{await ensureJoined(nm)}catch(e){wallStatus(errText(e));return}
+  if(await act('ov_post',{p_body:t.slice(0,1000),p_cat:$('wallCat').value,p_anon:!show},'Shared on the prayer wall'))$('wallText').value=''};
 $('wall').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.wpray)return act('ov_pray',{p_post:+b.dataset.wpray});
+  if(b.dataset.wpray){try{await ensureJoined($('wallJoinName').value.trim())}catch(err){toast(errText(err));return}return act('ov_pray',{p_post:+b.dataset.wpray})}
   if(b.dataset.wans){const f=$('wall').querySelector('[data-wform="'+b.dataset.wans+'"]');f.innerHTML='<label class="label" style="margin-top:8px;display:block">What did God do? (optional)<textarea data-wts></textarea></label><div class="row" style="margin-top:6px"><button class="btn small" data-wsave="'+b.dataset.wans+'">Save</button></div>';return}
   if(b.dataset.wsave)return act('ov_answer',{p_post:+b.dataset.wsave,p_done:true,p_testimony:(b.closest('[data-wform]').querySelector('[data-wts]').value||'').trim().slice(0,1000)},'Praise God!');
   if(b.dataset.wundo)return act('ov_answer',{p_post:+b.dataset.wundo,p_done:false,p_testimony:''});
   const id=b.dataset.wdel||b.dataset.wblock;if(id){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to '+(b.dataset.wblock?'remove and block':'remove');return}
     return act('ov_remove',{p_post:+id,p_block:!!b.dataset.wblock},'Removed from the wall')}});
-$('wallLeave').onclick=()=>{if(!confirm('Leave the prayer wall on this phone? You can join again with the group code.'))return;localStorage.removeItem('ov.wtoken');WALL.token='';WALL.me=null;showJoin(true);wallStatus('')};
+$('wallLeaderLink').onclick=()=>{$('wallLeader').hidden=!$('wallLeader').hidden;if(!$('wallLeader').hidden)$('wallJoinCode').focus()};
+$('wallJoinBtn').onclick=async()=>{const code=$('wallJoinCode').value.trim();if(!code){$('wallJoinCode').focus();return}
+  try{const r=await rpc('ov_join',{p_code:code,p_name:$('wallJoinName').value.trim()||(WALL.me&&WALL.me.name)||'Leader'});
+    WALL.token=r.token;localStorage.setItem('ov.wtoken',r.token);WALL.blocked=false;localStorage.removeItem('ov.wblocked');$('wallJoinCode').value='';
+    toast(r.admin?'Welcome, leader':'Signed in');await loadWall()}catch(e){wallStatus(errText(e))}};
+$('wallLeave').onclick=()=>{if(!confirm('Forget your name on this phone? Your requests stay on the wall.'))return;forget();showMine();loadWall()};
 startWall();
+
 
 
 // routing
