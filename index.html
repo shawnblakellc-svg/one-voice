@@ -177,7 +177,6 @@ body.sabbath .prog{display:none}
       <div class="card gold" id="todayPillar"></div>
       <div class="card" id="todayList"></div>
     </div>
-    <div class="card" id="todaySong" style="margin-top:14px"></div>
     <div class="card gold" id="todayGates" style="margin-top:14px"></div>
     <div class="card gold" id="todayFocus" style="margin-top:14px"></div>
     <div class="card" id="todayBetter" style="margin-top:14px"></div>
@@ -319,6 +318,12 @@ body.sabbath .prog{display:none}
     <div class="verse">Do not allow the urgent to consume the important. Schedule what matters before the calendar fills itself.<cite>Chapter 1</cite></div>
     <div class="verse">Six days we build; one day we remember whom the building belongs to.<cite>Chapter 4</cite></div>
     <div class="verse">Make room for God, grow in the Word, and then make room for somebody else to encounter the Gospel through you.<cite>Chapter 6</cite></div>
+  </div>
+  <div class="card gold" id="makeRoomPoem">
+    <h3 style="margin-top:0">MAKE ROOM</h3>
+    <p class="label">A Poem</p>
+    <p>Make room, make room, let the Spirit have His way,<br>Let every heart awaken to the promise of today.<br>For there's a call that's reaching beyond what eyes can see,<br>A call to make more room for God in you and me.</p>
+    <p style="margin-bottom:0">Make room in your heart, make room in your home,<br>Make room for the weary who have nowhere to roam.<br>Make room for the broken, the lost, and the bruised,<br>For the ones who feel forgotten, overlooked, and used.</p>
   </div>
 </div></section>
 
@@ -534,14 +539,7 @@ function renderToday(){
   const L=store.get('prayers',[]),open=L.filter(r=>!r.done).length,ans=L.length-open;
   $('todayList').innerHTML='<p class="label">My prayer list</p><p class="big">'+(L.length?open+' praying, '+ans+' answered':'Nothing added yet')+'</p><p class="note">Kept on this phone only.</p><a class="btn ghost small" href="#pray" data-focus="reqText">Add a request</a>';
   $('liveTag').innerHTML=st.live?'<span class="pill live"><span class="dot"></span>On now</span>':'';
-  renderSong();
 }
-
-// worship song of the day (same list as the Vineyard app); opens a YouTube search so the link never breaks
-const SONGS=[['Way Maker','Sinach'],['Goodness of God','Bethel Music, Jenn Johnson'],['Total Praise','Richard Smallwood'],['Break Every Chain','Tasha Cobbs Leonard'],['Never Would Have Made It','Marvin Sapp'],['Build My Life','Pat Barrett'],['What a Beautiful Name','Hillsong Worship'],['10,000 Reasons (Bless the Lord)','Matt Redman'],['Graves Into Gardens','Elevation Worship'],['Jireh','Elevation Worship, Maverick City Music'],['Great Are You Lord','All Sons & Daughters'],['Withholding Nothing','William McDowell'],['Raise a Hallelujah','Bethel Music'],['Who Is Your God',''],['Promises','Maverick City Music'],['The Blessing','Kari Jobe, Cody Carnes'],['Living Hope','Phil Wickham'],['Imela','Nathaniel Bassey'],["Firm Foundation (He Won't)",'Cody Carnes'],['How Great Is Our God','Chris Tomlin'],['You Deserve It','J.J. Hairston & Youthful Praise'],['King of Kings','Hillsong Worship'],['I Speak Jesus','Charity Gayle'],['Your Spirit','Tasha Cobbs Leonard'],['Champion','Bethel Music'],['Same God','Elevation Worship'],['Gratitude','Brandon Lake'],['Do It Again','Elevation Worship'],['This Is Our God','Phil Wickham'],['Holy Forever','Chris Tomlin'],['Great Is Thy Faithfulness','Hymn']];
-function songToday(){const n=new Date(),doy=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(n.getFullYear(),0,1))/864e5);return SONGS[doy%SONGS.length]}
-function renderSong(){const [t,a]=songToday(),url='https://www.youtube.com/results?search_query='+encodeURIComponent((t+' '+a).trim()+' worship');
-  $('todaySong').innerHTML='<p class="label">Worship song of the day</p><p class="big">'+esc(t)+'</p>'+(a?'<p class="note">'+esc(a)+'</p>':'')+'<div class="row"><a class="btn gold" href="'+url+'" target="_blank" rel="noopener">Play on YouTube</a></div><p class="note">Opens YouTube. A new song comes each day.</p>'}
 
 // bible
 let cur=clampDay(todayNum()),cache={};
@@ -853,7 +851,29 @@ const FOCUS=[
    ["An offering of the best","Abel brought his best, and God saw it.",["Genesis 4:3-7","Romans 12:1"],"Give God your very best, like Abel did."]],
   prayer:"Lord, You come first. This month I give You one extra hour each day, a little more than before. Meet me in it, and bless the whole year that follows. Amen.",
   family:"What will we set aside so that God gets an extra hour each day this month?",
-  plain:{means:"First fruits means giving God the first and best part. In January we give God one more hour every day, on top of what we already give Him.",aim:"To grow closer to God as the new year starts.",task:"Every day in January, spend one extra hour with God. Then tap the button to count it."}}
+  plain:{means:"First fruits means giving God the first and best part. In January we give God one more hour every day, on top of what we already give Him.",aim:"To grow closer to God as the new year starts.",task:"Every day in January, spend one extra hour with God. Then tap the button to count it."}},
+ {month:"2027-02",title:"Personality Profile: DISC",sub:"Many parts, one body",
+  intro:"God did not make us all the same. This month we use the DISC model to understand how each of us tends to act, talk and work, so we can serve together better. DISC is a tool, not a label. It describes habits, not your worth, and every style is needed in the body of Christ.",
+  verses:["Romans 12:4-6","1 Corinthians 12:18-21","Psalms 139:14","1 Peter 4:10"],memory:"Romans 12:4-5",
+  stylesTitle:"The four DISC styles",
+  styles:[["D","Dominance","Direct, decisive and focused on results. Likes a challenge and moves fast.","Gets good work started and keeps it moving.","Can push too hard or forget to listen.","Nehemiah 2:17-18","D people like to lead and get things done."],
+   ["I","Influence","Warm, talkative and hopeful. Draws people in and lifts the room.","Welcomes new people and keeps spirits up.","Can talk more than listen, or start more than they finish.","Acts 2:14","I people like to talk, cheer people up and make friends."],
+   ["S","Steadiness","Patient, loyal and calm. Prefers a steady pace and cares deeply about people.","Shows up faithfully, listens well and keeps the peace.","Can avoid hard talks or struggle with sudden change.","Ruth 1:16","S people like to help, listen and keep things calm."],
+   ["C","Conscientiousness","Careful, accurate and thoughtful. Likes clear plans and doing things right.","Plans well, checks the details and holds to the truth.","Can get stuck on details or be too hard on themselves and others.","Luke 1:3","C people like to be careful and get things right."]],
+  stepsTitle:"How to use DISC this month",
+  steps:[["Find your style","Take a DISC assessment if the church offers one, or read the four styles above and choose the one that sounds most like you on most days. Most people are a mix, with one or two styles that stand out.","Psalms 139:13-14","Find out which of the four kinds of person you are most like."],
+   ["Thank God for how He made you","No style is better than another. Thank God for your strengths, and ask Him to help you where you are weak.","Romans 12:3","Tell God thank you for making you just the way you are."],
+   ["Learn the other styles","Think about people at church and on the prayer line. Which style do they seem to have? How could you work with them better?","Philippians 2:3-4","Learn how other people are different from you, and care about them."],
+   ["Meet people where they are","Fit how you talk to the other person: get to the point with a D, be warm and friendly with an I, be patient and gentle with an S, and give clear facts and time to think to a C.","James 1:19","Listen first, then talk to people in a way that helps them understand you."],
+   ["Serve where you fit","Use your strengths in one ministry this month: leading, welcoming, helping or planning. Then thank someone whose strengths are different from yours.","1 Peter 4:10","Use what you are good at to help the church, and thank others for what they are good at."]],
+  unit:"Week",readTitle:"A reading for each week",
+  days:[["The D style: courage to lead","Nehemiah saw a broken wall and called the people to build. A D strength is starting good work and inviting others in. Lead by serving, not by pushing.",["Nehemiah 2:17-20","Mark 10:42-45"],"Leaders help people start good work. The best leaders serve others."],
+   ["The I style: words that lift","Peter stood up and spoke boldly, and many believed. An I strength is drawing people in with warmth and hope. Let your words build others up.",["Acts 2:14","Acts 2:41","Ephesians 4:29"],"Kind and happy words help people feel close to God."],
+   ["The S style: faithful and steady","Ruth stayed when it would have been easier to leave. An S strength is loyalty, patience and care that lasts. Faithful people hold a church together.",["Ruth 1:16-18","Galatians 6:9"],"Steady people keep helping and do not give up."],
+   ["The C style: careful and true","Luke checked everything carefully before he wrote it down. A C strength is getting things right and holding to the truth. Do it all in love.",["Luke 1:1-4","Acts 17:11","1 Corinthians 16:14"],"Careful people check things and help us get them right."]],
+  prayer:"Lord, thank You for making me the way You did. Help me use my strengths to serve Your church, grow where I am weak, and honor the people You made different from me. Make us one body, working together in love. Amen.",
+  family:"Which DISC style sounds most like you? Which style is hardest for you to work with, and how could you show that person love this week?",
+  plain:{means:"DISC is a simple way to learn how people act. Some people like to lead. Some like to talk and make people smile. Some like to help and keep things calm. Some like to be careful and get things right. God made all of them, and we need them all.",aim:"To know yourself, understand other people, and work together better at church.",task:"Find the style that sounds most like you. Each week, read the verses, and do one kind thing for someone whose style is different from yours."}}
 ];
 const fDailyKey=F=>'focus.'+F.month+'.daily';
 const fDaysIn=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n,0).getDate()};
@@ -863,24 +883,30 @@ function fDailyHTML(F){const cur=dk().slice(0,7),n=fDaysIn(F.month),c=fDailyCoun
  if(cur>F.month)return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p></div>';
  const on=store.get(fDailyKey(F),[]).includes(dk());
  return '<div class="card gold"><p class="label">'+esc(F.daily)+'</p><p class="big">'+c+' of '+n+' days given</p><button class="btn small'+(on?' ghost':'')+'" data-fdaily="1">'+(on?'Extra hour given today ✓':'I gave God my extra hour today')+'</button></div>'}
-document.addEventListener('click',e=>{if(!e.target.closest('[data-fdaily]'))return;const F=focusNow();if(!F)return;const s=new Set(store.get(fDailyKey(F),[])),t=dk();s.has(t)?s.delete(t):(s.add(t),toast('Well done'));store.set(fDailyKey(F),[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-fdaily]'))return;const F=fShown();if(!F)return;const s=new Set(store.get(fDailyKey(F),[])),t=dk();s.has(t)?s.delete(t):(s.add(t),toast('Well done'));store.set(fDailyKey(F),[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
 function fPlain(p){return '<div class="card"><p class="label">In plain words</p><p><b>What it means:</b> '+esc(p.means)+'</p><p><b>The aim:</b> '+esc(p.aim)+'</p><p style="margin-bottom:0"><b>Your task:</b> '+esc(p.task)+'</p></div>'}
 function fNote(n){return '<span class="note" style="display:block;margin-top:4px"><b>In plain words:</b> '+esc(n)+'</span>'}
 function focusNow(){if(!FOCUS.length)return null;const m=dk().slice(0,7);let f=FOCUS[0];for(const x of FOCUS)if(x.month<=m)f=x;return f}
+let fPick=null;
+function fShown(){if(fPick){const x=FOCUS.find(f=>f.month===fPick);if(x)return x}return focusNow()}
+function fPickHTML(m){if(FOCUS.length<2)return '';return '<div class="row" style="margin:0 0 12px">'+FOCUS.map(x=>{const [y,n]=x.month.split('-').map(Number);return '<button class="btn small'+(x.month===m?'':' ghost')+'" data-fpick="'+esc(x.month)+'">'+esc(new Date(y,n-1,1).toLocaleDateString(undefined,{month:'long'}))+' · '+esc(x.title)+'</button>'}).join('')+'</div>'}
+function fStylesHTML(F){if(!(F.styles||[]).length)return '';return '<h3 style="margin-top:18px">'+esc(F.stylesTitle||'Styles')+'</h3>'+F.styles.map(s=>'<div class="card"><p class="big" style="margin:0 0 6px">'+esc(s[0])+' · '+esc(s[1])+'</p><p style="margin-top:0">'+esc(s[2])+'</p><p><b>At its best in the church:</b> '+esc(s[3])+'</p><p><b>Watch out for:</b> '+esc(s[4])+'</p><p class="note" style="margin-bottom:0">See this strength in the Bible: '+fRef(s[5])+'</p>'+(s[6]?fNote(s[6]):'')+'</div>').join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fpick]');if(!b)return;fPick=b.dataset.fpick;renderFocus();window.scrollTo(0,0)});
 const fMonthName=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
 const fRef=r=>refBtn(r)+'<span data-sbox="'+esc(r)+'"></span>';
-function renderFocus(){const F=focusNow(),card=$('todayFocus');
+function renderFocus(){let F=focusNow();const card=$('todayFocus');
  if(!F){card.hidden=false;card.innerHTML='<p class="label">Focus of the month</p><p class="big">Coming soon</p><p class="note">One theme each month, like finance or mental health.</p><a class="btn small" href="#focus">Open Focus of the month</a>';$('focusBody').innerHTML='<div class="card"><p style="margin:0">This month\'s focus is coming soon. Each month the prayer line takes one theme, like finance or mental health, with verses, daily steps and a prayer.</p></div><div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>';return}
- card.hidden=false;const key='focus.'+F.month,done=new Set(store.get(key,[])),days=F.days||[],steps=F.steps||[],n=days.length;
- card.innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub||'')+(F.daily?' · '+fDailyCount(F)+' of '+fDaysIn(F.month)+' days given':(n?' · '+done.size+' of '+n+' days read':''))+'</p><a class="btn small" href="#focus">Open this month\'s focus</a>';
- $('focusBody').innerHTML='<p class="label">'+esc(fMonthName(F.month))+'</p><h2 style="margin-top:0">'+esc(F.title)+'</h2>'+(F.sub?'<p class="note" style="margin-top:-6px">'+esc(F.sub)+'</p>':'')+
+ card.hidden=false;{const key='focus.'+F.month,done=new Set(store.get(key,[])),n=(F.days||[]).length;
+ card.innerHTML='<p class="label">Focus of the month · '+esc(fMonthName(F.month))+'</p><p class="big">'+esc(F.title)+'</p><p class="note">'+esc(F.sub||'')+(F.daily?' · '+fDailyCount(F)+' of '+fDaysIn(F.month)+' days given':(n?' · '+done.size+' of '+n+' '+esc((F.unit||'Day').toLowerCase())+'s read':''))+'</p><a class="btn small" href="#focus">Open this month\'s focus</a>';}
+ F=fShown();const key='focus.'+F.month,done=new Set(store.get(key,[])),days=F.days||[],steps=F.steps||[],n=days.length;
+ $('focusBody').innerHTML=fPickHTML(F.month)+'<p class="label">'+esc(fMonthName(F.month))+'</p><h2 style="margin-top:0">'+esc(F.title)+'</h2>'+(F.sub?'<p class="note" style="margin-top:-6px">'+esc(F.sub)+'</p>':'')+
   '<div class="card">'+(F.intro?'<p style="margin-top:0">'+esc(F.intro)+'</p>':'')+((F.verses||[]).length?'<p class="note">Tap a verse to read it.</p><p style="margin-bottom:0">'+F.verses.map(fRef).join(' ')+'</p>':'')+'</div>'+(F.plain?fPlain(F.plain):'')+
   (F.memory?'<div class="card gold"><p class="label">Memory verse</p><p style="margin:0">'+fRef(F.memory)+'</p></div>':'')+
-  (F.daily?fDailyHTML(F):'')+(steps.length?'<h3 style="margin-top:18px">'+esc(F.stepsTitle||'Every day')+'</h3><div class="card"><ol class="steps">'+steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+(s[3]?fNote(s[3]):'')+'</span></li>').join('')+'</ol></div>':'')+
+  (F.daily?fDailyHTML(F):'')+fStylesHTML(F)+(steps.length?'<h3 style="margin-top:18px">'+esc(F.stepsTitle||'Every day')+'</h3><div class="card"><ol class="steps">'+steps.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s[0])+'</b><span>'+esc(s[1])+(s[2]?' '+fRef(s[2]):'')+(s[3]?fNote(s[3]):'')+'</span></li>').join('')+'</ol></div>':'')+
   (n?'<h3 style="margin-top:18px">'+esc(F.readTitle||n+' days of reading')+'</h3><p class="label">'+done.size+' of '+n+' read</p><div class="card"><ol class="steps">'+days.map((s,i)=>'<li><b>'+esc(F.unit||'Day')+' '+(i+1)+(done.has(i+1)?' ✓':'')+'</b><span><b>'+esc(s[0])+'.</b> '+esc(s[1])+'<br>'+s[2].map(fRef).join(' ')+(s[3]?fNote(s[3]):'')+'<br><button class="btn small'+(done.has(i+1)?' ghost':'')+'" style="margin-top:6px" data-fday="'+(i+1)+'">'+(done.has(i+1)?'Read ✓':'Mark '+esc((F.unit||'Day').toLowerCase())+' '+(i+1)+' read')+'</button></span></li>').join('')+'</ol></div>':'')+
   (F.prayer?'<div class="ask"><b>Pray:</b> '+esc(F.prayer)+'</div>':'')+(F.family?'<div class="ask"><b>Talk about it with someone:</b> '+esc(F.family)+'</div>':'')+
   '<div class="row" style="margin-top:14px"><a class="btn ghost small" href="#today">Back to Today</a></div>'}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if(!g)return;const F=focusNow();if(!F)return;const key='focus.'+F.month,s=new Set(store.get(key,[])),d=+g.dataset.fday;s.has(d)?s.delete(d):(s.add(d),toast('Well done'));store.set(key,[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-fday]');if(!g)return;const F=fShown();if(!F)return;const key='focus.'+F.month,s=new Set(store.get(key,[])),d=+g.dataset.fday;s.has(d)?s.delete(d):(s.add(d),toast('Well done'));store.set(key,[...s]);const y=window.scrollY;renderFocus();window.scrollTo(0,y)});
 renderFocus();
 // Guard Your Gates: every day. Steps and readings are kept on this phone only.
 const GATES={
