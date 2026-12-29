@@ -1,0 +1,6646 @@
+{
+ "title": "One Voice Bible in a year 2027: paired readings, one scripture confirms the next",
+ "translation": "World English Bible (public domain), text in bible/01.json to bible/66.json",
+ "how_to_read_segments": "Each segment is [book, firstChapter, lastChapter] for whole chapters, or [book, chapter, chapter, firstVerse, lastVerse] for part of one chapter. book is 0 for Genesis up to 65 for Revelation, in the order of books below; bible file number is book + 1.",
+ "fields": "first = Old Testament reading, second = New Testament reading that confirms it, link = how they connect (for adults), plain = the In plain words line",
+ "books": [
+  "Genesis",
+  "Exodus",
+  "Leviticus",
+  "Numbers",
+  "Deuteronomy",
+  "Joshua",
+  "Judges",
+  "Ruth",
+  "1 Samuel",
+  "2 Samuel",
+  "1 Kings",
+  "2 Kings",
+  "1 Chronicles",
+  "2 Chronicles",
+  "Ezra",
+  "Nehemiah",
+  "Esther",
+  "Job",
+  "Psalms",
+  "Proverbs",
+  "Ecclesiastes",
+  "Song of Solomon",
+  "Isaiah",
+  "Jeremiah",
+  "Lamentations",
+  "Ezekiel",
+  "Daniel",
+  "Hosea",
+  "Joel",
+  "Amos",
+  "Obadiah",
+  "Jonah",
+  "Micah",
+  "Nahum",
+  "Habakkuk",
+  "Zephaniah",
+  "Haggai",
+  "Zechariah",
+  "Malachi",
+  "Matthew",
+  "Mark",
+  "Luke",
+  "John",
+  "Acts",
+  "Romans",
+  "1 Corinthians",
+  "2 Corinthians",
+  "Galatians",
+  "Ephesians",
+  "Philippians",
+  "Colossians",
+  "1 Thessalonians",
+  "2 Thessalonians",
+  "1 Timothy",
+  "2 Timothy",
+  "Titus",
+  "Philemon",
+  "Hebrews",
+  "James",
+  "1 Peter",
+  "2 Peter",
+  "1 John",
+  "2 John",
+  "3 John",
+  "Jude",
+  "Revelation"
+ ],
+ "days": [
+  {
+   "day": 1,
+   "date": "2027-01-01",
+   "first": {
+    "ref": "Genesis 1–2",
+    "segments": [
+     [0,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 21–22",
+    "segments": [
+     [65,21,22]
+    ]
+   },
+   "link": "Genesis 2:9 plants the tree of life in the garden; Revelation 22:2 shows it again beside the river of life. Genesis 1:1 begins with the heavens and earth, and Revelation 21:1 ends with a new heaven and earth.",
+   "plain": "God made a good world at the start, and at the end He makes everything new."
+  },
+  {
+   "day": 2,
+   "date": "2027-01-02",
+   "first": {
+    "ref": "Genesis 3–5",
+    "segments": [
+     [0,3,5]
+    ]
+   },
+   "second": {
+    "ref": "Romans 5",
+    "segments": [
+     [44,5,5]
+    ]
+   },
+   "link": "Genesis 3:19 tells Adam he will return to dust. Romans 5:12 explains that sin and death came through one man, and Romans 5:19 says one man's obedience, Jesus, makes many righteous.",
+   "plain": "The first man broke God's rule and brought death. Jesus obeyed God and brings life."
+  },
+  {
+   "day": 3,
+   "date": "2027-01-03",
+   "first": {
+    "ref": "Genesis 6–8",
+    "segments": [
+     [0,6,8]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 24:29–51",
+    "segments": [
+     [39,24,24,29,51]
+    ]
+   },
+   "link": "Genesis 7:7 shows Noah going into the ship before the flood. In Matthew 24:37 to 39 Jesus says his coming will be \"as the days of Noah,\" so stay ready.",
+   "plain": "People did not get ready for the flood. Jesus says be ready for Him to come back."
+  },
+  {
+   "day": 4,
+   "date": "2027-01-04",
+   "first": {
+    "ref": "Genesis 9–10",
+    "segments": [
+     [0,9,10]
+    ]
+   },
+   "second": {
+    "ref": "1 Timothy 4",
+    "segments": [
+     [53,4,4]
+    ]
+   },
+   "link": "Genesis 9:3 gives Noah \"every moving thing that lives\" for food. 1 Timothy 4:4 echoes this: \"every creature of God is good\" when received with thanksgiving.",
+   "plain": "God gave us good food. Say thank You to God when you eat."
+  },
+  {
+   "day": 5,
+   "date": "2027-01-05",
+   "first": {
+    "ref": "Genesis 11–13",
+    "segments": [
+     [0,11,13]
+    ]
+   },
+   "second": {
+    "ref": "Galatians 3",
+    "segments": [
+     [47,3,3]
+    ]
+   },
+   "link": "Genesis 12:3 promises that all the families of the earth will be blessed through Abram. Galatians 3:8 quotes it, \"In you all the nations will be blessed,\" calling it good news told ahead of time.",
+   "plain": "God told Abraham He would bless people everywhere. That promise is for us too."
+  },
+  {
+   "day": 6,
+   "date": "2027-01-06",
+   "first": {
+    "ref": "Genesis 14–16",
+    "segments": [
+     [0,14,16]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 7",
+    "segments": [
+     [57,7,7]
+    ]
+   },
+   "link": "Genesis 14:18 to 20 tells of Melchizedek, king of Salem and priest of God Most High, who blessed Abram. Hebrews 7:1 to 2 retells it and shows him pointing to Jesus our priest.",
+   "plain": "A good king and priest blessed Abraham. He points to Jesus, our King who prays for us."
+  },
+  {
+   "day": 7,
+   "date": "2027-01-07",
+   "first": {
+    "ref": "Genesis 17–18",
+    "segments": [
+     [0,17,18]
+    ]
+   },
+   "second": {
+    "ref": "Romans 4",
+    "segments": [
+     [44,4,4]
+    ]
+   },
+   "link": "Genesis 17:5 names Abraham \"father of a multitude of nations.\" Romans 4:17 quotes it, and Romans 4:19 says he trusted God even though he and Sarah were too old for children.",
+   "plain": "Abraham was very old, but he trusted God's promise of a son. God kept His word."
+  },
+  {
+   "day": 8,
+   "date": "2027-01-08",
+   "first": {
+    "ref": "Genesis 19–20",
+    "segments": [
+     [0,19,20]
+    ]
+   },
+   "second": {
+    "ref": "Luke 17:20–37",
+    "segments": [
+     [41,17,17,20,37]
+    ]
+   },
+   "link": "Genesis 19:26 tells how Lot's wife looked back and became a pillar of salt. In Luke 17:28 to 32 Jesus recalls the days of Lot and warns, \"Remember Lot's wife!\"",
+   "plain": "Lot's wife looked back at her old home. Jesus says keep looking ahead to Him."
+  },
+  {
+   "day": 9,
+   "date": "2027-01-09",
+   "first": {
+    "ref": "Genesis 21–23",
+    "segments": [
+     [0,21,23]
+    ]
+   },
+   "second": {
+    "ref": "Galatians 4",
+    "segments": [
+     [47,4,4]
+    ]
+   },
+   "link": "In Genesis 21:10 Sarah says, \"Cast out this servant and her son.\" Galatians 4:30 quotes it to show that God's children are free, heirs of the promise like Isaac.",
+   "plain": "Abraham had two sons. Paul says we are like Isaac, children of God's free promise."
+  },
+  {
+   "day": 10,
+   "date": "2027-01-10",
+   "first": {
+    "ref": "Genesis 24",
+    "segments": [
+     [0,24,24]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 5:21–33",
+    "segments": [
+     [48,5,5,21,33]
+    ]
+   },
+   "link": "Genesis 24:67 ends with Rebekah becoming Isaac's wife: \"He loved her.\" Ephesians 5:25 echoes this call, \"Husbands, love your wives,\" just as Christ loved his people.",
+   "plain": "Isaac loved his wife. God wants husbands and wives to love each other like Jesus loves us."
+  },
+  {
+   "day": 11,
+   "date": "2027-01-11",
+   "first": {
+    "ref": "Genesis 25–26",
+    "segments": [
+     [0,25,26]
+    ]
+   },
+   "second": {
+    "ref": "Romans 9:1–18",
+    "segments": [
+     [44,9,9,1,18]
+    ]
+   },
+   "link": "Genesis 25:23 tells Rebekah, \"The elder will serve the younger.\" Romans 9:12 quotes those words to show that God's choosing rests on His mercy, not on who was born first.",
+   "plain": "God chose Jacob, the younger twin. God's love is a gift, not a prize we win."
+  },
+  {
+   "day": 12,
+   "date": "2027-01-12",
+   "first": {
+    "ref": "Genesis 27–28",
+    "segments": [
+     [0,27,28]
+    ]
+   },
+   "second": {
+    "ref": "John 1:19–51",
+    "segments": [
+     [42,1,1,19,51]
+    ]
+   },
+   "link": "In Genesis 28:12 Jacob dreams of angels ascending and descending on a stairway to heaven. In John 1:51 Jesus says the angels will ascend and descend on the Son of Man.",
+   "plain": "Jacob dreamed of a stairway to heaven. Jesus is the real way that joins heaven and earth."
+  },
+  {
+   "day": 13,
+   "date": "2027-01-13",
+   "first": {
+    "ref": "Genesis 29–30",
+    "segments": [
+     [0,29,30]
+    ]
+   },
+   "second": {
+    "ref": "Mark 3:1–19",
+    "segments": [
+     [40,3,3,1,19]
+    ]
+   },
+   "link": "Genesis 29 and 30 tell of the births of Jacob's sons, from Reuben to Judah to Joseph, fathers of Israel's tribes. Mark 3:14 echoes this as Jesus appoints twelve to build His new people.",
+   "plain": "Jacob's sons grew into God's big family. Jesus picked twelve friends to start a new family."
+  },
+  {
+   "day": 14,
+   "date": "2027-01-14",
+   "first": {
+    "ref": "Genesis 31",
+    "segments": [
+     [0,31,31]
+    ]
+   },
+   "second": {
+    "ref": "Colossians 4",
+    "segments": [
+     [50,4,4]
+    ]
+   },
+   "link": "In Genesis 31:7 Jacob says Laban \"changed my wages ten times.\" Colossians 4:1 echoes the lesson: give workers what is \"just and equal,\" knowing we also have a Master in heaven.",
+   "plain": "Laban cheated Jacob out of his pay. God wants us to be fair to the people who work for us."
+  },
+  {
+   "day": 15,
+   "date": "2027-01-15",
+   "first": {
+    "ref": "Genesis 32–33",
+    "segments": [
+     [0,32,33]
+    ]
+   },
+   "second": {
+    "ref": "Luke 15:11–32",
+    "segments": [
+     [41,15,15,11,32]
+    ]
+   },
+   "link": "In Genesis 33:4 Esau ran to Jacob, \"fell on his neck, kissed him.\" Luke 15:20 echoes it almost word for word as the father runs to welcome his returning son.",
+   "plain": "Two brothers hugged and made up. God runs to hug us when we come back to Him."
+  },
+  {
+   "day": 16,
+   "date": "2027-01-16",
+   "first": {
+    "ref": "Genesis 34–35",
+    "segments": [
+     [0,34,35]
+    ]
+   },
+   "second": {
+    "ref": "1 Thessalonians 1",
+    "segments": [
+     [51,1,1]
+    ]
+   },
+   "link": "In Genesis 35:2 Jacob tells his household, \"Put away the foreign gods.\" 1 Thessalonians 1:9 echoes it, praising believers who \"turned to God from idols, to serve a living and true God.\"",
+   "plain": "Jacob's family threw away their fake gods. We can love the real, living God too."
+  },
+  {
+   "day": 17,
+   "date": "2027-01-17",
+   "first": {
+    "ref": "Genesis 36–37",
+    "segments": [
+     [0,36,37]
+    ]
+   },
+   "second": {
+    "ref": "Mark 15:1–20",
+    "segments": [
+     [40,15,15,1,20]
+    ]
+   },
+   "link": "Joseph's brothers hated him out of jealousy, stripped his tunic and sold him (Genesis 37:4, 23, 28). Mark 15:10 says Jesus was handed over \"for envy,\" and 15:20 tells how they took the purple off him.",
+   "plain": "Joseph's brothers were jealous and hurt him. Leaders were jealous of Jesus and hurt Him too."
+  },
+  {
+   "day": 18,
+   "date": "2027-01-18",
+   "first": {
+    "ref": "Genesis 38–40",
+    "segments": [
+     [0,38,40]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 6",
+    "segments": [
+     [45,6,6]
+    ]
+   },
+   "link": "In Genesis 39:12 Joseph leaves his garment and runs from Potiphar's wife. 1 Corinthians 6:18 gives the same plain counsel: \"Flee sexual immorality!\"",
+   "plain": "Joseph ran away from something wrong. God says run away from wrong things too."
+  },
+  {
+   "day": 19,
+   "date": "2027-01-19",
+   "first": {
+    "ref": "Genesis 41",
+    "segments": [
+     [0,41,41]
+    ]
+   },
+   "second": {
+    "ref": "Acts 11",
+    "segments": [
+     [43,11,11]
+    ]
+   },
+   "link": "Genesis 41:54 to 57 shows Joseph storing grain so a famine could be survived. In Acts 11:28 to 29 a famine is foretold and the believers send relief, echoing that wise, caring preparation.",
+   "plain": "Joseph saved food for hungry times. Early Christians shared help when hungry times came."
+  },
+  {
+   "day": 20,
+   "date": "2027-01-20",
+   "first": {
+    "ref": "Genesis 42–43",
+    "segments": [
+     [0,42,43]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 7",
+    "segments": [
+     [46,7,7]
+    ]
+   },
+   "link": "In Genesis 42:21 the brothers admit, \"We are certainly guilty concerning our brother.\" 2 Corinthians 7:10 echoes this: \"godly sorrow produces repentance,\" a sorrow that leads to healing.",
+   "plain": "Joseph's brothers felt sorry for the wrong they did. Being truly sorry helps us change."
+  },
+  {
+   "day": 21,
+   "date": "2027-01-21",
+   "first": {
+    "ref": "Genesis 44–45",
+    "segments": [
+     [0,44,45]
+    ]
+   },
+   "second": {
+    "ref": "Philemon 1",
+    "segments": [
+     [56,1,1]
+    ]
+   },
+   "link": "In Genesis 44:33 Judah offers to stay in Benjamin's place, and in 45:5 Joseph sees God's plan. Philemon 1:15 and 18 echo both: Onesimus was parted \"for a while,\" and Paul says, \"put that to my account.\"",
+   "plain": "Judah took a brother's place. Paul did the same for a friend, and God made things right."
+  },
+  {
+   "day": 22,
+   "date": "2027-01-22",
+   "first": {
+    "ref": "Genesis 46–47",
+    "segments": [
+     [0,46,47]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 14:13–36",
+    "segments": [
+     [39,14,14,13,36]
+    ]
+   },
+   "link": "Genesis 47:12 says Joseph provided his family with bread in the famine. Matthew 14:19 to 20 echoes this as Jesus blesses five loaves and the whole crowd eats and is filled.",
+   "plain": "Joseph gave his hungry family bread. Jesus fed a huge crowd with a little bread."
+  },
+  {
+   "day": 23,
+   "date": "2027-01-23",
+   "first": {
+    "ref": "Genesis 48–50",
+    "segments": [
+     [0,48,50]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 5",
+    "segments": [
+     [65,5,5]
+    ]
+   },
+   "link": "In Genesis 49:9 to 10 Jacob calls Judah \"a lion's cub\" and says the scepter will not depart from Judah. Revelation 5:5 fulfills it: \"the Lion who is of the tribe of Judah... has overcome.\"",
+   "plain": "Jacob said a lion king would come from Judah. Jesus is that King, and He won."
+  },
+  {
+   "day": 24,
+   "date": "2027-01-24",
+   "first": {
+    "ref": "Exodus 1–3",
+    "segments": [
+     [1,1,3]
+    ]
+   },
+   "second": {
+    "ref": "John 8:31–59",
+    "segments": [
+     [42,8,8,31,59]
+    ]
+   },
+   "link": "In Exodus 3:14 God tells Moses His name, \"I AM WHO I AM.\" In John 8:58 Jesus says, \"before Abraham came into existence, I AM,\" claiming that same name.",
+   "plain": "God told Moses His name is I AM. Jesus said He is I AM too."
+  },
+  {
+   "day": 25,
+   "date": "2027-01-25",
+   "first": {
+    "ref": "Exodus 4–6",
+    "segments": [
+     [1,4,6]
+    ]
+   },
+   "second": {
+    "ref": "Luke 20:20–47",
+    "segments": [
+     [41,20,20,20,47]
+    ]
+   },
+   "link": "Exodus 4:5 names God \"the God of Abraham, the God of Isaac, and the God of Jacob.\" In Luke 20:37 to 38 Jesus uses that name to show God is God of the living.",
+   "plain": "God is the God of people who lived long ago. They are alive with Him now."
+  },
+  {
+   "day": 26,
+   "date": "2027-01-26",
+   "first": {
+    "ref": "Exodus 7–8",
+    "segments": [
+     [1,7,8]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 16",
+    "segments": [
+     [65,16,16]
+    ]
+   },
+   "link": "Exodus 7:20 turns the river to blood and 8:6 brings frogs over Egypt. Revelation 16:4 and 16:13 echo those plagues: rivers become blood and spirits appear \"something like frogs.\"",
+   "plain": "God sent hard signs to Egypt. The last book of the Bible shows God judging evil again."
+  },
+  {
+   "day": 27,
+   "date": "2027-01-27",
+   "first": {
+    "ref": "Exodus 9–10",
+    "segments": [
+     [1,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 9",
+    "segments": [
+     [65,9,9]
+    ]
+   },
+   "link": "Exodus 10:14 to 15 sends locusts that darken the land, and 10:22 brings thick darkness. Revelation 9:2 to 3 echoes both, with the sun darkened and locusts coming out of the smoke.",
+   "plain": "Bugs and darkness came to Egypt. God shows He is stronger than every evil."
+  },
+  {
+   "day": 28,
+   "date": "2027-01-28",
+   "first": {
+    "ref": "Exodus 11–12",
+    "segments": [
+     [1,11,12]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 5",
+    "segments": [
+     [45,5,5]
+    ]
+   },
+   "link": "Exodus 12:21 tells Israel to kill the Passover lamb, and 12:15 to put away yeast. 1 Corinthians 5:7 to 8 says, \"Christ, our Passover, has been sacrificed,\" so we keep the feast with sincerity and truth.",
+   "plain": "A lamb saved God's people in Egypt. Jesus is our Lamb who saves us."
+  },
+  {
+   "day": 29,
+   "date": "2027-01-29",
+   "first": {
+    "ref": "Exodus 13–14",
+    "segments": [
+     [1,13,14]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 8:18–34",
+    "segments": [
+     [39,8,8,18,34]
+    ]
+   },
+   "link": "In Exodus 14:21 God divides the sea, and in 14:28 the waters cover Pharaoh's army. Matthew 8:26 to 27 echoes this as Jesus rebukes the wind and sea, and they obey him.",
+   "plain": "God split the sea for His people. Jesus told a stormy sea to calm down, and it did."
+  },
+  {
+   "day": 30,
+   "date": "2027-01-30",
+   "first": {
+    "ref": "Exodus 15–16",
+    "segments": [
+     [1,15,16]
+    ]
+   },
+   "second": {
+    "ref": "John 6:22–71",
+    "segments": [
+     [42,6,6,22,71]
+    ]
+   },
+   "link": "Exodus 16:4 and 15 tell of God raining bread from the sky. John 6:31 recalls it, \"He gave them bread out of heaven,\" and in 6:35 Jesus says, \"I am the bread of life.\"",
+   "plain": "God sent bread from the sky. Jesus is the bread that fills our hearts."
+  },
+  {
+   "day": 31,
+   "date": "2027-01-31",
+   "first": {
+    "ref": "Exodus 17–19",
+    "segments": [
+     [1,17,19]
+    ]
+   },
+   "second": {
+    "ref": "1 Peter 2",
+    "segments": [
+     [59,2,2]
+    ]
+   },
+   "link": "Exodus 19:5 to 6 calls Israel God's \"own possession... a kingdom of priests, and a holy nation.\" 1 Peter 2:9 quotes those words for all believers: \"a royal priesthood, a holy nation.\"",
+   "plain": "God told His people they are special to Him. He says the same to us today."
+  },
+  {
+   "day": 32,
+   "date": "2027-02-01",
+   "first": {
+    "ref": "Exodus 20–21",
+    "segments": [
+     [1,20,21]
+    ]
+   },
+   "second": {
+    "ref": "Romans 7",
+    "segments": [
+     [44,7,7]
+    ]
+   },
+   "link": "Exodus 20:17 commands, \"You shall not covet.\" Romans 7:7 quotes that commandment, saying Paul would not have known coveting \"unless the law had said\" it.",
+   "plain": "God says don't want what is not yours. His rules help us see our wrong."
+  },
+  {
+   "day": 33,
+   "date": "2027-02-02",
+   "first": {
+    "ref": "Exodus 22–23",
+    "segments": [
+     [1,22,23]
+    ]
+   },
+   "second": {
+    "ref": "Acts 23:1–11",
+    "segments": [
+     [43,23,23,1,11]
+    ]
+   },
+   "link": "Exodus 22:28 says, \"nor curse a ruler of your people.\" In Acts 23:5 Paul quotes it after speaking sharply to the high priest, showing respect for God's law.",
+   "plain": "God says don't speak badly about leaders. Paul knew this and showed respect."
+  },
+  {
+   "day": 34,
+   "date": "2027-02-03",
+   "first": {
+    "ref": "Exodus 24–25",
+    "segments": [
+     [1,24,25]
+    ]
+   },
+   "second": {
+    "ref": "Mark 9:1–29",
+    "segments": [
+     [40,9,9,1,29]
+    ]
+   },
+   "link": "Exodus 24:15 to 16 shows a cloud covering the mountain as God calls to Moses from it. In Mark 9:7 a cloud overshadows the disciples and a voice says, \"This is my beloved Son. Listen to him.\"",
+   "plain": "God spoke to Moses from a cloud on a mountain. God spoke from a cloud about Jesus too."
+  },
+  {
+   "day": 35,
+   "date": "2027-02-04",
+   "first": {
+    "ref": "Exodus 26–27",
+    "segments": [
+     [1,26,27]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 25:1–13",
+    "segments": [
+     [39,25,25,1,13]
+    ]
+   },
+   "link": "Exodus 27:20 calls for pure olive oil so a lamp burns continually. Matthew 25:4 echoes it, as the wise \"took oil in their vessels with their lamps,\" ready for the bridegroom.",
+   "plain": "God's house had a lamp that never went out. Keep your light ready for Jesus."
+  },
+  {
+   "day": 36,
+   "date": "2027-02-05",
+   "first": {
+    "ref": "Exodus 28",
+    "segments": [
+     [1,28,28]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 5",
+    "segments": [
+     [57,5,5]
+    ]
+   },
+   "link": "Exodus 28:1 tells Moses to bring Aaron to serve as priest. Hebrews 5:4 confirms it: \"Nobody takes this honor on himself, but he is called by God, just like Aaron was.\"",
+   "plain": "God picked Aaron to be a priest. God picked Jesus to help us come close to Him."
+  },
+  {
+   "day": 37,
+   "date": "2027-02-06",
+   "first": {
+    "ref": "Exodus 29–30",
+    "segments": [
+     [1,29,30]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 8",
+    "segments": [
+     [65,8,8]
+    ]
+   },
+   "link": "Exodus 30:1 and 7 to 8 describe the altar where sweet incense burned morning and evening. Revelation 8:3 to 4 shows the golden altar, with incense rising together with \"the prayers of the saints.\"",
+   "plain": "Sweet smoke went up to God every day. Our prayers go up to God like that."
+  },
+  {
+   "day": 38,
+   "date": "2027-02-07",
+   "first": {
+    "ref": "Exodus 31–32",
+    "segments": [
+     [1,31,32]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 10:1–13",
+    "segments": [
+     [45,10,10,1,13]
+    ]
+   },
+   "link": "Exodus 32:6 tells how the people sat down to eat and drink and rose up to play before the golden calf. 1 Corinthians 10:7 quotes it as a warning: \"Don't be idolaters.\"",
+   "plain": "God's people made a fake god out of gold. Paul says don't do what they did."
+  },
+  {
+   "day": 39,
+   "date": "2027-02-08",
+   "first": {
+    "ref": "Exodus 33–34",
+    "segments": [
+     [1,33,34]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 3",
+    "segments": [
+     [46,3,3]
+    ]
+   },
+   "link": "Exodus 34:33 to 35 tells how Moses veiled his shining face. 2 Corinthians 3:13 and 16 recall that veil, saying \"whenever someone turns to the Lord, the veil is taken away.\"",
+   "plain": "Moses covered his shining face. When we turn to Jesus, we can see God clearly."
+  },
+  {
+   "day": 40,
+   "date": "2027-02-09",
+   "first": {
+    "ref": "Exodus 35–36",
+    "segments": [
+     [1,35,36]
+    ]
+   },
+   "second": {
+    "ref": "Luke 21:1–19",
+    "segments": [
+     [41,21,21,1,19]
+    ]
+   },
+   "link": "Exodus 35:5 invites \"whoever is of a willing heart\" to give, and 36:5 says the people brought more than enough. Luke 21:3 to 4 echoes that heart in the poor widow who gave all she had.",
+   "plain": "God's people gave gladly for God's house. A poor lady gave all she had to God."
+  },
+  {
+   "day": 41,
+   "date": "2027-02-10",
+   "first": {
+    "ref": "Exodus 37–38",
+    "segments": [
+     [1,37,38]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 9",
+    "segments": [
+     [57,9,9]
+    ]
+   },
+   "link": "Exodus 37:1, 6 and 17 record the making of the ark, the mercy seat and the lampstand. Hebrews 9:2 to 5 retells these same furnishings, and 9:11 to 12 shows Christ entering the true Holy Place.",
+   "plain": "People built a special tent for God. Jesus opened the way to God for good."
+  },
+  {
+   "day": 42,
+   "date": "2027-02-11",
+   "first": {
+    "ref": "Exodus 39–40",
+    "segments": [
+     [1,39,40]
+    ]
+   },
+   "second": {
+    "ref": "John 1:1–18",
+    "segments": [
+     [42,1,1,1,18]
+    ]
+   },
+   "link": "Exodus 40:34 says the cloud covered the tent and the Lord's glory filled the tabernacle. John 1:14 echoes it: the Word became flesh, \"lived among us,\" and \"we saw his glory.\"",
+   "plain": "God's glory filled His tent. Then God came to live with us as Jesus."
+  },
+  {
+   "day": 43,
+   "date": "2027-02-12",
+   "first": {
+    "ref": "Leviticus 1–3",
+    "segments": [
+     [2,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 5:1–20",
+    "segments": [
+     [48,5,5,1,20]
+    ]
+   },
+   "link": "Leviticus 1:9 calls the burnt offering \"a pleasant aroma to Yahweh.\" Ephesians 5:2 echoes it, saying Christ gave himself for us as \"a sweet-smelling fragrance\" to God.",
+   "plain": "Gifts on the altar smelled sweet to God. Jesus' gift of love for us pleased God."
+  },
+  {
+   "day": 44,
+   "date": "2027-02-13",
+   "first": {
+    "ref": "Leviticus 4–5",
+    "segments": [
+     [2,4,5]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 10:1–18",
+    "segments": [
+     [57,10,10,1,18]
+    ]
+   },
+   "link": "Leviticus 4:20 gives the bull for sin so the people \"shall be forgiven.\" Hebrews 10:4 says the blood of bulls cannot take away sins, and 10:12 says Jesus offered \"one sacrifice for sins forever.\"",
+   "plain": "People gave animals to God again and again. Jesus gave Himself once, and that was enough."
+  },
+  {
+   "day": 45,
+   "date": "2027-02-14",
+   "first": {
+    "ref": "Leviticus 6–7",
+    "segments": [
+     [2,6,7]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 13",
+    "segments": [
+     [57,13,13]
+    ]
+   },
+   "link": "Leviticus 7:12 describes the thanksgiving offering, and 6:30 says some sin offerings were burned, not eaten. Hebrews 13:11 recalls those burnings, and 13:15 calls us to offer \"a sacrifice of praise.\"",
+   "plain": "People brought thank you gifts to God. We can give God thank you words every day."
+  },
+  {
+   "day": 46,
+   "date": "2027-02-15",
+   "first": {
+    "ref": "Leviticus 8–9",
+    "segments": [
+     [2,8,9]
+    ]
+   },
+   "second": {
+    "ref": "Luke 24:13–53",
+    "segments": [
+     [41,24,24,13,53]
+    ]
+   },
+   "link": "In Leviticus 9:22 Aaron \"lifted up his hands toward the people, and blessed them.\" Luke 24:50 echoes it as the risen Jesus \"lifted up his hands, and blessed them.\"",
+   "plain": "Aaron raised his hands to bless God's people. Jesus raised His hands and blessed His friends."
+  },
+  {
+   "day": 47,
+   "date": "2027-02-16",
+   "first": {
+    "ref": "Leviticus 10–11",
+    "segments": [
+     [2,10,11]
+    ]
+   },
+   "second": {
+    "ref": "Acts 10:1–23",
+    "segments": [
+     [43,10,10,1,23]
+    ]
+   },
+   "link": "Leviticus 11:47 separates clean from unclean animals. In Acts 10:14 to 15 Peter says he never ate unclean food, but God says, \"What God has cleansed, you must not call unclean.\"",
+   "plain": "God once had rules about food. Then God showed Peter that He welcomes all people."
+  },
+  {
+   "day": 48,
+   "date": "2027-02-17",
+   "first": {
+    "ref": "Leviticus 12–13",
+    "segments": [
+     [2,12,13]
+    ]
+   },
+   "second": {
+    "ref": "Luke 5:1–16",
+    "segments": [
+     [41,5,5,1,16]
+    ]
+   },
+   "link": "Leviticus 13:45 to 46 says a person with leprosy must live alone, crying, \"Unclean!\" In Luke 5:13 to 14 Jesus touches a leper, makes him clean, and sends him to the priest as Moses commanded.",
+   "plain": "Sick people had to live alone. Jesus touched a sick man and made him well."
+  },
+  {
+   "day": 49,
+   "date": "2027-02-18",
+   "first": {
+    "ref": "Leviticus 14",
+    "segments": [
+     [2,14,14]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 8:1–17",
+    "segments": [
+     [39,8,8,1,17]
+    ]
+   },
+   "link": "Leviticus 14:2 gives the law for a leper's cleansing: \"He shall be brought to the priest.\" In Matthew 8:4, after healing a leper, Jesus says, \"show yourself to the priest, and offer the gift that Moses commanded.\"",
+   "plain": "God had a plan for sick people to come back home. Jesus healed a man and followed that plan."
+  },
+  {
+   "day": 50,
+   "date": "2027-02-19",
+   "first": {
+    "ref": "Leviticus 15–16",
+    "segments": [
+     [2,15,16]
+    ]
+   },
+   "second": {
+    "ref": "Mark 5:21–43",
+    "segments": [
+     [40,5,5,21,43]
+    ]
+   },
+   "link": "Leviticus 15:25 says a woman with a long flow of blood is unclean. Mark 5:25 and 29 tell of a woman bleeding twelve years who touches Jesus and is healed at once.",
+   "plain": "A sick woman was left out for years. She touched Jesus, and He made her well."
+  },
+  {
+   "day": 51,
+   "date": "2027-02-20",
+   "first": {
+    "ref": "Leviticus 17–18",
+    "segments": [
+     [2,17,18]
+    ]
+   },
+   "second": {
+    "ref": "Acts 15:22–41",
+    "segments": [
+     [43,15,15,22,41]
+    ]
+   },
+   "link": "Leviticus 17:14 forbids eating blood, and chapter 18 forbids sexual sin. Acts 15:29 echoes both, asking new believers to abstain \"from blood, from things strangled, and from sexual immorality.\"",
+   "plain": "God's old rules still helped new believers. They chose to stay away from wrong things."
+  },
+  {
+   "day": 52,
+   "date": "2027-02-21",
+   "first": {
+    "ref": "Leviticus 19–20",
+    "segments": [
+     [2,19,20]
+    ]
+   },
+   "second": {
+    "ref": "James 2",
+    "segments": [
+     [58,2,2]
+    ]
+   },
+   "link": "Leviticus 19:18 says, \"love your neighbor as yourself,\" and 19:15 forbids favoritism. James 2:8 quotes the first as \"the royal law,\" and James 2:9 warns against partiality.",
+   "plain": "Love other people like you love yourself. Treat everyone the same."
+  },
+  {
+   "day": 53,
+   "date": "2027-02-22",
+   "first": {
+    "ref": "Leviticus 21–22",
+    "segments": [
+     [2,21,22]
+    ]
+   },
+   "second": {
+    "ref": "John 9:24–41",
+    "segments": [
+     [42,9,9,24,41]
+    ]
+   },
+   "link": "Leviticus 21:18 kept a blind man from drawing near to the altar. John 9:34 to 38 echoes and answers it: the healed blind man is thrown out, but Jesus finds him, and he worships.",
+   "plain": "Long ago blind men could not come close in worship. Jesus welcomed a man who had been blind."
+  },
+  {
+   "day": 54,
+   "date": "2027-02-23",
+   "first": {
+    "ref": "Leviticus 23–24",
+    "segments": [
+     [2,23,24]
+    ]
+   },
+   "second": {
+    "ref": "John 7:1–24",
+    "segments": [
+     [42,7,7,1,24]
+    ]
+   },
+   "link": "Leviticus 23:34 and 42 set up the Feast of Booths, living in shelters for seven days. John 7:2 shows Jesus at that same feast, where in 7:37 he invites the thirsty to come to him.",
+   "plain": "God's people camped out at a happy party for God. Jesus came to that party too."
+  },
+  {
+   "day": 55,
+   "date": "2027-02-24",
+   "first": {
+    "ref": "Leviticus 25",
+    "segments": [
+     [2,25,25]
+    ]
+   },
+   "second": {
+    "ref": "Luke 4:14–44",
+    "segments": [
+     [41,4,4,14,44]
+    ]
+   },
+   "link": "Leviticus 25:10 tells Israel to \"proclaim liberty throughout the land\" in the jubilee. Luke 4:18 to 19 echoes it as Jesus proclaims \"release to the captives\" and \"the acceptable year of the Lord.\"",
+   "plain": "God set a year to free people. Jesus came to set people free."
+  },
+  {
+   "day": 56,
+   "date": "2027-02-25",
+   "first": {
+    "ref": "Leviticus 26–27",
+    "segments": [
+     [2,26,27]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 6",
+    "segments": [
+     [46,6,6]
+    ]
+   },
+   "link": "Leviticus 26:12 says, \"I will walk among you, and will be your God, and you will be my people.\" 2 Corinthians 6:16 quotes this promise to show believers are a temple of the living God.",
+   "plain": "God promised to walk with His people. God lives with us now."
+  },
+  {
+   "day": 57,
+   "date": "2027-02-26",
+   "first": {
+    "ref": "Numbers 1",
+    "segments": [
+     [3,1,1]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 7",
+    "segments": [
+     [65,7,7]
+    ]
+   },
+   "link": "Numbers 1:2 to 3 counts Israel tribe by tribe, family by family. Revelation 7:4 to 5 echoes it, sealing twelve thousand from each tribe, and 7:9 adds a great crowd from every nation.",
+   "plain": "God counted every person in His family. God knows and keeps every one of His people."
+  },
+  {
+   "day": 58,
+   "date": "2027-02-27",
+   "first": {
+    "ref": "Numbers 2–3",
+    "segments": [
+     [3,2,3]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 14:20–40",
+    "segments": [
+     [45,14,14,20,40]
+    ]
+   },
+   "link": "Numbers 2:2 and 34 set every tribe in its place by its banner around the tent. 1 Corinthians 14:33 and 40 echo that order: God is not \"a God of confusion,\" so do all things decently and in order.",
+   "plain": "God gave each family a place in the camp. God likes good order in church too."
+  },
+  {
+   "day": 59,
+   "date": "2027-02-28",
+   "first": {
+    "ref": "Numbers 4",
+    "segments": [
+     [3,4,4]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 12",
+    "segments": [
+     [45,12,12]
+    ]
+   },
+   "link": "Numbers 4:19 and 49 give each Levite family its own service and load to carry. 1 Corinthians 12:5 and 18 echo this: many kinds of service, and God sets each member in the body as He desires.",
+   "plain": "Every helper had a job carrying God's tent. In God's family, everyone has a job."
+  },
+  {
+   "day": 60,
+   "date": "2027-03-01",
+   "first": {
+    "ref": "Numbers 5–6",
+    "segments": [
+     [3,5,6]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 11:1–16",
+    "segments": [
+     [45,11,11,1,16]
+    ]
+   },
+   "link": "Numbers 6:5 has the Nazirite let his hair grow long as a sign of a vow, and 5:18 mentions loosing a woman's hair. 1 Corinthians 11:14 to 15 also treats hair as a sign of honor before God.",
+   "plain": "Long ago, hair showed people's promises to God. Paul talks about hair and honor too."
+  },
+  {
+   "day": 61,
+   "date": "2027-03-02",
+   "first": {
+    "ref": "Numbers 7",
+    "segments": [
+     [3,7,7]
+    ]
+   },
+   "second": {
+    "ref": "Mark 12:18–44",
+    "segments": [
+     [40,12,12,18,44]
+    ]
+   },
+   "link": "Numbers 7:2 to 3 and 84 to 86 list the rich gifts Israel's leaders brought to the altar. Mark 12:41 to 44 echoes that giving, as Jesus praises a widow's two small coins above the rich gifts.",
+   "plain": "Leaders gave big gifts to God. Jesus said a poor lady's tiny gift was even bigger."
+  },
+  {
+   "day": 62,
+   "date": "2027-03-03",
+   "first": {
+    "ref": "Numbers 8–9",
+    "segments": [
+     [3,8,9]
+    ]
+   },
+   "second": {
+    "ref": "John 19:17–42",
+    "segments": [
+     [42,19,19,17,42]
+    ]
+   },
+   "link": "Numbers 9:12 says of the Passover lamb, \"nor break a bone of it.\" John 19:36 quotes it about Jesus' death for us: \"A bone of him will not be broken.\"",
+   "plain": "Not one bone of the Passover lamb was broken. Not one of Jesus' bones was broken either."
+  },
+  {
+   "day": 63,
+   "date": "2027-03-04",
+   "first": {
+    "ref": "Numbers 10–11",
+    "segments": [
+     [3,10,11]
+    ]
+   },
+   "second": {
+    "ref": "Mark 9:30–50",
+    "segments": [
+     [40,9,9,30,50]
+    ]
+   },
+   "link": "In Numbers 11:28 to 29 Joshua says \"forbid them,\" but Moses wishes all God's people were prophets. In Mark 9:38 to 39 John forbids a man using Jesus' name, and Jesus says, \"Don't forbid him.\"",
+   "plain": "Some friends wanted to stop others from doing God's work. Moses and Jesus said let them help."
+  },
+  {
+   "day": 64,
+   "date": "2027-03-05",
+   "first": {
+    "ref": "Numbers 12–13",
+    "segments": [
+     [3,12,13]
+    ]
+   },
+   "second": {
+    "ref": "Mark 4:21–41",
+    "segments": [
+     [40,4,4,21,41]
+    ]
+   },
+   "link": "In Numbers 13:30 to 31 Caleb says, \"we are well able,\" but the others are afraid. In Mark 4:40 Jesus calms the storm and asks, \"Why are you so afraid? How is it that you have no faith?\"",
+   "plain": "The spies were scared of big giants. Jesus says trust God, not fear."
+  },
+  {
+   "day": 65,
+   "date": "2027-03-06",
+   "first": {
+    "ref": "Numbers 14–15",
+    "segments": [
+     [3,14,15]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 4",
+    "segments": [
+     [57,4,4]
+    ]
+   },
+   "link": "Numbers 14:22 to 23 says those who tested God \"shall not see the land.\" Hebrews 4:2 to 3 recalls that they did not enter God's rest for lack of faith, and invites us to enter by believing.",
+   "plain": "God's people did not trust Him and missed the new land. If we trust God, we find His rest."
+  },
+  {
+   "day": 66,
+   "date": "2027-03-07",
+   "first": {
+    "ref": "Numbers 16–17",
+    "segments": [
+     [3,16,17]
+    ]
+   },
+   "second": {
+    "ref": "2 Timothy 2",
+    "segments": [
+     [54,2,2]
+    ]
+   },
+   "link": "Numbers 16:5 says the Lord \"will show who are his,\" and 16:26 says \"Depart\" from the wicked tents. 2 Timothy 2:19 echoes both: \"The Lord knows those who are his\" and \"depart from unrighteousness.\"",
+   "plain": "God knows who belongs to Him. So stay away from wrong things."
+  },
+  {
+   "day": 67,
+   "date": "2027-03-08",
+   "first": {
+    "ref": "Numbers 18–19",
+    "segments": [
+     [3,18,19]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 9",
+    "segments": [
+     [45,9,9]
+    ]
+   },
+   "link": "Numbers 18:21 and 31 give the Levites the tithe as their pay for serving at the Tent. 1 Corinthians 9:13 to 14 points to this, saying those who preach the good news should live from it.",
+   "plain": "God's helpers at His tent were cared for by gifts. Church helpers should be cared for too."
+  },
+  {
+   "day": 68,
+   "date": "2027-03-09",
+   "first": {
+    "ref": "Numbers 20–21",
+    "segments": [
+     [3,20,21]
+    ]
+   },
+   "second": {
+    "ref": "John 3:1–21",
+    "segments": [
+     [42,3,3,1,21]
+    ]
+   },
+   "link": "In Numbers 21:8-9 everyone bitten who looks at the bronze serpent on the pole lives. In John 3:14-15 Jesus says that in the same way he must be lifted up, so whoever believes in him has eternal life.",
+   "plain": "People looked at the snake God gave and lived. When we look to Jesus, we live."
+  },
+  {
+   "day": 69,
+   "date": "2027-03-10",
+   "first": {
+    "ref": "Numbers 22–23",
+    "segments": [
+     [3,22,23]
+    ]
+   },
+   "second": {
+    "ref": "Titus 1",
+    "segments": [
+     [55,1,1]
+    ]
+   },
+   "link": "Numbers 23:19 declares, \"God is not a man, that he should lie.\" Titus 1:2 echoes it, calling Him \"God, who can't lie,\" who promised eternal life.",
+   "plain": "God never lies. He always keeps His promises."
+  },
+  {
+   "day": 70,
+   "date": "2027-03-11",
+   "first": {
+    "ref": "Numbers 24–25",
+    "segments": [
+     [3,24,25]
+    ]
+   },
+   "second": {
+    "ref": "2 Peter 2",
+    "segments": [
+     [60,2,2]
+    ]
+   },
+   "link": "Numbers 24:3 names \"Balaam the son of Beor,\" and chapter 25 shows Israel led into sin at Peor. 2 Peter 2:15 recalls \"the way of Balaam the son of Beor, who loved the wages of wrongdoing.\"",
+   "plain": "Balaam loved money more than God. Don't let money pull you away from God."
+  },
+  {
+   "day": 71,
+   "date": "2027-03-12",
+   "first": {
+    "ref": "Numbers 26",
+    "segments": [
+     [3,26,26]
+    ]
+   },
+   "second": {
+    "ref": "Luke 10:1–24",
+    "segments": [
+     [41,10,10,1,24]
+    ]
+   },
+   "link": "Numbers 26:2 and 53 count Israel by name, and the land is shared by the number of names. Luke 10:20 echoes this with a better gift: \"rejoice that your names are written in heaven.\"",
+   "plain": "God wrote down every name in His family. Your name is written in heaven too."
+  },
+  {
+   "day": 72,
+   "date": "2027-03-13",
+   "first": {
+    "ref": "Numbers 27–28",
+    "segments": [
+     [3,27,28]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 9:18–38",
+    "segments": [
+     [39,9,9,18,38]
+    ]
+   },
+   "link": "Numbers 27:17 asks God for a leader so His people are not \"as sheep which have no shepherd.\" Matthew 9:36 echoes it as Jesus has compassion on crowds \"like sheep without a shepherd.\"",
+   "plain": "God's people needed a good leader. Jesus cares for us like a good shepherd."
+  },
+  {
+   "day": 73,
+   "date": "2027-03-14",
+   "first": {
+    "ref": "Numbers 29–30",
+    "segments": [
+     [3,29,30]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 5:21–48",
+    "segments": [
+     [39,5,5,21,48]
+    ]
+   },
+   "link": "Numbers 30:2 says a person who vows \"shall not break his word.\" Matthew 5:33 recalls that teaching, and in 5:37 Jesus says, \"let your 'Yes' be 'Yes' and your 'No' be 'No.'\"",
+   "plain": "Keep your promises. When you say yes, mean yes."
+  },
+  {
+   "day": 74,
+   "date": "2027-03-15",
+   "first": {
+    "ref": "Numbers 31",
+    "segments": [
+     [3,31,31]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 3",
+    "segments": [
+     [45,3,3]
+    ]
+   },
+   "link": "Numbers 31:23 sends gold and silver through the fire to make them clean; 1 Corinthians 3:12-13 echoes it, saying fire will test each person's work, whether gold and silver or wood and straw.",
+   "plain": "Fire shows what is real. God will test what we build for him."
+  },
+  {
+   "day": 75,
+   "date": "2027-03-16",
+   "first": {
+    "ref": "Numbers 32",
+    "segments": [
+     [3,32,32]
+    ]
+   },
+   "second": {
+    "ref": "Romans 14",
+    "segments": [
+     [44,14,14]
+    ]
+   },
+   "link": "In Numbers 32:6-7 Moses warns two tribes not to discourage their brothers, and they promise to fight beside them (32:17-18). Romans 14:13, 19 echoes this: put no stumbling block before others, and build one another up.",
+   "plain": "Do not make it harder for others. Help each other keep going."
+  },
+  {
+   "day": 76,
+   "date": "2027-03-17",
+   "first": {
+    "ref": "Numbers 33",
+    "segments": [
+     [3,33,33]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 11:1–16",
+    "segments": [
+     [57,11,11,1,16]
+    ]
+   },
+   "link": "Numbers 33:1-2 records Israel's journeys stage by stage through the wilderness. Hebrews 11:13-16 echoes that road, calling God's people \"strangers and pilgrims on the earth\" who seek a better, heavenly country.",
+   "plain": "God's people are on a trip. Our real home is with God."
+  },
+  {
+   "day": 77,
+   "date": "2027-03-18",
+   "first": {
+    "ref": "Numbers 34–36",
+    "segments": [
+     [3,34,36]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 6",
+    "segments": [
+     [57,6,6]
+    ]
+   },
+   "link": "Numbers 35:11-12 sets up cities of refuge where a person could run and be safe. Hebrews 6:18 echoes them: we \"have fled for refuge\" to take hold of the hope God sets before us.",
+   "plain": "Long ago people ran to safe towns. Now we run to God and are safe."
+  },
+  {
+   "day": 78,
+   "date": "2027-03-19",
+   "first": {
+    "ref": "Deuteronomy 1",
+    "segments": [
+     [4,1,1]
+    ]
+   },
+   "second": {
+    "ref": "Acts 6",
+    "segments": [
+     [43,6,6]
+    ]
+   },
+   "link": "In Deuteronomy 1:13 Moses asks for wise, respected men to lead the tribes. Acts 6:3 echoes it as the apostles ask for seven men of good report, full of the Spirit and wisdom, to serve.",
+   "plain": "Big jobs need helpers. God's people pick wise, kind helpers."
+  },
+  {
+   "day": 79,
+   "date": "2027-03-20",
+   "first": {
+    "ref": "Deuteronomy 2–3",
+    "segments": [
+     [4,2,3]
+    ]
+   },
+   "second": {
+    "ref": "John 5:1–18",
+    "segments": [
+     [42,5,5,1,18]
+    ]
+   },
+   "link": "Deuteronomy 2:14 says Israel wandered thirty-eight years until a whole generation passed. John 5:5 echoes that number: a man sick thirty-eight years, and Jesus tells him to rise and walk.",
+   "plain": "A man waited a long, long time. Jesus made him well in a moment."
+  },
+  {
+   "day": 80,
+   "date": "2027-03-21",
+   "first": {
+    "ref": "Deuteronomy 4–5",
+    "segments": [
+     [4,4,5]
+    ]
+   },
+   "second": {
+    "ref": "Luke 13:1–17",
+    "segments": [
+     [41,13,13,1,17]
+    ]
+   },
+   "link": "Deuteronomy 5:15 ties the Sabbath to God freeing Israel from slavery. Luke 13:16 confirms its meaning, as Jesus frees a bound woman on the Sabbath, the right day for setting people loose.",
+   "plain": "The rest day is about being set free. Jesus set a sick woman free."
+  },
+  {
+   "day": 81,
+   "date": "2027-03-22",
+   "first": {
+    "ref": "Deuteronomy 6–8",
+    "segments": [
+     [4,6,8]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 8",
+    "segments": [
+     [45,8,8]
+    ]
+   },
+   "link": "Deuteronomy 6:4 declares, \"Yahweh is our God. Yahweh is one.\" 1 Corinthians 8:4, 6 echoes it: \"there is no other God but one,\" one Father and one Lord, Jesus Christ.",
+   "plain": "There is only one true God. He made everything."
+  },
+  {
+   "day": 82,
+   "date": "2027-03-23",
+   "first": {
+    "ref": "Deuteronomy 9–10",
+    "segments": [
+     [4,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Acts 10:24–48",
+    "segments": [
+     [43,10,10,24,48]
+    ]
+   },
+   "link": "Deuteronomy 10:17-18 says God \"doesn't respect persons\" and loves the foreigner. Acts 10:34-35 echoes it as Peter says, \"God doesn't show favoritism,\" welcoming people from every nation.",
+   "plain": "God loves people from every place the same."
+  },
+  {
+   "day": 83,
+   "date": "2027-03-24",
+   "first": {
+    "ref": "Deuteronomy 11–12",
+    "segments": [
+     [4,11,12]
+    ]
+   },
+   "second": {
+    "ref": "John 4:1–26",
+    "segments": [
+     [42,4,4,1,26]
+    ]
+   },
+   "link": "Deuteronomy 11:29 and 12:5 point Israel to mountains and the place God chooses for worship. In John 4:20-23 the woman asks which mountain, and Jesus says true worship is \"in spirit and truth.\"",
+   "plain": "You can talk to God anywhere. He wants our true hearts."
+  },
+  {
+   "day": 84,
+   "date": "2027-03-25",
+   "first": {
+    "ref": "Deuteronomy 13–15",
+    "segments": [
+     [4,13,15]
+    ]
+   },
+   "second": {
+    "ref": "2 John 1",
+    "segments": [
+     [62,1,1]
+    ]
+   },
+   "link": "Deuteronomy 13:1-4 warns not to follow a prophet who leads away from God, even with signs. 2 John 7-10 echoes the warning about deceivers and says not to welcome those who leave Christ's teaching.",
+   "plain": "Some people teach wrong things about God. Stay close to what is true."
+  },
+  {
+   "day": 85,
+   "date": "2027-03-26",
+   "first": {
+    "ref": "Deuteronomy 16–18",
+    "segments": [
+     [4,16,18]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 11:17–34",
+    "segments": [
+     [45,11,11,17,34]
+    ]
+   },
+   "link": "Deuteronomy 16:3 tells Israel to eat the Passover bread to remember leaving Egypt. 1 Corinthians 11:24-26 echoes it as Jesus says of the bread and cup, \"Do this in memory of me.\"",
+   "plain": "God's people share a meal to remember. We remember Jesus when we eat it."
+  },
+  {
+   "day": 86,
+   "date": "2027-03-27",
+   "first": {
+    "ref": "Deuteronomy 19–21",
+    "segments": [
+     [4,19,21]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 13",
+    "segments": [
+     [46,13,13]
+    ]
+   },
+   "link": "Deuteronomy 19:15 says a matter stands \"at the mouth of two witnesses, or... three.\" 2 Corinthians 13:1 quotes this rule as Paul prepares to deal fairly with problems in the church.",
+   "plain": "Be fair. Hear more than one person before you decide."
+  },
+  {
+   "day": 87,
+   "date": "2027-03-28",
+   "first": {
+    "ref": "Deuteronomy 22–24",
+    "segments": [
+     [4,22,24]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 19",
+    "segments": [
+     [39,19,19]
+    ]
+   },
+   "link": "Deuteronomy 24:1 allows a certificate of divorce. In Matthew 19:7-8 the Pharisees cite it, and Jesus explains Moses allowed it for hard hearts, \"but from the beginning it has not been so.\"",
+   "plain": "God made marriage to last. He wants soft, loving hearts."
+  },
+  {
+   "day": 88,
+   "date": "2027-03-29",
+   "first": {
+    "ref": "Deuteronomy 25–27",
+    "segments": [
+     [4,25,27]
+    ]
+   },
+   "second": {
+    "ref": "1 Timothy 5",
+    "segments": [
+     [53,5,5]
+    ]
+   },
+   "link": "Deuteronomy 25:4 says, \"You shall not muzzle the ox when he treads out the grain.\" 1 Timothy 5:18 quotes it to show that those who serve God's people should be fairly cared for.",
+   "plain": "Let the helper eat. People who work hard should be paid."
+  },
+  {
+   "day": 89,
+   "date": "2027-03-30",
+   "first": {
+    "ref": "Deuteronomy 28",
+    "segments": [
+     [4,28,28]
+    ]
+   },
+   "second": {
+    "ref": "Luke 21:20–38",
+    "segments": [
+     [41,21,21,20,38]
+    ]
+   },
+   "link": "Deuteronomy 28:64 warns that Yahweh will scatter his people among all nations. Luke 21:24 confirms it, as Jesus says Jerusalem's people will be \"led captive into all the nations.\"",
+   "plain": "God warned what would happen. Jesus said it would come true."
+  },
+  {
+   "day": 90,
+   "date": "2027-03-31",
+   "first": {
+    "ref": "Deuteronomy 29–31",
+    "segments": [
+     [4,29,31]
+    ]
+   },
+   "second": {
+    "ref": "Romans 11:1–12",
+    "segments": [
+     [44,11,11,1,12]
+    ]
+   },
+   "link": "Deuteronomy 29:4 says God had not given Israel eyes to see or ears to hear \"to this day.\" Romans 11:8 quotes these words, yet 11:1 says God has not rejected his people.",
+   "plain": "Some people could not see God's plan. God still has not given up on them."
+  },
+  {
+   "day": 91,
+   "date": "2027-04-01",
+   "first": {
+    "ref": "Deuteronomy 32",
+    "segments": [
+     [4,32,32]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 10:19–39",
+    "segments": [
+     [57,10,10,19,39]
+    ]
+   },
+   "link": "Deuteronomy 32:35-36 says, \"Vengeance is mine,\" and \"Yahweh will judge his people.\" Hebrews 10:30 quotes both lines to urge believers to hold fast and not drift away.",
+   "plain": "Getting even is God's job, not ours. Stay faithful to him."
+  },
+  {
+   "day": 92,
+   "date": "2027-04-02",
+   "first": {
+    "ref": "Deuteronomy 33–34",
+    "segments": [
+     [4,33,34]
+    ]
+   },
+   "second": {
+    "ref": "Jude 1",
+    "segments": [
+     [64,1,1]
+    ]
+   },
+   "link": "Deuteronomy 34:5-6 says Moses died and God buried him where no one knows. Jude 9 echoes this mystery, telling of Michael and the devil arguing about Moses' body.",
+   "plain": "God took care of Moses even when he died."
+  },
+  {
+   "day": 93,
+   "date": "2027-04-03",
+   "first": {
+    "ref": "Joshua 1–4",
+    "segments": [
+     [5,1,4]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 28",
+    "segments": [
+     [39,28,28]
+    ]
+   },
+   "link": "Joshua 1:9 promises, \"Yahweh your God is with you wherever you go.\" Matthew 28:20 echoes it as Jesus sends his followers out: \"I am with you always, even to the end of the age.\"",
+   "plain": "Be brave. God is with you everywhere you go."
+  },
+  {
+   "day": 94,
+   "date": "2027-04-04",
+   "first": {
+    "ref": "Joshua 5–7",
+    "segments": [
+     [5,5,7]
+    ]
+   },
+   "second": {
+    "ref": "Acts 5:1–16",
+    "segments": [
+     [43,5,5,1,16]
+    ]
+   },
+   "link": "Joshua 7:1, 21 tells how Achan secretly kept devoted silver and gold. Acts 5:2-3 echoes it as Ananias \"kept back part of the price\" and lied, bringing the same sad result.",
+   "plain": "Hiding things and lying hurts everyone. Be honest with God."
+  },
+  {
+   "day": 95,
+   "date": "2027-04-05",
+   "first": {
+    "ref": "Joshua 8–9",
+    "segments": [
+     [5,8,9]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 10:1–25",
+    "segments": [
+     [39,10,10,1,25]
+    ]
+   },
+   "link": "In Joshua 9:4, 14 the Gibeonites trick Israel, who \"didn't ask counsel from Yahweh's mouth.\" Matthew 10:16 echoes the lesson: be \"wise as serpents, and harmless as doves\" among those who deceive.",
+   "plain": "Ask God before you choose. Be smart and be kind."
+  },
+  {
+   "day": 96,
+   "date": "2027-04-06",
+   "first": {
+    "ref": "Joshua 10–11",
+    "segments": [
+     [5,10,11]
+    ]
+   },
+   "second": {
+    "ref": "John 14:1–14",
+    "segments": [
+     [42,14,14,1,14]
+    ]
+   },
+   "link": "In Joshua 10:12-14 the sun stands still because \"Yahweh listened to the voice of a man.\" John 14:13-14 confirms God still hears: \"If you will ask anything in my name, I will do it.\"",
+   "plain": "God listened when Joshua prayed. God listens when we pray too."
+  },
+  {
+   "day": 97,
+   "date": "2027-04-07",
+   "first": {
+    "ref": "Joshua 12–14",
+    "segments": [
+     [5,12,14]
+    ]
+   },
+   "second": {
+    "ref": "John 4:27–54",
+    "segments": [
+     [42,4,4,27,54]
+    ]
+   },
+   "link": "Joshua 13:1 tells aging Joshua, \"there remains yet very much land to be possessed.\" John 4:35 echoes that call to unfinished work: \"look at the fields, that they are white for harvest already.\"",
+   "plain": "There is still work to do for God. Many people need to hear."
+  },
+  {
+   "day": 98,
+   "date": "2027-04-08",
+   "first": {
+    "ref": "Joshua 15",
+    "segments": [
+     [5,15,15]
+    ]
+   },
+   "second": {
+    "ref": "Luke 11:1–28",
+    "segments": [
+     [41,11,11,1,28]
+    ]
+   },
+   "link": "In Joshua 15:18-19 Achsah asks her father Caleb for springs, and he gives her upper and lower springs. Luke 11:11-13 echoes it: fathers give good gifts, and the heavenly Father gives far more.",
+   "plain": "A dad gave his girl water. God loves to give us good things."
+  },
+  {
+   "day": 99,
+   "date": "2027-04-09",
+   "first": {
+    "ref": "Joshua 16–18",
+    "segments": [
+     [5,16,18]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 1",
+    "segments": [
+     [48,1,1]
+    ]
+   },
+   "link": "Joshua 18:10 shows the land given to each tribe by lot before Yahweh. Ephesians 1:11, 14 echoes it: in Christ \"we were also assigned an inheritance,\" sealed by the Holy Spirit.",
+   "plain": "God gave his people land. God gives us a gift that lasts forever."
+  },
+  {
+   "day": 100,
+   "date": "2027-04-10",
+   "first": {
+    "ref": "Joshua 19–20",
+    "segments": [
+     [5,19,20]
+    ]
+   },
+   "second": {
+    "ref": "Romans 8:1–17",
+    "segments": [
+     [44,8,8,1,17]
+    ]
+   },
+   "link": "Joshua 20:3 gives cities of refuge where the one who killed by accident would be safe from the avenger. Romans 8:1 echoes that safety: \"no condemnation to those who are in Christ Jesus.\"",
+   "plain": "Safe towns kept people from harm. In Jesus we are safe too."
+  },
+  {
+   "day": 101,
+   "date": "2027-04-11",
+   "first": {
+    "ref": "Joshua 21–22",
+    "segments": [
+     [5,21,22]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 1",
+    "segments": [
+     [46,1,1]
+    ]
+   },
+   "link": "Joshua 21:45 says, \"Nothing failed of any good thing which Yahweh had spoken... All came to pass.\" 2 Corinthians 1:20 confirms it: however many God's promises are, in Christ is the \"Yes.\"",
+   "plain": "God always keeps his promises. Every one."
+  },
+  {
+   "day": 102,
+   "date": "2027-04-12",
+   "first": {
+    "ref": "Joshua 23–24",
+    "segments": [
+     [5,23,24]
+    ]
+   },
+   "second": {
+    "ref": "Romans 6",
+    "segments": [
+     [44,6,6]
+    ]
+   },
+   "link": "Joshua 24:15 calls, \"choose today whom you will serve.\" Romans 6:16-18 echoes that choice: we serve whomever we obey, and those freed from sin become servants of righteousness.",
+   "plain": "Pick who you will follow. Choose to follow God."
+  },
+  {
+   "day": 103,
+   "date": "2027-04-13",
+   "first": {
+    "ref": "Judges 1–2",
+    "segments": [
+     [6,1,2]
+    ]
+   },
+   "second": {
+    "ref": "2 Peter 1",
+    "segments": [
+     [60,1,1]
+    ]
+   },
+   "link": "Judges 2:10 grieves a generation that \"didn't know Yahweh, nor the work which he had done.\" 2 Peter 1:12-15 answers that danger, as Peter keeps reminding believers so they will always remember.",
+   "plain": "Keep telling what God has done, so nobody forgets him."
+  },
+  {
+   "day": 104,
+   "date": "2027-04-14",
+   "first": {
+    "ref": "Judges 3–4",
+    "segments": [
+     [6,3,4]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 11:17–40",
+    "segments": [
+     [57,11,11,17,40]
+    ]
+   },
+   "link": "Judges 4:14 shows Barak going to battle because Yahweh went before him. Hebrews 11:32-34 names Barak among those who by faith were \"from weakness... made strong.\"",
+   "plain": "Barak trusted God and won. God makes weak people strong."
+  },
+  {
+   "day": 105,
+   "date": "2027-04-15",
+   "first": {
+    "ref": "Judges 5–6",
+    "segments": [
+     [6,5,6]
+    ]
+   },
+   "second": {
+    "ref": "Luke 1:39–80",
+    "segments": [
+     [41,1,1,39,80]
+    ]
+   },
+   "link": "Judges 5:24 sings, \"Jael shall be blessed above women.\" Luke 1:42 echoes these words as Elizabeth cries to Mary, \"Blessed are you among women,\" for the child she carries.",
+   "plain": "God honored brave women. He honored Mary, Jesus' mom."
+  },
+  {
+   "day": 106,
+   "date": "2027-04-16",
+   "first": {
+    "ref": "Judges 7–8",
+    "segments": [
+     [6,7,8]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 12",
+    "segments": [
+     [46,12,12]
+    ]
+   },
+   "link": "In Judges 7:2 God trims Gideon's army so Israel cannot boast, \"My own hand has saved me.\" 2 Corinthians 12:9 echoes it: \"my power is made perfect in weakness.\"",
+   "plain": "God likes to win with small teams, so we know it was him."
+  },
+  {
+   "day": 107,
+   "date": "2027-04-17",
+   "first": {
+    "ref": "Judges 9",
+    "segments": [
+     [6,9,9]
+    ]
+   },
+   "second": {
+    "ref": "John 18:28–40",
+    "segments": [
+     [42,18,18,28,40]
+    ]
+   },
+   "link": "Judges 9:8-15 mocks Abimelech's grab for power with trees choosing a thorny bramble for king. John 18:36-37 shows the true King, whose \"Kingdom is not of this world\" and who came to testify to truth.",
+   "plain": "A bad king grabbed power. Jesus is the good King."
+  },
+  {
+   "day": 108,
+   "date": "2027-04-18",
+   "first": {
+    "ref": "Judges 10–11",
+    "segments": [
+     [6,10,11]
+    ]
+   },
+   "second": {
+    "ref": "Mark 6:30–56",
+    "segments": [
+     [40,6,6,30,56]
+    ]
+   },
+   "link": "Judges 10:16 says God's soul \"was grieved for the misery of Israel.\" Mark 6:34 echoes that tender heart: Jesus \"had compassion on them, because they were like sheep without a shepherd.\"",
+   "plain": "God feels sad when we hurt. Jesus cares for us."
+  },
+  {
+   "day": 109,
+   "date": "2027-04-19",
+   "first": {
+    "ref": "Judges 12–14",
+    "segments": [
+     [6,12,14]
+    ]
+   },
+   "second": {
+    "ref": "Luke 2:1–21",
+    "segments": [
+     [41,2,2,1,21]
+    ]
+   },
+   "link": "In Judges 13:3-5 an angel announces a son who \"shall begin to save Israel.\" Luke 2:10-11 echoes it as an angel announces a greater birth: \"a Savior, who is Christ the Lord.\"",
+   "plain": "An angel told of a baby who would help. Jesus is the best helper."
+  },
+  {
+   "day": 110,
+   "date": "2027-04-20",
+   "first": {
+    "ref": "Judges 15–17",
+    "segments": [
+     [6,15,17]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 27:32–66",
+    "segments": [
+     [39,27,27,32,66]
+    ]
+   },
+   "link": "Judges 16:30 says Samson defeated more enemies in his death than in his life. Matthew 27:50-52 echoes and surpasses it: when Jesus gave up his spirit, tombs opened and saints were raised.",
+   "plain": "Samson won when he died. When Jesus died for us, he won life."
+  },
+  {
+   "day": 111,
+   "date": "2027-04-21",
+   "first": {
+    "ref": "Judges 18–19",
+    "segments": [
+     [6,18,19]
+    ]
+   },
+   "second": {
+    "ref": "Acts 19:21–41",
+    "segments": [
+     [43,19,19,21,41]
+    ]
+   },
+   "link": "Judges 17:4 and 18:24 show Micah's silver idol and his cry, \"You have taken away my gods which I made.\" Acts 19:24-26 echoes it, as silversmiths riot when Paul teaches handmade gods are \"no gods.\"",
+   "plain": "Things people make are not God. Only the real God is God."
+  },
+  {
+   "day": 112,
+   "date": "2027-04-22",
+   "first": {
+    "ref": "Judges 20–21",
+    "segments": [
+     [6,20,21]
+    ]
+   },
+   "second": {
+    "ref": "Galatians 5",
+    "segments": [
+     [47,5,5]
+    ]
+   },
+   "link": "Judges 20-21 shows Israel's tribes nearly destroying one another, \"one tribe cut off\" (21:6). Galatians 5:13-15 echoes the warning: if you \"bite and devour one another,\" you will consume one another; serve in love instead.",
+   "plain": "Fighting each other hurts everyone. Love and help each other."
+  },
+  {
+   "day": 113,
+   "date": "2027-04-23",
+   "first": {
+    "ref": "Ruth 1–4",
+    "segments": [
+     [7,1,4]
+    ]
+   },
+   "second": {
+    "ref": "Acts 16:1–15",
+    "segments": [
+     [43,16,16,1,15]
+    ]
+   },
+   "link": "Ruth 1:16, \"your God my God,\" shows a Moabite woman joining God's people. Acts 16:14-15 echoes it as Lydia, a woman from Thyatira, has her heart opened by the Lord and is baptized with her household.",
+   "plain": "God welcomes people from every land into his family."
+  },
+  {
+   "day": 114,
+   "date": "2027-04-24",
+   "first": {
+    "ref": "1 Samuel 1–2",
+    "segments": [
+     [8,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Luke 2:22–52",
+    "segments": [
+     [41,2,2,22,52]
+    ]
+   },
+   "link": "1 Samuel 2:26 says the boy Samuel \"increased in favor both with Yahweh and also with men.\" Luke 2:52 echoes it closely: Jesus \"increased in wisdom and stature, and in favor with God and men.\"",
+   "plain": "Samuel grew up loving God. Jesus grew up the same way."
+  },
+  {
+   "day": 115,
+   "date": "2027-04-25",
+   "first": {
+    "ref": "1 Samuel 3–6",
+    "segments": [
+     [8,3,6]
+    ]
+   },
+   "second": {
+    "ref": "Acts 9:1–19",
+    "segments": [
+     [43,9,9,1,19]
+    ]
+   },
+   "link": "In 1 Samuel 3:10 God calls, \"Samuel! Samuel!\" and Samuel listens. Acts 9:4 echoes that double call, \"Saul, Saul,\" as Jesus stops Saul on the road and changes his life.",
+   "plain": "God calls people by name. When he calls, we listen."
+  },
+  {
+   "day": 116,
+   "date": "2027-04-26",
+   "first": {
+    "ref": "1 Samuel 7–9",
+    "segments": [
+     [8,7,9]
+    ]
+   },
+   "second": {
+    "ref": "John 19:1–16",
+    "segments": [
+     [42,19,19,1,16]
+    ]
+   },
+   "link": "In 1 Samuel 8:7 God says the people \"have rejected me as the king over them.\" John 19:15 echoes it sadly as the chief priests reject Jesus: \"We have no king but Caesar!\"",
+   "plain": "People did not want God as King. Later they did not want Jesus."
+  },
+  {
+   "day": 117,
+   "date": "2027-04-27",
+   "first": {
+    "ref": "1 Samuel 10–12",
+    "segments": [
+     [8,10,12]
+    ]
+   },
+   "second": {
+    "ref": "Acts 9:20–43",
+    "segments": [
+     [43,9,9,20,43]
+    ]
+   },
+   "link": "1 Samuel 10:6, 11 says Saul would be \"turned into another man,\" and people asked, \"Is Saul also among the prophets?\" Acts 9:21 echoes it as amazed hearers ask if this Saul is the same persecutor.",
+   "plain": "God can change a person's heart. People were amazed."
+  },
+  {
+   "day": 118,
+   "date": "2027-04-28",
+   "first": {
+    "ref": "1 Samuel 13–14",
+    "segments": [
+     [8,13,14]
+    ]
+   },
+   "second": {
+    "ref": "John 6:1–21",
+    "segments": [
+     [42,6,6,1,21]
+    ]
+   },
+   "link": "Jonathan says in 1 Samuel 14:6 that nothing stops Yahweh \"to save by many or by few.\" John 6:9-11 confirms it as Jesus feeds thousands with five loaves and two fish.",
+   "plain": "God can do big things with a little."
+  },
+  {
+   "day": 119,
+   "date": "2027-04-29",
+   "first": {
+    "ref": "1 Samuel 15–16",
+    "segments": [
+     [8,15,16]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 9:1–17",
+    "segments": [
+     [39,9,9,1,17]
+    ]
+   },
+   "link": "1 Samuel 15:22 says, \"to obey is better than sacrifice.\" Matthew 9:13 echoes the same truth as Jesus says, \"I desire mercy, and not sacrifice,\" and calls sinners to himself.",
+   "plain": "God wants a loving, obeying heart more than gifts."
+  },
+  {
+   "day": 120,
+   "date": "2027-04-30",
+   "first": {
+    "ref": "1 Samuel 17",
+    "segments": [
+     [8,17,17]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 10",
+    "segments": [
+     [46,10,10]
+    ]
+   },
+   "link": "David tells Goliath in 1 Samuel 17:45, 47, \"Yahweh doesn't save with sword and spear; for the battle is Yahweh's.\" 2 Corinthians 10:4 echoes it: \"the weapons of our warfare are not of the flesh.\"",
+   "plain": "Little David won because God fought for him."
+  },
+  {
+   "day": 121,
+   "date": "2027-05-01",
+   "first": {
+    "ref": "1 Samuel 18–19",
+    "segments": [
+     [8,18,19]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 11:16–33",
+    "segments": [
+     [46,11,11,16,33]
+    ]
+   },
+   "link": "1 Samuel 19:12 says Michal \"let David down through the window\" and he escaped. 2 Corinthians 11:33 echoes it closely: Paul \"was let down in a basket through a window by the wall.\"",
+   "plain": "David got away out a window. Paul did too. God kept them safe."
+  },
+  {
+   "day": 122,
+   "date": "2027-05-02",
+   "first": {
+    "ref": "1 Samuel 20–21",
+    "segments": [
+     [8,20,21]
+    ]
+   },
+   "second": {
+    "ref": "Luke 6:1–19",
+    "segments": [
+     [41,6,6,1,19]
+    ]
+   },
+   "link": "1 Samuel 21:6 tells how the priest gave hungry David the holy bread. In Luke 6:3-4 Jesus retells this very story when his hungry disciples are criticized on the Sabbath.",
+   "plain": "Hungry David got bread. Jesus said helping people is good."
+  },
+  {
+   "day": 123,
+   "date": "2027-05-03",
+   "first": {
+    "ref": "1 Samuel 22–23",
+    "segments": [
+     [8,22,23]
+    ]
+   },
+   "second": {
+    "ref": "1 Thessalonians 3",
+    "segments": [
+     [51,3,3]
+    ]
+   },
+   "link": "In 1 Samuel 23:16 Jonathan goes to David and \"strengthened his hand in God.\" 1 Thessalonians 3:2 echoes it as Paul sends Timothy to strengthen and comfort the believers in their faith.",
+   "plain": "Good friends help us keep trusting God."
+  },
+  {
+   "day": 124,
+   "date": "2027-05-04",
+   "first": {
+    "ref": "1 Samuel 24–25",
+    "segments": [
+     [8,24,25]
+    ]
+   },
+   "second": {
+    "ref": "Luke 6:20–49",
+    "segments": [
+     [41,6,6,20,49]
+    ]
+   },
+   "link": "David spares Saul, who admits in 1 Samuel 24:17, \"you have done good to me, whereas I have done evil to you.\" Luke 6:27-28 calls us to the same: \"love your enemies, do good to those who hate you.\"",
+   "plain": "Be kind even to people who are mean to you."
+  },
+  {
+   "day": 125,
+   "date": "2027-05-05",
+   "first": {
+    "ref": "1 Samuel 26–28",
+    "segments": [
+     [8,26,28]
+    ]
+   },
+   "second": {
+    "ref": "Acts 16:16–40",
+    "segments": [
+     [43,16,16,16,40]
+    ]
+   },
+   "link": "In 1 Samuel 28:7 Saul seeks a woman with a familiar spirit to learn the future. Acts 16:16-18 shows the contrast: Paul commands such a spirit out of a fortune-telling girl in Jesus' name.",
+   "plain": "Do not go to fortune tellers. Jesus is stronger than bad spirits."
+  },
+  {
+   "day": 126,
+   "date": "2027-05-06",
+   "first": {
+    "ref": "1 Samuel 29–31",
+    "segments": [
+     [8,29,31]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 20:1–16",
+    "segments": [
+     [39,20,20,1,16]
+    ]
+   },
+   "link": "1 Samuel 30:24 rules that those who stayed with the baggage \"share alike\" with those who fought. Matthew 20:9-14 echoes this generosity: the master gives the last workers \"just as much as to you.\"",
+   "plain": "God is kind to everyone. He shares with all."
+  },
+  {
+   "day": 127,
+   "date": "2027-05-07",
+   "first": {
+    "ref": "2 Samuel 1–2",
+    "segments": [
+     [9,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Luke 24:1–12",
+    "segments": [
+     [41,24,24,1,12]
+    ]
+   },
+   "link": "In 2 Samuel 2:5 David blesses those who showed kindness to Saul and buried him. Luke 24:1, 6 echoes that loving care, as women bring spices to Jesus' tomb and hear, \"He isn't here, but is risen.\"",
+   "plain": "Friends came to care for Jesus. They found he was alive."
+  },
+  {
+   "day": 128,
+   "date": "2027-05-08",
+   "first": {
+    "ref": "2 Samuel 3–5",
+    "segments": [
+     [9,3,5]
+    ]
+   },
+   "second": {
+    "ref": "Mark 3:20–35",
+    "segments": [
+     [40,3,3,20,35]
+    ]
+   },
+   "link": "2 Samuel 3:1 tells of \"long war between Saul's house and David's house,\" until the weaker house fell. Mark 3:24-25 confirms the lesson: \"If a house is divided against itself, that house cannot stand.\"",
+   "plain": "A family that fights falls apart. Stick together."
+  },
+  {
+   "day": 129,
+   "date": "2027-05-09",
+   "first": {
+    "ref": "2 Samuel 6–7",
+    "segments": [
+     [9,6,7]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 1",
+    "segments": [
+     [57,1,1]
+    ]
+   },
+   "link": "In 2 Samuel 7:14 God promises David's heir, \"I will be his father, and he will be my son.\" Hebrews 1:5 quotes these words to show that Jesus is that Son, greater than the angels.",
+   "plain": "God promised a special Son. Jesus is that Son."
+  },
+  {
+   "day": 130,
+   "date": "2027-05-10",
+   "first": {
+    "ref": "2 Samuel 8–10",
+    "segments": [
+     [9,8,10]
+    ]
+   },
+   "second": {
+    "ref": "Luke 14:15–35",
+    "segments": [
+     [41,14,14,15,35]
+    ]
+   },
+   "link": "2 Samuel 9:7, 13 shows David seating Mephibosheth, \"lame in both his feet,\" at the king's table. Luke 14:21 echoes this kindness: the master says, \"bring in the poor, maimed, blind, and lame.\"",
+   "plain": "The king invited a hurt man to eat. God invites everyone."
+  },
+  {
+   "day": 131,
+   "date": "2027-05-11",
+   "first": {
+    "ref": "2 Samuel 11–12",
+    "segments": [
+     [9,11,12]
+    ]
+   },
+   "second": {
+    "ref": "1 Timothy 1",
+    "segments": [
+     [53,1,1]
+    ]
+   },
+   "link": "David confesses in 2 Samuel 12:13, \"I have sinned,\" and hears, \"Yahweh also has put away your sin.\" 1 Timothy 1:15-16 echoes it: Christ came to save sinners, and Paul \"obtained mercy.\"",
+   "plain": "When we say sorry to God, he forgives us."
+  },
+  {
+   "day": 132,
+   "date": "2027-05-12",
+   "first": {
+    "ref": "2 Samuel 13–14",
+    "segments": [
+     [9,13,14]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 18:15–35",
+    "segments": [
+     [39,18,18,15,35]
+    ]
+   },
+   "link": "2 Samuel 13:22 shows Absalom silently hating Amnon, and 14:14 says God seeks to bring the banished home. Matthew 18:15, 22 shows the better way: speak to your brother, and forgive without limit.",
+   "plain": "Talk it out and forgive. Do not keep being mad."
+  },
+  {
+   "day": 133,
+   "date": "2027-05-13",
+   "first": {
+    "ref": "2 Samuel 15–16",
+    "segments": [
+     [9,15,16]
+    ]
+   },
+   "second": {
+    "ref": "John 18:1–27",
+    "segments": [
+     [42,18,18,1,27]
+    ]
+   },
+   "link": "2 Samuel 15:23, 30 shows King David, betrayed, going over the brook Kidron and up the Mount of Olives weeping. John 18:1 echoes it as Jesus, soon to be betrayed, goes \"over the brook Kidron\" to a garden.",
+   "plain": "A sad king walked by a creek. Jesus walked there too."
+  },
+  {
+   "day": 134,
+   "date": "2027-05-14",
+   "first": {
+    "ref": "2 Samuel 17–18",
+    "segments": [
+     [9,17,18]
+    ]
+   },
+   "second": {
+    "ref": "John 13:21–38",
+    "segments": [
+     [42,13,13,21,38]
+    ]
+   },
+   "link": "In 2 Samuel 17:1-2, 23 Ahithophel, David's trusted adviser, plots against his king, then leaves and dies. John 13:21, 30 echoes it as Jesus foretells his betrayal and Judas \"went out immediately. It was night.\"",
+   "plain": "A friend turned on David. A friend turned on Jesus too."
+  },
+  {
+   "day": 135,
+   "date": "2027-05-15",
+   "first": {
+    "ref": "2 Samuel 19–20",
+    "segments": [
+     [9,19,20]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 2",
+    "segments": [
+     [46,2,2]
+    ]
+   },
+   "link": "In 2 Samuel 19:22-23 David spares Shimei, who had cursed him: \"You will not die.\" 2 Corinthians 2:7-8 echoes that mercy: \"forgive him and comfort him,\" and confirm your love.",
+   "plain": "Forgive people who said sorry, and love them again."
+  },
+  {
+   "day": 136,
+   "date": "2027-05-16",
+   "first": {
+    "ref": "2 Samuel 21–22",
+    "segments": [
+     [9,21,22]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 2",
+    "segments": [
+     [57,2,2]
+    ]
+   },
+   "link": "In 2 Samuel 22:3 David calls God \"my rock in whom I take refuge.\" Hebrews 2:13 echoes that trust, putting into Jesus' mouth the words, \"I will put my trust in him.\"",
+   "plain": "David trusted God. Jesus trusted God too."
+  },
+  {
+   "day": 137,
+   "date": "2027-05-17",
+   "first": {
+    "ref": "2 Samuel 23–24",
+    "segments": [
+     [9,23,24]
+    ]
+   },
+   "second": {
+    "ref": "2 Timothy 4",
+    "segments": [
+     [54,4,4]
+    ]
+   },
+   "link": "2 Samuel 23:1-2 gives \"the last words of David,\" spoken by Yahweh's Spirit. 2 Timothy 4:6-7 echoes it with Paul's own farewell: \"I have fought the good fight. I have finished the course.\"",
+   "plain": "At the end, David and Paul said: keep trusting God."
+  },
+  {
+   "day": 138,
+   "date": "2027-05-18",
+   "first": {
+    "ref": "1 Kings 1",
+    "segments": [
+     [10,1,1]
+    ]
+   },
+   "second": {
+    "ref": "Mark 11:1–11",
+    "segments": [
+     [40,11,11,1,11]
+    ]
+   },
+   "link": "1 Kings 1:33, 39 shows Solomon riding David's mule as crowds shout, \"Long live king Solomon!\" Mark 11:7-10 echoes it as Jesus rides a young donkey and crowds hail \"the kingdom of our father David.\"",
+   "plain": "A new king rode in and people cheered. Jesus did too."
+  },
+  {
+   "day": 139,
+   "date": "2027-05-19",
+   "first": {
+    "ref": "1 Kings 2",
+    "segments": [
+     [10,2,2]
+    ]
+   },
+   "second": {
+    "ref": "Luke 19:1–27",
+    "segments": [
+     [41,19,19,1,27]
+    ]
+   },
+   "link": "1 Kings 2:12 says Solomon sat on David's throne and \"his kingdom was firmly established.\" Luke 19:12, 27 echoes it in Jesus' story of a nobleman who receives a kingdom and judges those who refused his reign.",
+   "plain": "A new king took the throne. Jesus is the King who will come back."
+  },
+  {
+   "day": 140,
+   "date": "2027-05-20",
+   "first": {
+    "ref": "1 Kings 3–4",
+    "segments": [
+     [10,3,4]
+    ]
+   },
+   "second": {
+    "ref": "James 1",
+    "segments": [
+     [58,1,1]
+    ]
+   },
+   "link": "In 1 Kings 3:9, 12 Solomon asks for \"an understanding heart,\" and God gives it. James 1:5 confirms God still answers that prayer: \"if any of you lacks wisdom, let him ask of God.\"",
+   "plain": "Ask God to help you be wise. He will."
+  },
+  {
+   "day": 141,
+   "date": "2027-05-21",
+   "first": {
+    "ref": "1 Kings 5–6",
+    "segments": [
+     [10,5,6]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 2",
+    "segments": [
+     [48,2,2]
+    ]
+   },
+   "link": "1 Kings 6:7, 13 shows the temple built of prepared stones, where God promised, \"I will dwell among the children of Israel.\" Ephesians 2:21-22 echoes it: believers are \"built together for a habitation of God.\"",
+   "plain": "Long ago God lived in a house of stone. Now he lives in his people."
+  },
+  {
+   "day": 142,
+   "date": "2027-05-22",
+   "first": {
+    "ref": "1 Kings 7",
+    "segments": [
+     [10,7,7]
+    ]
+   },
+   "second": {
+    "ref": "1 Timothy 3",
+    "segments": [
+     [53,3,3]
+    ]
+   },
+   "link": "1 Kings 7:21 sets two great pillars at the temple porch, Jachin and Boaz. 1 Timothy 3:15 echoes them, calling the church \"God's house... the pillar and ground of the truth.\"",
+   "plain": "Strong posts held up God's house. God's people hold up what is true."
+  },
+  {
+   "day": 143,
+   "date": "2027-05-23",
+   "first": {
+    "ref": "1 Kings 8",
+    "segments": [
+     [10,8,8]
+    ]
+   },
+   "second": {
+    "ref": "Acts 17:16–34",
+    "segments": [
+     [43,17,17,16,34]
+    ]
+   },
+   "link": "Solomon admits in 1 Kings 8:27 that heaven itself \"can't contain\" God, \"how much less this house.\" Acts 17:24 echoes it as Paul says God \"doesn't dwell in temples made with hands.\"",
+   "plain": "God is bigger than any building. He is everywhere."
+  },
+  {
+   "day": 144,
+   "date": "2027-05-24",
+   "first": {
+    "ref": "1 Kings 9–10",
+    "segments": [
+     [10,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Luke 11:29–54",
+    "segments": [
+     [41,11,11,29,54]
+    ]
+   },
+   "link": "1 Kings 10:1 tells how the queen of Sheba came to test Solomon's wisdom. In Luke 11:31 Jesus recalls her journey and says, \"one greater than Solomon is here.\"",
+   "plain": "A queen came far to hear a wise king. Jesus is wiser still."
+  },
+  {
+   "day": 145,
+   "date": "2027-05-25",
+   "first": {
+    "ref": "1 Kings 11–12",
+    "segments": [
+     [10,11,12]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 11",
+    "segments": [
+     [39,11,11]
+    ]
+   },
+   "link": "In 1 Kings 12:4, 14 the people beg for a lighter yoke, and Rehoboam makes it heavier. Matthew 11:28-30 answers with Jesus' invitation: \"my yoke is easy, and my burden is light.\"",
+   "plain": "A mean king made life hard. Jesus gives us rest."
+  },
+  {
+   "day": 146,
+   "date": "2027-05-26",
+   "first": {
+    "ref": "1 Kings 13–14",
+    "segments": [
+     [10,13,14]
+    ]
+   },
+   "second": {
+    "ref": "1 John 4",
+    "segments": [
+     [61,4,4]
+    ]
+   },
+   "link": "In 1 Kings 13:18 an old prophet claims an angel spoke to him, \"He lied to him.\" 1 John 4:1 echoes the warning: \"don't believe every spirit, but test the spirits,\" because many false prophets exist.",
+   "plain": "Not everyone who says \"God told me\" is telling the truth. Check with God's Word."
+  },
+  {
+   "day": 147,
+   "date": "2027-05-27",
+   "first": {
+    "ref": "1 Kings 15–16",
+    "segments": [
+     [10,15,16]
+    ]
+   },
+   "second": {
+    "ref": "1 John 5",
+    "segments": [
+     [61,5,5]
+    ]
+   },
+   "link": "Asa removed the idols his fathers made in 1 Kings 15:12, while Ahab's house kept serving them. 1 John 5:21 gives the same call to every believer: \"keep yourselves from idols.\"",
+   "plain": "Good King Asa threw out fake gods. John says, love the real God and keep fake gods out."
+  },
+  {
+   "day": 148,
+   "date": "2027-05-28",
+   "first": {
+    "ref": "1 Kings 17–18",
+    "segments": [
+     [10,17,18]
+    ]
+   },
+   "second": {
+    "ref": "Acts 20:1–16",
+    "segments": [
+     [43,20,20,1,16]
+    ]
+   },
+   "link": "Elijah stretched himself on the widow's dead son and he revived (1 Kings 17:21,22). Acts 20:10 echoes it: Paul falls on young Eutychus, embraces him, and says his life is in him.",
+   "plain": "God brought a dead boy back to life through Elijah, and did it again through Paul."
+  },
+  {
+   "day": 149,
+   "date": "2027-05-29",
+   "first": {
+    "ref": "1 Kings 19–20",
+    "segments": [
+     [10,19,20]
+    ]
+   },
+   "second": {
+    "ref": "Luke 9:28–62",
+    "segments": [
+     [41,9,9,28,62]
+    ]
+   },
+   "link": "Elisha left his plow and asked to kiss his parents goodbye before following Elijah (1 Kings 19:19,20). Luke 9:30 shows Elijah with Jesus, and Luke 9:61,62 echoes the plow: follow without looking back.",
+   "plain": "When God calls you to follow, go with your whole heart and don't look back."
+  },
+  {
+   "day": 150,
+   "date": "2027-05-30",
+   "first": {
+    "ref": "1 Kings 21–22",
+    "segments": [
+     [10,21,22]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 14:1–12",
+    "segments": [
+     [39,14,14,1,12]
+    ]
+   },
+   "link": "Ahab and Jezebel hated Elijah for speaking God's truth and killed Naboth (1 Kings 21:19,20). Matthew 14:4,10 echoes it: John tells Herod the truth, and Herodias has him killed.",
+   "plain": "Some people get angry when you tell them what is right. Keep telling the truth anyway."
+  },
+  {
+   "day": 151,
+   "date": "2027-05-31",
+   "first": {
+    "ref": "2 Kings 1–3",
+    "segments": [
+     [11,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 3",
+    "segments": [
+     [39,3,3]
+    ]
+   },
+   "link": "2 Kings 1:8 describes Elijah as a hairy man with a leather belt. Matthew 3:4 dresses John the Baptist the same way, marking him as the Elijah who prepares the way.",
+   "plain": "John looked and lived like Elijah. God sent him to get people ready for Jesus."
+  },
+  {
+   "day": 152,
+   "date": "2027-06-01",
+   "first": {
+    "ref": "2 Kings 4–5",
+    "segments": [
+     [11,4,5]
+    ]
+   },
+   "second": {
+    "ref": "Luke 17:1–19",
+    "segments": [
+     [41,17,17,1,19]
+    ]
+   },
+   "link": "Naaman, a foreigner, was cleansed of leprosy and came back to honor Israel's God (2 Kings 5:14,15). Luke 17:15,16 echoes it: one healed leper, a Samaritan, returns to thank Jesus.",
+   "plain": "When God helps you, go back and say thank you."
+  },
+  {
+   "day": 153,
+   "date": "2027-06-02",
+   "first": {
+    "ref": "2 Kings 6–8",
+    "segments": [
+     [11,6,8]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 26:36–75",
+    "segments": [
+     [39,26,26,36,75]
+    ]
+   },
+   "link": "Elisha's servant saw the hills full of horses and chariots of fire guarding them (2 Kings 6:17). Matthew 26:53 echoes it: Jesus could ask for twelve legions of angels, yet chooses to obey.",
+   "plain": "God has more helpers than we can see. Jesus trusted God and did not fight back."
+  },
+  {
+   "day": 154,
+   "date": "2027-06-03",
+   "first": {
+    "ref": "2 Kings 9–10",
+    "segments": [
+     [11,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 2",
+    "segments": [
+     [65,2,2]
+    ]
+   },
+   "link": "2 Kings 9:22 names Jezebel's idolatry and witchcraft, and her end follows. Revelation 2:20 echoes her name for a false teacher leading God's people into idol worship and sin.",
+   "plain": "Jezebel led people away from God long ago. Jesus warns us not to follow people like her."
+  },
+  {
+   "day": 155,
+   "date": "2027-06-04",
+   "first": {
+    "ref": "2 Kings 11–13",
+    "segments": [
+     [11,11,13]
+    ]
+   },
+   "second": {
+    "ref": "Luke 7:1–17",
+    "segments": [
+     [41,7,7,1,17]
+    ]
+   },
+   "link": "A dead man touched Elisha's bones and stood up alive (2 Kings 13:21). Luke 7:14,15 echoes it: Jesus touches the coffin at Nain, the young man sits up, and people say a great prophet has come.",
+   "plain": "God gave life again through Elisha. Jesus gives life even more, with just a word."
+  },
+  {
+   "day": 156,
+   "date": "2027-06-05",
+   "first": {
+    "ref": "2 Kings 14–15",
+    "segments": [
+     [11,14,15]
+    ]
+   },
+   "second": {
+    "ref": "Mark 1:21–45",
+    "segments": [
+     [40,1,1,21,45]
+    ]
+   },
+   "link": "King Azariah was struck with leprosy and lived apart until he died (2 Kings 15:5). Mark 1:41,42 answers that loneliness: Jesus, moved with compassion, touches a leper and makes him clean.",
+   "plain": "A sick king had to live alone. Jesus came close, touched a sick man, and made him well."
+  },
+  {
+   "day": 157,
+   "date": "2027-06-06",
+   "first": {
+    "ref": "2 Kings 16–17",
+    "segments": [
+     [11,16,17]
+    ]
+   },
+   "second": {
+    "ref": "Acts 8:1–25",
+    "segments": [
+     [43,8,8,1,25]
+    ]
+   },
+   "link": "Assyria filled Samaria with foreign peoples who mixed their gods with God (2 Kings 17:24,29). Acts 8:5,14 shows the good news reaching that same Samaria, which \"received the word of God.\"",
+   "plain": "A mixed up place far from God heard about Jesus and said yes to Him."
+  },
+  {
+   "day": 158,
+   "date": "2027-06-07",
+   "first": {
+    "ref": "2 Kings 18–19",
+    "segments": [
+     [11,18,19]
+    ]
+   },
+   "second": {
+    "ref": "Acts 12",
+    "segments": [
+     [43,12,12]
+    ]
+   },
+   "link": "The LORD's angel struck down the Assyrian army after Hezekiah prayed (2 Kings 19:35). Acts 12:7,23 echoes it: an angel frees praying Peter, and an angel strikes proud Herod.",
+   "plain": "God sends His angels to help His people when they pray."
+  },
+  {
+   "day": 159,
+   "date": "2027-06-08",
+   "first": {
+    "ref": "2 Kings 20–21",
+    "segments": [
+     [11,20,21]
+    ]
+   },
+   "second": {
+    "ref": "John 11:1–27",
+    "segments": [
+     [42,11,11,1,27]
+    ]
+   },
+   "link": "Hezekiah was sick and dying, prayed with tears, and God said, \"I will heal you\" (2 Kings 20:1,5). John 11:4,25 echoes it: Lazarus' sickness is not to death, for Jesus is the resurrection and the life.",
+   "plain": "God heard a sick king pray. Jesus has power even over death."
+  },
+  {
+   "day": 160,
+   "date": "2027-06-09",
+   "first": {
+    "ref": "2 Kings 22–23",
+    "segments": [
+     [11,22,23]
+    ]
+   },
+   "second": {
+    "ref": "Acts 19:1–20",
+    "segments": [
+     [43,19,19,1,20]
+    ]
+   },
+   "link": "Josiah removed the wizards and those with familiar spirits to keep God's law (2 Kings 23:24). Acts 19:19,20 echoes it: new believers burn their magic books, and the word of the Lord grows.",
+   "plain": "When people follow God, they throw away bad things that pull them away from Him."
+  },
+  {
+   "day": 161,
+   "date": "2027-06-10",
+   "first": {
+    "ref": "2 Kings 24–25",
+    "segments": [
+     [11,24,25]
+    ]
+   },
+   "second": {
+    "ref": "Acts 28:1–16",
+    "segments": [
+     [43,28,28,1,16]
+    ]
+   },
+   "link": "2 Kings 25 ends in exile, yet a foreign king lifts Jehoiachin out of prison and speaks kindly to him (25:27-28). Acts 28:2 and 28:16 echo it: Paul arrives a prisoner, finds kindness, and may live by himself.",
+   "plain": "Even far from home as a prisoner, God showed kindness to his people. He was kind to Paul too."
+  },
+  {
+   "day": 162,
+   "date": "2027-06-11",
+   "first": {
+    "ref": "1 Chronicles 1",
+    "segments": [
+     [12,1,1]
+    ]
+   },
+   "second": {
+    "ref": "Luke 3:21–38",
+    "segments": [
+     [41,3,3,21,38]
+    ]
+   },
+   "link": "1 Chronicles 1:1 begins \"Adam, Seth, Enosh\" and traces the line to Abraham. Luke 3:34,38 runs the same names back through Abraham to Seth and Adam, showing Jesus belongs to the whole human family.",
+   "plain": "The long list of names leads all the way to Jesus. He is part of God's family story."
+  },
+  {
+   "day": 163,
+   "date": "2027-06-12",
+   "first": {
+    "ref": "1 Chronicles 2–3",
+    "segments": [
+     [12,2,3]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 1",
+    "segments": [
+     [39,1,1]
+    ]
+   },
+   "link": "1 Chronicles 2:4,15 traces Judah's line through Perez, Boaz, Obed and Jesse to David. Matthew 1:3,6 repeats that same line, showing Jesus is the promised son of David.",
+   "plain": "God kept His promise through many families until Jesus was born."
+  },
+  {
+   "day": 164,
+   "date": "2027-06-13",
+   "first": {
+    "ref": "1 Chronicles 4–5",
+    "segments": [
+     [12,4,5]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 7",
+    "segments": [
+     [39,7,7]
+    ]
+   },
+   "link": "Jabez called on God for blessing, \"God granted him that which he requested\" (1 Chronicles 4:10). Matthew 7:7,8 confirms it: \"Ask, and it will be given you.\"",
+   "plain": "Jabez asked God for help and God said yes. Jesus says, keep asking God."
+  },
+  {
+   "day": 165,
+   "date": "2027-06-14",
+   "first": {
+    "ref": "1 Chronicles 6",
+    "segments": [
+     [12,6,6]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 16",
+    "segments": [
+     [45,16,16]
+    ]
+   },
+   "link": "1 Chronicles 6:31,48 lists the Levites appointed to serve in song and in all the work of God's house. 1 Corinthians 16:15,16 echoes it, honoring a household that \"set themselves to serve the saints.\"",
+   "plain": "God gives each person a job in His family. Serving others is a way to serve God."
+  },
+  {
+   "day": 166,
+   "date": "2027-06-15",
+   "first": {
+    "ref": "1 Chronicles 7–8",
+    "segments": [
+     [12,7,8]
+    ]
+   },
+   "second": {
+    "ref": "Philippians 3",
+    "segments": [
+     [49,3,3]
+    ]
+   },
+   "link": "1 Chronicles 8:1,33 traces the tribe of Benjamin down to King Saul. Philippians 3:5 shows Paul was \"of the tribe of Benjamin,\" yet counts that proud family line as nothing beside knowing Christ.",
+   "plain": "Paul came from a famous family. He said knowing Jesus matters far more."
+  },
+  {
+   "day": 167,
+   "date": "2027-06-16",
+   "first": {
+    "ref": "1 Chronicles 9–10",
+    "segments": [
+     [12,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Acts 21:17–40",
+    "segments": [
+     [43,21,21,17,40]
+    ]
+   },
+   "link": "1 Chronicles 9:23,27 shows Levite gatekeepers guarding the gates of God's house and opening them each morning. Acts 21:28,30 echoes that guarding: a crowd accuses Paul of defiling the temple and shuts its doors.",
+   "plain": "People guarded God's house long ago. Later some shut the doors on Paul, who loved God."
+  },
+  {
+   "day": 168,
+   "date": "2027-06-17",
+   "first": {
+    "ref": "1 Chronicles 11",
+    "segments": [
+     [12,11,11]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 20:17–34",
+    "segments": [
+     [39,20,20,17,34]
+    ]
+   },
+   "link": "God told David, \"You shall be shepherd of my people\" (1 Chronicles 11:2), and David honored men who risked their lives (11:19). In Matthew 20:28,30 the Son of David gives His own life for many.",
+   "plain": "David was a shepherd king. Jesus, David's great son, gave His life for us."
+  },
+  {
+   "day": 169,
+   "date": "2027-06-18",
+   "first": {
+    "ref": "1 Chronicles 12–14",
+    "segments": [
+     [12,12,14]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 17",
+    "segments": [
+     [39,17,17]
+    ]
+   },
+   "link": "When Uzza touched the ark and died, \"David was afraid of God\" (1 Chronicles 13:10,12). Matthew 17:6,7 echoes that holy fear, but Jesus touches His frightened friends and says, \"don't be afraid.\"",
+   "plain": "God is holy and great. Jesus comes close and tells us not to be scared."
+  },
+  {
+   "day": 170,
+   "date": "2027-06-19",
+   "first": {
+    "ref": "1 Chronicles 15–16",
+    "segments": [
+     [12,15,16]
+    ]
+   },
+   "second": {
+    "ref": "Colossians 3",
+    "segments": [
+     [50,3,3]
+    ]
+   },
+   "link": "David's psalm calls, \"Give thanks... Sing to him\" (1 Chronicles 16:8,9). Colossians 3:16,17 echoes it: let Christ's word fill you, sing psalms and hymns, and give thanks to God.",
+   "plain": "Sing to God and say thank you to Him every day."
+  },
+  {
+   "day": 171,
+   "date": "2027-06-20",
+   "first": {
+    "ref": "1 Chronicles 17–19",
+    "segments": [
+     [12,17,19]
+    ]
+   },
+   "second": {
+    "ref": "Acts 13:13–52",
+    "segments": [
+     [43,13,13,13,52]
+    ]
+   },
+   "link": "God promised David an offspring whose throne would last forever (1 Chronicles 17:11,12). Acts 13:23,34 shows the fulfilment: from David's offspring God brought Jesus, raised from the dead, the \"sure blessings of David.\"",
+   "plain": "God promised David a forever King. That King is Jesus."
+  },
+  {
+   "day": 172,
+   "date": "2027-06-21",
+   "first": {
+    "ref": "1 Chronicles 20–22",
+    "segments": [
+     [12,20,22]
+    ]
+   },
+   "second": {
+    "ref": "Mark 14:1–31",
+    "segments": [
+     [40,14,14,1,31]
+    ]
+   },
+   "link": "David pleaded, \"these sheep, what have they done? Please let your hand... be against me\" (1 Chronicles 21:17). Mark 14:24,27 echoes it: Jesus the shepherd is struck, His blood poured out for many.",
+   "plain": "David asked to take the punishment for his people. Jesus really did take it for us."
+  },
+  {
+   "day": 173,
+   "date": "2027-06-22",
+   "first": {
+    "ref": "1 Chronicles 23–24",
+    "segments": [
+     [12,23,24]
+    ]
+   },
+   "second": {
+    "ref": "Luke 1:1–38",
+    "segments": [
+     [41,1,1,1,38]
+    ]
+   },
+   "link": "1 Chronicles 24:10 sets the priestly turns, \"the eighth to Abijah.\" Luke 1:5 introduces Zacharias, father of John the Baptist, as a priest \"of the priestly division of Abijah,\" serving in that very order.",
+   "plain": "God planned the priests' turns long ago. One of those priests became John the Baptist's dad."
+  },
+  {
+   "day": 174,
+   "date": "2027-06-23",
+   "first": {
+    "ref": "1 Chronicles 25–26",
+    "segments": [
+     [12,25,26]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 14:1–19",
+    "segments": [
+     [45,14,14,1,19]
+    ]
+   },
+   "link": "David set apart singers to \"prophesy with harps\" (1 Chronicles 25:1). 1 Corinthians 14:1,15 echoes it: desire to prophesy, and \"sing with the understanding\" so everyone is built up.",
+   "plain": "God gave people music and words to help others. Use your gifts so others can understand."
+  },
+  {
+   "day": 175,
+   "date": "2027-06-24",
+   "first": {
+    "ref": "1 Chronicles 27–29",
+    "segments": [
+     [12,27,29]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 8",
+    "segments": [
+     [46,8,8]
+    ]
+   },
+   "link": "The people \"offered willingly\" and rejoiced, for \"all things come from you\" (1 Chronicles 29:9,14). 2 Corinthians 8:3,12 echoes it: the believers gave of their own accord, and a ready heart makes the gift acceptable.",
+   "plain": "Everything we have comes from God. Give to Him gladly, from a happy heart."
+  },
+  {
+   "day": 176,
+   "date": "2027-06-25",
+   "first": {
+    "ref": "2 Chronicles 1–4",
+    "segments": [
+     [13,1,4]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 6:19–34",
+    "segments": [
+     [39,6,6,19,34]
+    ]
+   },
+   "link": "Solomon asked for wisdom, not riches, and God gave him riches too (2 Chronicles 1:11,12). Jesus mentions \"Solomon in all his glory\" and says seek God's Kingdom first and these things are added (Matthew 6:29,33).",
+   "plain": "Solomon wanted God's wisdom most, and God gave him more. Put God first."
+  },
+  {
+   "day": 177,
+   "date": "2027-06-26",
+   "first": {
+    "ref": "2 Chronicles 5–6",
+    "segments": [
+     [13,5,6]
+    ]
+   },
+   "second": {
+    "ref": "John 17",
+    "segments": [
+     [42,17,17]
+    ]
+   },
+   "link": "At the temple's dedication God's glory filled the house, and Solomon prayed for the place of God's name (2 Chronicles 5:14; 6:20). In John 17:11,22 Jesus prays for His people to be kept in God's name and given His glory.",
+   "plain": "Solomon prayed for God's house. Jesus prays for us, God's people, to be kept safe."
+  },
+  {
+   "day": 178,
+   "date": "2027-06-27",
+   "first": {
+    "ref": "2 Chronicles 7–9",
+    "segments": [
+     [13,7,9]
+    ]
+   },
+   "second": {
+    "ref": "Acts 3",
+    "segments": [
+     [43,3,3]
+    ]
+   },
+   "link": "2 Chronicles 7:14 promises that if God's people humble themselves, pray and turn, He will forgive. In Solomon's porch, Acts 3:11,19 makes the same call: \"Repent... turn again, that your sins may be blotted out.\"",
+   "plain": "If we say sorry to God and turn back to Him, He forgives us."
+  },
+  {
+   "day": 179,
+   "date": "2027-06-28",
+   "first": {
+    "ref": "2 Chronicles 10–12",
+    "segments": [
+     [13,10,12]
+    ]
+   },
+   "second": {
+    "ref": "Mark 10:32–52",
+    "segments": [
+     [40,10,10,32,52]
+    ]
+   },
+   "link": "The elders told Rehoboam to be kind and the people would serve him, but he chose a heavier yoke (2 Chronicles 10:7,14). Mark 10:42,43 echoes it: rulers lord it over others, but the great one serves.",
+   "plain": "A proud king was mean and lost his people. Jesus says the great ones help others."
+  },
+  {
+   "day": 180,
+   "date": "2027-06-29",
+   "first": {
+    "ref": "2 Chronicles 13–16",
+    "segments": [
+     [13,13,16]
+    ]
+   },
+   "second": {
+    "ref": "Luke 8:22–56",
+    "segments": [
+     [41,8,8,22,56]
+    ]
+   },
+   "link": "In his disease Asa \"didn't seek the LORD, but just the physicians\" (2 Chronicles 16:12). Luke 8:43,44 echoes it: a woman who spent everything on physicians reaches out to Jesus and is healed.",
+   "plain": "When you are sick or hurting, go to God first. Jesus can help."
+  },
+  {
+   "day": 181,
+   "date": "2027-06-30",
+   "first": {
+    "ref": "2 Chronicles 17–19",
+    "segments": [
+     [13,17,19]
+    ]
+   },
+   "second": {
+    "ref": "Romans 13",
+    "segments": [
+     [44,13,13]
+    ]
+   },
+   "link": "Jehoshaphat told his judges, \"you don't judge for man, but for the LORD\" (2 Chronicles 19:6). Romans 13:1,4 confirms that authority comes from God and a ruler is \"a servant of God to you for good.\"",
+   "plain": "Leaders get their job from God, and they should do what is right."
+  },
+  {
+   "day": 182,
+   "date": "2027-07-01",
+   "first": {
+    "ref": "2 Chronicles 20–22",
+    "segments": [
+     [13,20,22]
+    ]
+   },
+   "second": {
+    "ref": "John 20:19–31",
+    "segments": [
+     [42,20,20,19,31]
+    ]
+   },
+   "link": "Facing a huge army, Judah heard \"Don't be afraid\" and \"Believe in the LORD your God\" (2 Chronicles 20:15,20). In John 20:19,29 Jesus greets fearful disciples with peace and blesses those who believe.",
+   "plain": "When you are scared, trust God. Jesus brings peace to worried hearts."
+  },
+  {
+   "day": 183,
+   "date": "2027-07-02",
+   "first": {
+    "ref": "2 Chronicles 23–25",
+    "segments": [
+     [13,23,25]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 23:13–39",
+    "segments": [
+     [39,23,23,13,39]
+    ]
+   },
+   "link": "Zechariah, son of Jehoiada, was stoned in the court of the LORD's house for warning the people (2 Chronicles 24:20,21). In Matthew 23:35 Jesus recalls Zechariah's blood, shed between the sanctuary and the altar.",
+   "plain": "People hurt a man who told them God's truth. Jesus remembered him."
+  },
+  {
+   "day": 184,
+   "date": "2027-07-03",
+   "first": {
+    "ref": "2 Chronicles 26–28",
+    "segments": [
+     [13,26,28]
+    ]
+   },
+   "second": {
+    "ref": "Luke 10:25–42",
+    "segments": [
+     [41,10,10,25,42]
+    ]
+   },
+   "link": "Men of Samaria clothed captives, fed them, anointed them, and carried the weak on donkeys to Jericho (2 Chronicles 28:15). Luke 10:33,34 echoes it: a Samaritan binds a wounded man's wounds and carries him on his animal.",
+   "plain": "Even people from the other side can be kind. Jesus says, be a good neighbor to everyone."
+  },
+  {
+   "day": 185,
+   "date": "2027-07-04",
+   "first": {
+    "ref": "2 Chronicles 29–30",
+    "segments": [
+     [13,29,30]
+    ]
+   },
+   "second": {
+    "ref": "Mark 7:1–23",
+    "segments": [
+     [40,7,7,1,23]
+    ]
+   },
+   "link": "Hezekiah prayed that God pardon everyone \"who sets his heart to seek God,\" though not ritually clean, and God healed them (2 Chronicles 30:18,20). Mark 7:6,15 confirms that God looks at the heart, not outward washing.",
+   "plain": "God cares most about your heart, not just how you look on the outside."
+  },
+  {
+   "day": 186,
+   "date": "2027-07-05",
+   "first": {
+    "ref": "2 Chronicles 31–32",
+    "segments": [
+     [13,31,32]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 15:21–39",
+    "segments": [
+     [39,15,15,21,39]
+    ]
+   },
+   "link": "When the people gave, the priests said \"we have eaten and had enough, and have plenty left over\" (2 Chronicles 31:10). Matthew 15:37 echoes it: everyone ate, was filled, and seven baskets were left over.",
+   "plain": "God gives more than enough. There is always some left over."
+  },
+  {
+   "day": 187,
+   "date": "2027-07-06",
+   "first": {
+    "ref": "2 Chronicles 33–34",
+    "segments": [
+     [13,33,34]
+    ]
+   },
+   "second": {
+    "ref": "Luke 18:1–17",
+    "segments": [
+     [41,18,18,1,17]
+    ]
+   },
+   "link": "Wicked Manasseh \"humbled himself greatly\" and prayed, and God heard him (2 Chronicles 33:12,13). Luke 18:13,14 confirms it: the humble tax collector who prays for mercy goes home right with God.",
+   "plain": "Even someone who did very bad things can say sorry to God, and God listens."
+  },
+  {
+   "day": 188,
+   "date": "2027-07-07",
+   "first": {
+    "ref": "2 Chronicles 35–36",
+    "segments": [
+     [13,35,36]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 21:23–46",
+    "segments": [
+     [39,21,21,23,46]
+    ]
+   },
+   "link": "God kept sending messengers, but His people \"mocked the messengers of God\" and scoffed at His prophets (2 Chronicles 36:15,16). Jesus retells it in Matthew 21:35,39: tenants beat the servants and kill the son.",
+   "plain": "God kept sending people to help, but many would not listen. Then He sent His Son."
+  },
+  {
+   "day": 189,
+   "date": "2027-07-08",
+   "first": {
+    "ref": "Ezra 1–2",
+    "segments": [
+     [14,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Philippians 4",
+    "segments": [
+     [49,4,4]
+    ]
+   },
+   "link": "The returning exiles \"offered willingly\" and gave gold and silver according to their ability (Ezra 2:68,69). Philippians 4:18 echoes it: the gifts sent to Paul are \"a sweet-smelling fragrance... well-pleasing\" to God.",
+   "plain": "When we share what we have for God's work, it makes God happy."
+  },
+  {
+   "day": 190,
+   "date": "2027-07-09",
+   "first": {
+    "ref": "Ezra 3–6",
+    "segments": [
+     [14,3,6]
+    ]
+   },
+   "second": {
+    "ref": "John 2",
+    "segments": [
+     [42,2,2]
+    ]
+   },
+   "link": "When the temple foundation was laid, the people shouted praise (Ezra 3:10,11). In John 2:19,21 Jesus says, \"Destroy this temple, and in three days I will raise it up,\" speaking of His own body.",
+   "plain": "The people built God's house again. Jesus is the new place where we meet God."
+  },
+  {
+   "day": 191,
+   "date": "2027-07-10",
+   "first": {
+    "ref": "Ezra 7–8",
+    "segments": [
+     [14,7,8]
+    ]
+   },
+   "second": {
+    "ref": "Acts 18",
+    "segments": [
+     [43,18,18]
+    ]
+   },
+   "link": "Ezra set his heart to seek God's law, do it, and teach it, knowing God's hand was on him (Ezra 7:10; 8:22). Acts 18:10,11 echoes it: God says \"I am with you,\" and Paul teaches God's word there.",
+   "plain": "Learn God's word, live it, and teach it. God is with you as you do."
+  },
+  {
+   "day": 192,
+   "date": "2027-07-11",
+   "first": {
+    "ref": "Ezra 9–10",
+    "segments": [
+     [14,9,10]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 7:1–24",
+    "segments": [
+     [45,7,7,1,24]
+    ]
+   },
+   "link": "Ezra's people made a covenant to put away their foreign wives (Ezra 10:3,11). 1 Corinthians 7:12,14 takes up mixed marriage with a new word: a believer should not leave a willing unbelieving spouse.",
+   "plain": "God wants His people to love Him most. Paul says, stay with your husband or wife and show them God."
+  },
+  {
+   "day": 193,
+   "date": "2027-07-12",
+   "first": {
+    "ref": "Nehemiah 1–3",
+    "segments": [
+     [15,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Acts 25",
+    "segments": [
+     [43,25,25]
+    ]
+   },
+   "link": "Nehemiah prayed, then made his request before King Artaxerxes, and the king granted it (Nehemiah 2:4,8). Acts 25:10,11 echoes it: Paul stands before Festus and boldly appeals to Caesar.",
+   "plain": "Nehemiah and Paul both spoke up bravely to kings. God was with them."
+  },
+  {
+   "day": 194,
+   "date": "2027-07-13",
+   "first": {
+    "ref": "Nehemiah 4–6",
+    "segments": [
+     [15,4,6]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 6",
+    "segments": [
+     [48,6,6]
+    ]
+   },
+   "link": "Nehemiah told the builders, \"Don't be afraid... Remember the Lord,\" and they worked with a weapon in one hand (Nehemiah 4:14,17). Ephesians 6:10,11 echoes it: be strong in the Lord and put on God's armor.",
+   "plain": "God's people work and stay ready. God makes us strong to stand."
+  },
+  {
+   "day": 195,
+   "date": "2027-07-14",
+   "first": {
+    "ref": "Nehemiah 7",
+    "segments": [
+     [15,7,7]
+    ]
+   },
+   "second": {
+    "ref": "Acts 17:1–15",
+    "segments": [
+     [43,17,17,1,15]
+    ]
+   },
+   "link": "In Nehemiah 7:5 and 7:64 the returning families check the written record to see who belongs. In Acts 17:11 the Bereans check the Scriptures daily to see whether Paul's message is true.",
+   "plain": "They checked God's book to be sure. We can check the Bible too, every day."
+  },
+  {
+   "day": 196,
+   "date": "2027-07-15",
+   "first": {
+    "ref": "Nehemiah 8–9",
+    "segments": [
+     [15,8,9]
+    ]
+   },
+   "second": {
+    "ref": "John 16:1–15",
+    "segments": [
+     [42,16,16,1,15]
+    ]
+   },
+   "link": "Ezra's helpers read God's law and \"gave the sense, so that they understood,\" for God gave \"your good Spirit to instruct them\" (Nehemiah 8:8; 9:20). John 16:13 promises the Spirit of truth will guide us into all truth.",
+   "plain": "God's Spirit helps us understand what God says."
+  },
+  {
+   "day": 197,
+   "date": "2027-07-16",
+   "first": {
+    "ref": "Nehemiah 10–11",
+    "segments": [
+     [15,10,11]
+    ]
+   },
+   "second": {
+    "ref": "Romans 16",
+    "segments": [
+     [44,16,16]
+    ]
+   },
+   "link": "The people blessed everyone who willingly offered to live in Jerusalem (Nehemiah 11:2), naming them one by one. Romans 16:3,4 echoes it: Paul greets coworkers by name, like Prisca and Aquila, who risked their necks.",
+   "plain": "God sees and remembers every person who helps. Say thank you to helpers by name."
+  },
+  {
+   "day": 198,
+   "date": "2027-07-17",
+   "first": {
+    "ref": "Nehemiah 12–13",
+    "segments": [
+     [15,12,13]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 21:1–22",
+    "segments": [
+     [39,21,21,1,22]
+    ]
+   },
+   "link": "Nehemiah threw Tobiah's goods out of a room in God's house and had it cleansed (Nehemiah 13:8,9). Matthew 21:12,13 echoes it: Jesus drives the sellers from the temple, for it is \"a house of prayer.\"",
+   "plain": "God's house is for praying. Nehemiah and Jesus both cleaned it out."
+  },
+  {
+   "day": 199,
+   "date": "2027-07-18",
+   "first": {
+    "ref": "Esther 1–3",
+    "segments": [
+     [16,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Acts 23:12–35",
+    "segments": [
+     [43,23,23,12,35]
+    ]
+   },
+   "link": "Mordecai uncovered a plot against the king, and Haman plotted to destroy the Jews (Esther 2:22; 3:6). Acts 23:12,16 echoes it: men plot to kill Paul, and his nephew uncovers it.",
+   "plain": "Bad people made secret plans, but God used someone to tell, and His people were kept safe."
+  },
+  {
+   "day": 200,
+   "date": "2027-07-19",
+   "first": {
+    "ref": "Esther 4–7",
+    "segments": [
+     [16,4,7]
+    ]
+   },
+   "second": {
+    "ref": "Mark 6:1–29",
+    "segments": [
+     [40,6,6,1,29]
+    ]
+   },
+   "link": "The king promised Esther, \"even to the half of the kingdom\" (Esther 5:3). Herod makes the same promise in Mark 6:23, \"up to half of my kingdom,\" but this time it ends in John's death.",
+   "plain": "Two kings made the same big promise. One saved lives, and one was used for harm."
+  },
+  {
+   "day": 201,
+   "date": "2027-07-20",
+   "first": {
+    "ref": "Esther 8–10",
+    "segments": [
+     [16,8,10]
+    ]
+   },
+   "second": {
+    "ref": "John 16:16–33",
+    "segments": [
+     [42,16,16,16,33]
+    ]
+   },
+   "link": "Purim marks the month \"turned to them from sorrow to gladness\" (Esther 9:22). Jesus echoes that turn in John 16:20: \"your sorrow will be turned into joy.\"",
+   "plain": "God can turn sad days into happy days."
+  },
+  {
+   "day": 202,
+   "date": "2027-07-21",
+   "first": {
+    "ref": "Job 1–3",
+    "segments": [
+     [17,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Luke 22:1–38",
+    "segments": [
+     [41,22,22,1,38]
+    ]
+   },
+   "link": "God let Satan test Job but set a limit (Job 1:12). Luke 22:31,32 echoes it: Satan asked to sift the disciples like wheat, but Jesus prayed that Peter's faith would not fail.",
+   "plain": "The enemy may test us, but God is in charge, and Jesus prays for us."
+  },
+  {
+   "day": 203,
+   "date": "2027-07-22",
+   "first": {
+    "ref": "Job 4–5",
+    "segments": [
+     [17,4,5]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 4",
+    "segments": [
+     [46,4,4]
+    ]
+   },
+   "link": "Eliphaz calls people \"houses of clay\" and says God wounds and binds up (Job 4:19; 5:18). 2 Corinthians 4:7,8 echoes it: we hold God's treasure in \"clay vessels,\" pressed but not crushed.",
+   "plain": "We are weak like clay pots, but God's power inside us keeps us going."
+  },
+  {
+   "day": 204,
+   "date": "2027-07-23",
+   "first": {
+    "ref": "Job 6–8",
+    "segments": [
+     [17,6,8]
+    ]
+   },
+   "second": {
+    "ref": "Philippians 1",
+    "segments": [
+     [49,1,1]
+    ]
+   },
+   "link": "Job says his life is a breath and wishes God would cut him off (Job 6:9; 7:7). Philippians 1:21,24 answers with hope: \"to live is Christ, and to die is gain,\" and Paul stays for others.",
+   "plain": "Job felt like giving up. Paul says life with Jesus is good, and heaven is even better."
+  },
+  {
+   "day": 205,
+   "date": "2027-07-24",
+   "first": {
+    "ref": "Job 9–10",
+    "segments": [
+     [17,9,10]
+    ]
+   },
+   "second": {
+    "ref": "1 Timothy 2",
+    "segments": [
+     [53,2,2]
+    ]
+   },
+   "link": "Job cried, \"There is no umpire between us, that might lay his hand on us both\" (Job 9:33). 1 Timothy 2:5 answers him: \"one mediator between God and men, the man Christ Jesus.\"",
+   "plain": "Job wanted someone to stand between him and God. Jesus is that someone."
+  },
+  {
+   "day": 206,
+   "date": "2027-07-25",
+   "first": {
+    "ref": "Job 11–13",
+    "segments": [
+     [17,11,13]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 3",
+    "segments": [
+     [48,3,3]
+    ]
+   },
+   "link": "Job 11:7,9 asks who can fathom God, higher than heaven, deeper than Sheol, broader than the sea. Ephesians 3:18,19 echoes those measures, praying we grasp the width, length, height and depth of Christ's love.",
+   "plain": "God is bigger than the sky and the sea, and His love is that big too."
+  },
+  {
+   "day": 207,
+   "date": "2027-07-26",
+   "first": {
+    "ref": "Job 14–15",
+    "segments": [
+     [17,14,15]
+    ]
+   },
+   "second": {
+    "ref": "1 Peter 1",
+    "segments": [
+     [59,1,1]
+    ]
+   },
+   "link": "Job says man grows like a flower and is cut down, and asks, \"If a man dies, will he live again?\" (Job 14:2,14). 1 Peter 1:3,24 echoes the falling flower and answers with a living hope through Jesus' resurrection.",
+   "plain": "Life is short like a flower, but Jesus came back to life, so we have hope."
+  },
+  {
+   "day": 208,
+   "date": "2027-07-27",
+   "first": {
+    "ref": "Job 16–18",
+    "segments": [
+     [17,16,18]
+    ]
+   },
+   "second": {
+    "ref": "1 John 2",
+    "segments": [
+     [61,2,2]
+    ]
+   },
+   "link": "Job said, \"my witness is in heaven,\" one who would plead his case with God (Job 16:19,21). 1 John 2:1 confirms it: \"we have a Counselor with the Father, Jesus Christ, the righteous.\"",
+   "plain": "When we do wrong, Jesus speaks up for us to God."
+  },
+  {
+   "day": 209,
+   "date": "2027-07-28",
+   "first": {
+    "ref": "Job 19–20",
+    "segments": [
+     [17,19,20]
+    ]
+   },
+   "second": {
+    "ref": "1 Thessalonians 4",
+    "segments": [
+     [51,4,4]
+    ]
+   },
+   "link": "Job declared, \"I know that my Redeemer lives... I will see God in my flesh\" (Job 19:25,26). 1 Thessalonians 4:16,17 confirms it: the dead in Christ will rise, and we will be with the Lord forever.",
+   "plain": "Job knew he would see God one day. Jesus will come back and we will be with Him."
+  },
+  {
+   "day": 210,
+   "date": "2027-07-29",
+   "first": {
+    "ref": "Job 21–22",
+    "segments": [
+     [17,21,22]
+    ]
+   },
+   "second": {
+    "ref": "Luke 16:19–31",
+    "segments": [
+     [41,16,16,19,31]
+    ]
+   },
+   "link": "Job asks why the wicked prosper, then \"in an instant they go down to Sheol\" (Job 21:7,13). Jesus' story in Luke 16:19,23 shows a rich man in luxury who dies and wakes in torment.",
+   "plain": "Having lots of stuff now is not what matters most. Loving God and others matters."
+  },
+  {
+   "day": 211,
+   "date": "2027-07-30",
+   "first": {
+    "ref": "Job 23–26",
+    "segments": [
+     [17,23,26]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 6:1–18",
+    "segments": [
+     [39,6,6,1,18]
+    ]
+   },
+   "link": "Job longed, \"Oh that I knew where I might find him,\" yet trusted, \"he knows the way that I take\" (Job 23:3,10). Matthew 6:6 shows where: pray to your Father who is in secret and sees in secret.",
+   "plain": "Even when God feels far, He sees you. Talk to Him in a quiet place."
+  },
+  {
+   "day": 212,
+   "date": "2027-07-31",
+   "first": {
+    "ref": "Job 27–28",
+    "segments": [
+     [17,27,28]
+    ]
+   },
+   "second": {
+    "ref": "Colossians 2",
+    "segments": [
+     [50,2,2]
+    ]
+   },
+   "link": "Job asks, \"where will wisdom be found?\" and answers, \"the fear of the Lord, that is wisdom\" (Job 28:12,28). Colossians 2:3 points to Christ, \"in whom all the treasures of wisdom and knowledge are hidden.\"",
+   "plain": "Real wisdom is better than gold, and we find it in Jesus."
+  },
+  {
+   "day": 213,
+   "date": "2027-08-01",
+   "first": {
+    "ref": "Job 29–30",
+    "segments": [
+     [17,29,30]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 25:14–46",
+    "segments": [
+     [39,25,25,14,46]
+    ]
+   },
+   "link": "Job helped the poor and the widow and was \"eyes to the blind, and feet to the lame\" (Job 29:12,15). Matthew 25:35,40 echoes it: helping the hungry, the stranger and the sick is done to Jesus.",
+   "plain": "When you help people who need it, you are helping Jesus."
+  },
+  {
+   "day": 214,
+   "date": "2027-08-02",
+   "first": {
+    "ref": "Job 31–32",
+    "segments": [
+     [17,31,32]
+    ]
+   },
+   "second": {
+    "ref": "3 John 1",
+    "segments": [
+     [63,1,1]
+    ]
+   },
+   "link": "Job said, \"I have opened my doors to the traveler\" (Job 31:32). 3 John 1:5,8 echoes it, praising faithful care for strangers and saying we ought to receive such people.",
+   "plain": "Be kind to visitors and travelers. Open your home and help them on their way."
+  },
+  {
+   "day": 215,
+   "date": "2027-08-03",
+   "first": {
+    "ref": "Job 33–34",
+    "segments": [
+     [17,33,34]
+    ]
+   },
+   "second": {
+    "ref": "Luke 7:18–50",
+    "segments": [
+     [41,7,7,18,50]
+    ]
+   },
+   "link": "Elihu describes a sinner who confesses, \"I have sinned,\" and says God \"has redeemed my soul from going into the pit\" (Job 33:27,28). In Luke 7:48,50 Jesus tells a sinful woman, \"Your sins are forgiven.\"",
+   "plain": "When we tell God we did wrong, He forgives us and gives us a fresh start."
+  },
+  {
+   "day": 216,
+   "date": "2027-08-04",
+   "first": {
+    "ref": "Job 35–37",
+    "segments": [
+     [17,35,37]
+    ]
+   },
+   "second": {
+    "ref": "John 3:22–36",
+    "segments": [
+     [42,3,3,22,36]
+    ]
+   },
+   "link": "Elihu says, \"See the skies, which are higher than you,\" and \"God is great\" (Job 35:5; 36:26). John the Baptist echoes it in John 3:30,31: \"He who comes from heaven is above all,\" so \"I must decrease.\"",
+   "plain": "God is bigger than everything. Let Jesus be the biggest thing in your life."
+  },
+  {
+   "day": 217,
+   "date": "2027-08-05",
+   "first": {
+    "ref": "Job 38–39",
+    "segments": [
+     [17,38,39]
+    ]
+   },
+   "second": {
+    "ref": "Romans 11:13–36",
+    "segments": [
+     [44,11,11,13,36]
+    ]
+   },
+   "link": "God asks Job, \"Where were you when I laid the foundations of the earth?\" (Job 38:4). Romans 11:33,34 echoes that wonder: \"How unsearchable are his judgments,\" and \"who has known the mind of the Lord?\"",
+   "plain": "God made everything and knows everything. We can trust Him even when we don't understand."
+  },
+  {
+   "day": 218,
+   "date": "2027-08-06",
+   "first": {
+    "ref": "Job 40–42",
+    "segments": [
+     [17,40,42]
+    ]
+   },
+   "second": {
+    "ref": "James 5",
+    "segments": [
+     [58,5,5]
+    ]
+   },
+   "link": "The LORD restored Job and \"blessed the latter end of Job more than his beginning\" (Job 42:10,12). James 5:11 points back to it: \"the perseverance of Job,\" showing the Lord is full of compassion and mercy.",
+   "plain": "Job kept trusting God in hard times, and God was kind to him in the end."
+  },
+  {
+   "day": 219,
+   "date": "2027-08-07",
+   "first": {
+    "ref": "Psalms 1–6",
+    "segments": [
+     [18,1,6]
+    ]
+   },
+   "second": {
+    "ref": "Acts 4:23–37",
+    "segments": [
+     [43,4,4,23,37]
+    ]
+   },
+   "link": "Psalm 2:1,2 asks, \"Why do the nations rage,\" as rulers stand against the LORD and His Anointed. Acts 4:25,26 quotes it in prayer, seeing it fulfilled against Jesus.",
+   "plain": "Even when powerful people fight against God, God is still in charge."
+  },
+  {
+   "day": 220,
+   "date": "2027-08-08",
+   "first": {
+    "ref": "Psalms 7–10",
+    "segments": [
+     [18,7,10]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 15:1–34",
+    "segments": [
+     [45,15,15,1,34]
+    ]
+   },
+   "link": "Psalm 8:6 says God has put all things under his feet. 1 Corinthians 15:27 quotes it to show the risen Jesus reigning until even death is beaten.",
+   "plain": "God put everything under Jesus. Even death has to bow to him."
+  },
+  {
+   "day": 221,
+   "date": "2027-08-09",
+   "first": {
+    "ref": "Psalms 11–17",
+    "segments": [
+     [18,11,17]
+    ]
+   },
+   "second": {
+    "ref": "Acts 2:22–47",
+    "segments": [
+     [43,2,2,22,47]
+    ]
+   },
+   "link": "Psalm 16:10 says God will not let his holy one see decay. Peter quotes it in Acts 2:27 and 2:31 to show David was speaking of Jesus rising from the dead.",
+   "plain": "David sang that God would not leave his holy one in the grave. Jesus came back to life."
+  },
+  {
+   "day": 222,
+   "date": "2027-08-10",
+   "first": {
+    "ref": "Psalms 18–19",
+    "segments": [
+     [18,18,19]
+    ]
+   },
+   "second": {
+    "ref": "Romans 15:1–13",
+    "segments": [
+     [44,15,15,1,13]
+    ]
+   },
+   "link": "Psalm 18:49 promises to praise God among the nations. Romans 15:9 quotes it to show God always meant for every people to praise him for his mercy.",
+   "plain": "God wants people from every land to sing to him."
+  },
+  {
+   "day": 223,
+   "date": "2027-08-11",
+   "first": {
+    "ref": "Psalms 20–24",
+    "segments": [
+     [18,20,24]
+    ]
+   },
+   "second": {
+    "ref": "Mark 15:21–47",
+    "segments": [
+     [40,15,15,21,47]
+    ]
+   },
+   "link": "Psalm 22:1 cries, \"My God, my God, why have you forsaken me?\" and 22:18 tells of lots cast for clothing. Mark 15:24 and 15:34 show both happening when Jesus died for us.",
+   "plain": "Long before, a song told what Jesus would say and what people would do when he died for us."
+  },
+  {
+   "day": 224,
+   "date": "2027-08-12",
+   "first": {
+    "ref": "Psalms 25–29",
+    "segments": [
+     [18,25,29]
+    ]
+   },
+   "second": {
+    "ref": "John 8:1–30",
+    "segments": [
+     [42,8,8,1,30]
+    ]
+   },
+   "link": "Psalm 27:1 says, \"Yahweh is my light and my salvation.\" John 8:12 echoes it as Jesus says, \"I am the light of the world.\"",
+   "plain": "God is our light. Jesus said he is the light for everyone."
+  },
+  {
+   "day": 225,
+   "date": "2027-08-13",
+   "first": {
+    "ref": "Psalms 30–33",
+    "segments": [
+     [18,30,33]
+    ]
+   },
+   "second": {
+    "ref": "Luke 23:26–56",
+    "segments": [
+     [41,23,23,26,56]
+    ]
+   },
+   "link": "Psalm 31:5 prays, \"Into your hand I commend my spirit.\" Luke 23:46 shows Jesus praying those very words as he died, trusting his Father to the end.",
+   "plain": "Jesus used a prayer from the Psalms. He trusted God with his whole life."
+  },
+  {
+   "day": 226,
+   "date": "2027-08-14",
+   "first": {
+    "ref": "Psalms 34–36",
+    "segments": [
+     [18,34,36]
+    ]
+   },
+   "second": {
+    "ref": "1 Peter 3",
+    "segments": [
+     [59,3,3]
+    ]
+   },
+   "link": "1 Peter 3:10-12 quotes Psalm 34:12-16: keep your tongue from evil, seek peace and pursue it, for the Lord's eyes are on the righteous.",
+   "plain": "Speak kind and true words. Look for peace. God sees and hears you."
+  },
+  {
+   "day": 227,
+   "date": "2027-08-15",
+   "first": {
+    "ref": "Psalms 37–38",
+    "segments": [
+     [18,37,38]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 5:1–20",
+    "segments": [
+     [39,5,5,1,20]
+    ]
+   },
+   "link": "Psalm 37:11 promises, \"the humble shall inherit the land.\" Jesus takes up that promise in Matthew 5:5: \"Blessed are the gentle, for they shall inherit the earth.\"",
+   "plain": "God gives good things to gentle and humble people."
+  },
+  {
+   "day": 228,
+   "date": "2027-08-16",
+   "first": {
+    "ref": "Psalms 39–43",
+    "segments": [
+     [18,39,43]
+    ]
+   },
+   "second": {
+    "ref": "John 13:1–20",
+    "segments": [
+     [42,13,13,1,20]
+    ]
+   },
+   "link": "Psalm 41:9 grieves a trusted friend who ate bread with him and turned against him. In John 13:18 Jesus quotes it about the friend who would betray him.",
+   "plain": "A friend who ate with Jesus turned against him. A song said that would happen."
+  },
+  {
+   "day": 229,
+   "date": "2027-08-17",
+   "first": {
+    "ref": "Psalms 44–47",
+    "segments": [
+     [18,44,47]
+    ]
+   },
+   "second": {
+    "ref": "Romans 8:18–39",
+    "segments": [
+     [44,8,8,18,39]
+    ]
+   },
+   "link": "Psalm 44:22 says, \"for your sake we are killed all day long.\" Romans 8:36 quotes it, then 8:38-39 answers that nothing can separate us from God's love.",
+   "plain": "Even when life is very hard, nothing can pull us away from God's love."
+  },
+  {
+   "day": 230,
+   "date": "2027-08-18",
+   "first": {
+    "ref": "Psalms 48–50",
+    "segments": [
+     [18,48,50]
+    ]
+   },
+   "second": {
+    "ref": "Mark 8:27–38",
+    "segments": [
+     [40,8,8,27,38]
+    ]
+   },
+   "link": "Psalm 49:7-8 says no one can pay enough to buy back a life. Mark 8:36-37 echoes it: what will a man give in exchange for his life?",
+   "plain": "All the money in the world cannot buy a life. Your life is worth more."
+  },
+  {
+   "day": 231,
+   "date": "2027-08-19",
+   "first": {
+    "ref": "Psalms 51–55",
+    "segments": [
+     [18,51,55]
+    ]
+   },
+   "second": {
+    "ref": "Romans 3",
+    "segments": [
+     [44,3,3]
+    ]
+   },
+   "link": "Romans 3:4 quotes Psalm 51:4 on God being right when he judges, and Romans 3:10-12 quotes Psalm 53:1-3: \"no one who does good, no, not one.\"",
+   "plain": "Everyone has done wrong. We all need God to forgive us."
+  },
+  {
+   "day": 232,
+   "date": "2027-08-20",
+   "first": {
+    "ref": "Psalms 56–60",
+    "segments": [
+     [18,56,60]
+    ]
+   },
+   "second": {
+    "ref": "Acts 4:1–22",
+    "segments": [
+     [43,4,4,1,22]
+    ]
+   },
+   "link": "Psalm 56:11 says, \"I will not be afraid. What can man do to me?\" Acts 4:13 and 4:19-20 echo that trust as Peter and John speak boldly before the rulers.",
+   "plain": "When we trust God, we can be brave, even when people try to scare us."
+  },
+  {
+   "day": 233,
+   "date": "2027-08-21",
+   "first": {
+    "ref": "Psalms 61–65",
+    "segments": [
+     [18,61,65]
+    ]
+   },
+   "second": {
+    "ref": "Romans 2",
+    "segments": [
+     [44,2,2]
+    ]
+   },
+   "link": "Psalm 62:12 says God rewards \"every man according to his work.\" Romans 2:6 repeats it: God \"will pay back to everyone according to their works.\"",
+   "plain": "God sees what each of us does, and he is fair to everyone."
+  },
+  {
+   "day": 234,
+   "date": "2027-08-22",
+   "first": {
+    "ref": "Psalms 66–68",
+    "segments": [
+     [18,66,68]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 4:1–16",
+    "segments": [
+     [48,4,4,1,16]
+    ]
+   },
+   "link": "Psalm 68:18 sings of God going up on high and receiving gifts. Ephesians 4:8 quotes it to show the risen Jesus giving gifts to his people.",
+   "plain": "Jesus went up to heaven and gave his people gifts to help each other."
+  },
+  {
+   "day": 235,
+   "date": "2027-08-23",
+   "first": {
+    "ref": "Psalms 69–71",
+    "segments": [
+     [18,69,71]
+    ]
+   },
+   "second": {
+    "ref": "John 15",
+    "segments": [
+     [42,15,15]
+    ]
+   },
+   "link": "Psalm 69:4 says, \"Those who hate me without a cause.\" In John 15:25 Jesus quotes it about the world that hated him for no reason.",
+   "plain": "Some people hated Jesus for no reason. A song said that would happen."
+  },
+  {
+   "day": 236,
+   "date": "2027-08-24",
+   "first": {
+    "ref": "Psalms 72–73",
+    "segments": [
+     [18,72,73]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 2",
+    "segments": [
+     [39,2,2]
+    ]
+   },
+   "link": "Psalm 72:10-11 and 72:15 picture kings bringing gifts and gold and bowing before God's king. Matthew 2:11 echoes it as wise men bow to young Jesus and give gold, frankincense, and myrrh.",
+   "plain": "Wise men came from far away. They bowed to young Jesus and gave him gifts."
+  },
+  {
+   "day": 237,
+   "date": "2027-08-25",
+   "first": {
+    "ref": "Psalms 74–77",
+    "segments": [
+     [18,74,77]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 6",
+    "segments": [
+     [65,6,6]
+    ]
+   },
+   "link": "Psalm 74:10 asks, \"How long, God?\" and 76:7 asks who can stand when he is angry. Revelation 6:10 and 6:17 echo the same two questions.",
+   "plain": "God's people ask how long they must wait. God will make things right."
+  },
+  {
+   "day": 238,
+   "date": "2027-08-26",
+   "first": {
+    "ref": "Psalm 78",
+    "segments": [
+     [18,78,78]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 13:24–58",
+    "segments": [
+     [39,13,13,24,58]
+    ]
+   },
+   "link": "Psalm 78:2 says, \"I will open my mouth in a parable.\" Matthew 13:35 quotes it to explain why Jesus taught in stories.",
+   "plain": "Jesus taught with stories, just like the old song said he would."
+  },
+  {
+   "day": 239,
+   "date": "2027-08-27",
+   "first": {
+    "ref": "Psalms 79–83",
+    "segments": [
+     [18,79,83]
+    ]
+   },
+   "second": {
+    "ref": "John 10:22–42",
+    "segments": [
+     [42,10,10,22,42]
+    ]
+   },
+   "link": "Psalm 82:6 says, \"You are gods, all of you are sons of the Most High.\" In John 10:34 Jesus quotes it when the leaders accuse him of claiming to be God.",
+   "plain": "Jesus used the Psalms to answer people who did not believe him."
+  },
+  {
+   "day": 240,
+   "date": "2027-08-28",
+   "first": {
+    "ref": "Psalms 84–88",
+    "segments": [
+     [18,84,88]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 15",
+    "segments": [
+     [65,15,15]
+    ]
+   },
+   "link": "Psalm 86:9 says all nations will come and worship before the Lord. Revelation 15:4 quotes it in the song of the Lamb: \"all the nations will come and worship before you.\"",
+   "plain": "One day people from every land will come and worship God together."
+  },
+  {
+   "day": 241,
+   "date": "2027-08-29",
+   "first": {
+    "ref": "Psalms 89–90",
+    "segments": [
+     [18,89,90]
+    ]
+   },
+   "second": {
+    "ref": "2 Peter 3",
+    "segments": [
+     [60,3,3]
+    ]
+   },
+   "link": "Psalm 90:4 says a thousand years are like yesterday to God. 2 Peter 3:8 echoes it to explain that God is not slow but patient.",
+   "plain": "God does not count time the way we do. He is patient with us."
+  },
+  {
+   "day": 242,
+   "date": "2027-08-30",
+   "first": {
+    "ref": "Psalms 91–94",
+    "segments": [
+     [18,91,94]
+    ]
+   },
+   "second": {
+    "ref": "Luke 4:1–13",
+    "segments": [
+     [41,4,4,1,13]
+    ]
+   },
+   "link": "Psalm 91:11-12 promises angels to guard God's people. In Luke 4:10-11 the devil twists those words to tempt Jesus, and Jesus refuses to test God.",
+   "plain": "The devil twisted God's words. Jesus knew God's words and said no."
+  },
+  {
+   "day": 243,
+   "date": "2027-08-31",
+   "first": {
+    "ref": "Psalms 95–100",
+    "segments": [
+     [18,95,100]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 3",
+    "segments": [
+     [57,3,3]
+    ]
+   },
+   "link": "Hebrews 3:7-11 quotes Psalm 95:7-11: \"Today if you will hear his voice, don't harden your hearts,\" warning us not to repeat Israel's stubbornness in the wilderness.",
+   "plain": "When God speaks, listen today. Don't be stubborn."
+  },
+  {
+   "day": 244,
+   "date": "2027-09-01",
+   "first": {
+    "ref": "Psalms 101–103",
+    "segments": [
+     [18,101,103]
+    ]
+   },
+   "second": {
+    "ref": "Luke 5:17–39",
+    "segments": [
+     [41,5,5,17,39]
+    ]
+   },
+   "link": "Psalm 103:3 praises God \"who forgives all your sins, who heals all your diseases.\" Luke 5:20-25 shows Jesus doing both, forgiving a paralyzed man and making him walk.",
+   "plain": "God forgives and heals. Jesus did both for a man who could not walk."
+  },
+  {
+   "day": 245,
+   "date": "2027-09-02",
+   "first": {
+    "ref": "Psalms 104–105",
+    "segments": [
+     [18,104,105]
+    ]
+   },
+   "second": {
+    "ref": "Acts 7:1–29",
+    "segments": [
+     [43,7,7,1,29]
+    ]
+   },
+   "link": "Psalm 105:17-21 tells how Joseph was sold as a slave, then made ruler. Stephen retells the same story in Acts 7:9-10: God was with Joseph and made him governor.",
+   "plain": "Joseph was sold by his brothers, but God was with him and lifted him up."
+  },
+  {
+   "day": 246,
+   "date": "2027-09-03",
+   "first": {
+    "ref": "Psalm 106",
+    "segments": [
+     [18,106,106]
+    ]
+   },
+   "second": {
+    "ref": "Romans 1:18–32",
+    "segments": [
+     [44,1,1,18,32]
+    ]
+   },
+   "link": "Psalm 106:20 says Israel \"exchanged their glory for an image of a bull.\" Romans 1:23 echoes it: people \"traded the glory\" of God for images.",
+   "plain": "People traded the real God for things they made. That is a bad trade."
+  },
+  {
+   "day": 247,
+   "date": "2027-09-04",
+   "first": {
+    "ref": "Psalms 107–108",
+    "segments": [
+     [18,107,108]
+    ]
+   },
+   "second": {
+    "ref": "Acts 27:27–44",
+    "segments": [
+     [43,27,27,27,44]
+    ]
+   },
+   "link": "Psalm 107:28-30 tells of sailors in a storm who cry to God and are brought to safe harbor. Acts 27:44 shows Paul's whole crew reaching land safely.",
+   "plain": "God can bring people safely through a big storm."
+  },
+  {
+   "day": 248,
+   "date": "2027-09-05",
+   "first": {
+    "ref": "Psalms 109–114",
+    "segments": [
+     [18,109,114]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 22:23–46",
+    "segments": [
+     [39,22,22,23,46]
+    ]
+   },
+   "link": "Psalm 110:1 says, \"Yahweh says to my Lord, sit at my right hand.\" In Matthew 22:44 Jesus quotes it to show the Christ is more than David's son.",
+   "plain": "Jesus showed from the Psalms that he is King, even over King David."
+  },
+  {
+   "day": 249,
+   "date": "2027-09-06",
+   "first": {
+    "ref": "Psalms 115–118",
+    "segments": [
+     [18,115,118]
+    ]
+   },
+   "second": {
+    "ref": "Luke 20:1–19",
+    "segments": [
+     [41,20,20,1,19]
+    ]
+   },
+   "link": "Psalm 118:22 says the stone the builders rejected became the cornerstone. In Luke 20:17 Jesus quotes it about himself after his parable of the vineyard.",
+   "plain": "People pushed Jesus away, but God made him the most important stone."
+  },
+  {
+   "day": 250,
+   "date": "2027-09-07",
+   "first": {
+    "ref": "Psalm 119:1–88",
+    "segments": [
+     [18,119,119,1,88]
+    ]
+   },
+   "second": {
+    "ref": "2 Timothy 3",
+    "segments": [
+     [54,3,3]
+    ]
+   },
+   "link": "Psalm 119:9-11 treasures God's word for keeping a life pure. 2 Timothy 3:15-16 confirms it: Scripture is God-breathed and makes us wise for salvation.",
+   "plain": "God's words help us live right. They come from God himself."
+  },
+  {
+   "day": 251,
+   "date": "2027-09-08",
+   "first": {
+    "ref": "Psalm 119:89–176",
+    "segments": [
+     [18,119,119,89,176]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 18:1–14",
+    "segments": [
+     [39,18,18,1,14]
+    ]
+   },
+   "link": "Psalm 119:176 prays, \"I have gone astray like a lost sheep. Seek your servant.\" Matthew 18:12-14 answers with the shepherd who leaves ninety-nine to seek the one.",
+   "plain": "When we wander off like a lost sheep, God comes looking for us."
+  },
+  {
+   "day": 252,
+   "date": "2027-09-09",
+   "first": {
+    "ref": "Psalms 120–127",
+    "segments": [
+     [18,120,127]
+    ]
+   },
+   "second": {
+    "ref": "Luke 12:22–59",
+    "segments": [
+     [41,12,12,22,59]
+    ]
+   },
+   "link": "Psalm 127:1-2 says anxious toil is in vain, for God gives sleep to his loved ones. Luke 12:22 and 12:29-31 echo it: don't be anxious, seek God's Kingdom first.",
+   "plain": "Don't worry so much. God knows what you need. Rest and trust him."
+  },
+  {
+   "day": 253,
+   "date": "2027-09-10",
+   "first": {
+    "ref": "Psalms 128–135",
+    "segments": [
+     [18,128,135]
+    ]
+   },
+   "second": {
+    "ref": "Mark 10:1–31",
+    "segments": [
+     [40,10,10,1,31]
+    ]
+   },
+   "link": "Psalm 131:2 says, \"like a weaned child is my soul within me.\" Mark 10:15 echoes it: whoever will not receive God's Kingdom like a little child cannot enter.",
+   "plain": "Trust God the simple way a child trusts someone who loves them."
+  },
+  {
+   "day": 254,
+   "date": "2027-09-11",
+   "first": {
+    "ref": "Psalms 136–139",
+    "segments": [
+     [18,136,139]
+    ]
+   },
+   "second": {
+    "ref": "1 John 3",
+    "segments": [
+     [61,3,3]
+    ]
+   },
+   "link": "Psalm 139:1 says, \"You have searched me, and you know me.\" 1 John 3:20 echoes it: when our heart condemns us, God is greater and knows all things.",
+   "plain": "God knows everything about us. His love is bigger than our worries."
+  },
+  {
+   "day": 255,
+   "date": "2027-09-12",
+   "first": {
+    "ref": "Psalms 140–145",
+    "segments": [
+     [18,140,145]
+    ]
+   },
+   "second": {
+    "ref": "Galatians 2",
+    "segments": [
+     [47,2,2]
+    ]
+   },
+   "link": "Psalm 143:2 says no one living is righteous in God's sight. Paul echoes it in Galatians 2:16: no one is made right with God by works of the law, but through faith.",
+   "plain": "Nobody is good enough on their own. We trust Jesus to make us right."
+  },
+  {
+   "day": 256,
+   "date": "2027-09-13",
+   "first": {
+    "ref": "Psalms 146–150",
+    "segments": [
+     [18,146,150]
+    ]
+   },
+   "second": {
+    "ref": "Acts 14",
+    "segments": [
+     [43,14,14]
+    ]
+   },
+   "link": "Psalm 146:6 praises God \"who made heaven and earth, the sea, and all that is in them.\" Paul uses those very words in Acts 14:15 to point a crowd to the living God.",
+   "plain": "God made the sky, the land, and the sea. He is the real God."
+  },
+  {
+   "day": 257,
+   "date": "2027-09-14",
+   "first": {
+    "ref": "Proverbs 1–2",
+    "segments": [
+     [19,1,2]
+    ]
+   },
+   "second": {
+    "ref": "2 Timothy 1",
+    "segments": [
+     [54,1,1]
+    ]
+   },
+   "link": "Proverbs 1:8 urges listening to a father's instruction and a mother's teaching. 2 Timothy 1:5 echoes it, praising faith that lived first in Timothy's grandmother Lois and mother Eunice.",
+   "plain": "Faith can be passed down from family to family. Share what you know about God."
+  },
+  {
+   "day": 258,
+   "date": "2027-09-15",
+   "first": {
+    "ref": "Proverbs 3–4",
+    "segments": [
+     [19,3,4]
+    ]
+   },
+   "second": {
+    "ref": "1 Peter 5",
+    "segments": [
+     [59,5,5]
+    ]
+   },
+   "link": "Proverbs 3:34 says God \"gives grace to the humble.\" 1 Peter 5:5 quotes it, then 5:6-7 adds: humble yourselves and cast all your worries on him.",
+   "plain": "God helps people who are humble. Give him your worries."
+  },
+  {
+   "day": 259,
+   "date": "2027-09-16",
+   "first": {
+    "ref": "Proverbs 5–6",
+    "segments": [
+     [19,5,6]
+    ]
+   },
+   "second": {
+    "ref": "2 Thessalonians 3",
+    "segments": [
+     [52,3,3]
+    ]
+   },
+   "link": "Proverbs 6:6-11 tells the lazy person to learn from the hard working ant. 2 Thessalonians 3:10-12 echoes it: work quietly and eat your own bread.",
+   "plain": "Ants work hard. God wants us to work hard too."
+  },
+  {
+   "day": 260,
+   "date": "2027-09-17",
+   "first": {
+    "ref": "Proverbs 7–8",
+    "segments": [
+     [19,7,8]
+    ]
+   },
+   "second": {
+    "ref": "Colossians 1",
+    "segments": [
+     [50,1,1]
+    ]
+   },
+   "link": "Proverbs 8:22-30 pictures Wisdom with God before the world, beside him as he made all things. Colossians 1:15-17 echoes it: Jesus is before all things, and all things were made through him.",
+   "plain": "Jesus was with God before the world was made. He helped make everything."
+  },
+  {
+   "day": 261,
+   "date": "2027-09-18",
+   "first": {
+    "ref": "Proverbs 9–10",
+    "segments": [
+     [19,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 22:1–22",
+    "segments": [
+     [39,22,22,1,22]
+    ]
+   },
+   "link": "Proverbs 9:1-5 shows Wisdom setting her table and sending maidens to call guests. Matthew 22:2-4 echoes it with a king who prepares a wedding feast and sends servants to invite.",
+   "plain": "God sets a big table and invites everyone to come and eat."
+  },
+  {
+   "day": 262,
+   "date": "2027-09-19",
+   "first": {
+    "ref": "Proverbs 11–12",
+    "segments": [
+     [19,11,12]
+    ]
+   },
+   "second": {
+    "ref": "1 Peter 4",
+    "segments": [
+     [59,4,4]
+    ]
+   },
+   "link": "Proverbs 11:31 says even the righteous are repaid on earth, how much more the wicked. 1 Peter 4:18 takes up the old Greek wording of this verse to call believers to stay faithful in hard times.",
+   "plain": "Life can be hard even for good people. Keep trusting God."
+  },
+  {
+   "day": 263,
+   "date": "2027-09-20",
+   "first": {
+    "ref": "Proverbs 13–14",
+    "segments": [
+     [19,13,14]
+    ]
+   },
+   "second": {
+    "ref": "Ephesians 4:17–32",
+    "segments": [
+     [48,4,4,17,32]
+    ]
+   },
+   "link": "Proverbs 14:29 praises being slow to anger, and 14:25 a truthful witness. Ephesians 4:25-26 echoes both: speak truth, and don't let the sun go down on your anger.",
+   "plain": "Tell the truth. Don't stay angry. Make up before bedtime."
+  },
+  {
+   "day": 264,
+   "date": "2027-09-21",
+   "first": {
+    "ref": "Proverbs 15–16",
+    "segments": [
+     [19,15,16]
+    ]
+   },
+   "second": {
+    "ref": "Acts 1",
+    "segments": [
+     [43,1,1]
+    ]
+   },
+   "link": "Proverbs 16:33 says the lot is cast, \"but its every decision is from Yahweh.\" Acts 1:24-26 shows the apostles praying, then drawing lots, trusting God to choose Matthias.",
+   "plain": "When we ask God to help us choose, he leads the way."
+  },
+  {
+   "day": 265,
+   "date": "2027-09-22",
+   "first": {
+    "ref": "Proverbs 17–19",
+    "segments": [
+     [19,17,19]
+    ]
+   },
+   "second": {
+    "ref": "James 3",
+    "segments": [
+     [58,3,3]
+    ]
+   },
+   "link": "Proverbs 18:21 says, \"Death and life are in the power of the tongue.\" James 3:5-10 echoes it: the small tongue is a fire that can bless or curse.",
+   "plain": "Words are strong. They can hurt or help. Choose kind words."
+  },
+  {
+   "day": 266,
+   "date": "2027-09-23",
+   "first": {
+    "ref": "Proverbs 20–21",
+    "segments": [
+     [19,20,21]
+    ]
+   },
+   "second": {
+    "ref": "Romans 12",
+    "segments": [
+     [44,12,12]
+    ]
+   },
+   "link": "Proverbs 20:22 says, \"Don't say, I will pay back evil. Wait for Yahweh.\" Romans 12:17-19 echoes it: repay no one evil for evil, and leave vengeance to God.",
+   "plain": "Don't hit back when someone is mean. Let God handle it."
+  },
+  {
+   "day": 267,
+   "date": "2027-09-24",
+   "first": {
+    "ref": "Proverbs 22–23",
+    "segments": [
+     [19,22,23]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 9",
+    "segments": [
+     [46,9,9]
+    ]
+   },
+   "link": "Proverbs 22:9 says the generous person \"will be blessed\" for sharing food with the poor. 2 Corinthians 9:6-7 echoes it: sow generously, for God loves a cheerful giver.",
+   "plain": "Share with people in need, and be happy when you give."
+  },
+  {
+   "day": 268,
+   "date": "2027-09-25",
+   "first": {
+    "ref": "Proverbs 24–25",
+    "segments": [
+     [19,24,25]
+    ]
+   },
+   "second": {
+    "ref": "Luke 14:1–14",
+    "segments": [
+     [41,14,14,1,14]
+    ]
+   },
+   "link": "Proverbs 25:6-7 says don't claim a place among great men, better to be told, \"Come up here.\" Jesus retells it in Luke 14:8-10: take the lowest seat, and hear, \"Friend, move up higher.\"",
+   "plain": "Don't grab the best seat. Let someone else invite you up."
+  },
+  {
+   "day": 269,
+   "date": "2027-09-26",
+   "first": {
+    "ref": "Proverbs 26–27",
+    "segments": [
+     [19,26,27]
+    ]
+   },
+   "second": {
+    "ref": "James 4",
+    "segments": [
+     [58,4,4]
+    ]
+   },
+   "link": "Proverbs 27:1 says, \"Don't boast about tomorrow; for you don't know what a day may bring.\" James 4:13-14 echoes it: you don't know what tomorrow holds, so plan humbly.",
+   "plain": "We don't know what tomorrow will bring. Make plans, but trust God."
+  },
+  {
+   "day": 270,
+   "date": "2027-09-27",
+   "first": {
+    "ref": "Proverbs 28–29",
+    "segments": [
+     [19,28,29]
+    ]
+   },
+   "second": {
+    "ref": "1 John 1",
+    "segments": [
+     [61,1,1]
+    ]
+   },
+   "link": "Proverbs 28:13 says whoever confesses and renounces sin \"finds mercy.\" 1 John 1:9 confirms it: if we confess our sins, God is faithful to forgive and cleanse us.",
+   "plain": "When we tell God we did wrong, he forgives us and makes us clean."
+  },
+  {
+   "day": 271,
+   "date": "2027-09-28",
+   "first": {
+    "ref": "Proverbs 30–31",
+    "segments": [
+     [19,30,31]
+    ]
+   },
+   "second": {
+    "ref": "Titus 2",
+    "segments": [
+     [55,2,2]
+    ]
+   },
+   "link": "Proverbs 31:26-27 praises a woman with wisdom and kind instruction on her tongue. Titus 2:3-5 echoes it, calling older women to be teachers of what is good.",
+   "plain": "Older people who love God can teach others how to live well."
+  },
+  {
+   "day": 272,
+   "date": "2027-09-29",
+   "first": {
+    "ref": "Ecclesiastes 1–3",
+    "segments": [
+     [20,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Luke 12:1–21",
+    "segments": [
+     [41,12,12,1,21]
+    ]
+   },
+   "link": "Ecclesiastes 2:18-21 grieves that all we gather must be left to someone else. In Luke 12:20-21 God asks the rich fool, \"whose will they be?\" and calls us to be rich toward God.",
+   "plain": "We can't keep our stuff forever. Loving God matters more than having things."
+  },
+  {
+   "day": 273,
+   "date": "2027-09-30",
+   "first": {
+    "ref": "Ecclesiastes 4–7",
+    "segments": [
+     [20,4,7]
+    ]
+   },
+   "second": {
+    "ref": "1 Timothy 6",
+    "segments": [
+     [53,6,6]
+    ]
+   },
+   "link": "Ecclesiastes 5:15 says we leave this world as naked as we came, carrying nothing. 1 Timothy 6:7-8 echoes it: we brought nothing in and can carry nothing out, so be content.",
+   "plain": "We came with nothing and leave with nothing. Be happy with what you have."
+  },
+  {
+   "day": 274,
+   "date": "2027-10-01",
+   "first": {
+    "ref": "Ecclesiastes 8–12",
+    "segments": [
+     [20,8,12]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 5",
+    "segments": [
+     [46,5,5]
+    ]
+   },
+   "link": "Ecclesiastes 12:7 says the spirit returns to God, and 12:14 that God will judge every work. 2 Corinthians 5:1 and 5:10 confirm both: a house from God awaits, and we all stand before Christ.",
+   "plain": "Our bodies wear out, but God has a forever home ready. He sees all we do."
+  },
+  {
+   "day": 275,
+   "date": "2027-10-02",
+   "first": {
+    "ref": "Song of Solomon 1–4",
+    "segments": [
+     [21,1,4]
+    ]
+   },
+   "second": {
+    "ref": "John 20:1–18",
+    "segments": [
+     [42,20,20,1,18]
+    ]
+   },
+   "link": "Song of Solomon 3:1-4 tells of searching the city for \"him whom my soul loves\" and holding on once found. John 20:15-17 echoes it as Mary searches, finds the risen Jesus, and is told, \"Don't hold me.\"",
+   "plain": "Mary looked and looked for Jesus. Then she found him alive."
+  },
+  {
+   "day": 276,
+   "date": "2027-10-03",
+   "first": {
+    "ref": "Song of Solomon 5–8",
+    "segments": [
+     [21,5,8]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 13",
+    "segments": [
+     [45,13,13]
+    ]
+   },
+   "link": "Song of Solomon 8:6-7 says love is strong as death, and many waters can't quench it. 1 Corinthians 13:7-8 echoes it: love bears and endures all things, and \"Love never fails.\"",
+   "plain": "Real love is strong. It never gives up and never stops."
+  },
+  {
+   "day": 277,
+   "date": "2027-10-04",
+   "first": {
+    "ref": "Isaiah 1–2",
+    "segments": [
+     [22,1,2]
+    ]
+   },
+   "second": {
+    "ref": "2 Thessalonians 1",
+    "segments": [
+     [52,1,1]
+    ]
+   },
+   "link": "Isaiah 2:10 and 2:19 warn of hiding from the terror of Yahweh \"and from the glory of his majesty.\" 2 Thessalonians 1:9 echoes those words about the day the Lord Jesus comes.",
+   "plain": "One day Jesus will come back in great glory, and everyone will see it."
+  },
+  {
+   "day": 278,
+   "date": "2027-10-05",
+   "first": {
+    "ref": "Isaiah 3–5",
+    "segments": [
+     [22,3,5]
+    ]
+   },
+   "second": {
+    "ref": "Mark 12:1–17",
+    "segments": [
+     [40,12,12,1,17]
+    ]
+   },
+   "link": "Isaiah 5:1-2 sings of a vineyard planted with care, a tower and a winepress, that bore wild grapes. Jesus retells it in Mark 12:1-2 as a parable about God's people.",
+   "plain": "God took good care of his people, like a garden. He wants good fruit."
+  },
+  {
+   "day": 279,
+   "date": "2027-10-06",
+   "first": {
+    "ref": "Isaiah 6–8",
+    "segments": [
+     [22,6,8]
+    ]
+   },
+   "second": {
+    "ref": "John 12:20–50",
+    "segments": [
+     [42,12,12,20,50]
+    ]
+   },
+   "link": "Isaiah 6:10 speaks of eyes shut and hearts hardened. John 12:40 quotes it about people who would not believe, and 12:41 says Isaiah saw Jesus's glory.",
+   "plain": "Some people closed their eyes and hearts to Jesus. Isaiah knew it would happen."
+  },
+  {
+   "day": 280,
+   "date": "2027-10-07",
+   "first": {
+    "ref": "Isaiah 9–11",
+    "segments": [
+     [22,9,11]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 4",
+    "segments": [
+     [39,4,4]
+    ]
+   },
+   "link": "Isaiah 9:1-2 promises that Galilee, which walked in darkness, will see a great light. Matthew 4:15-16 quotes it as Jesus begins his work there.",
+   "plain": "People were in the dark. Then Jesus came, like a bright light."
+  },
+  {
+   "day": 281,
+   "date": "2027-10-08",
+   "first": {
+    "ref": "Isaiah 12–15",
+    "segments": [
+     [22,12,15]
+    ]
+   },
+   "second": {
+    "ref": "Mark 13:24–37",
+    "segments": [
+     [40,13,13,24,37]
+    ]
+   },
+   "link": "Isaiah 13:10 says the sun will be darkened and the moon and stars will not shine. Jesus echoes it in Mark 13:24-25 when he speaks of his return.",
+   "plain": "Jesus said the sky will change when he comes back. Be ready."
+  },
+  {
+   "day": 282,
+   "date": "2027-10-09",
+   "first": {
+    "ref": "Isaiah 16–20",
+    "segments": [
+     [22,16,20]
+    ]
+   },
+   "second": {
+    "ref": "Acts 8:26–40",
+    "segments": [
+     [43,8,8,26,40]
+    ]
+   },
+   "link": "Isaiah 18:1 and 18:7 foresee a people from beyond the rivers of Ethiopia bringing a gift to Mount Zion. Acts 8:27 echoes it with an Ethiopian official who came to Jerusalem to worship.",
+   "plain": "A man came from a faraway land to worship God, and he heard about Jesus."
+  },
+  {
+   "day": 283,
+   "date": "2027-10-10",
+   "first": {
+    "ref": "Isaiah 21–23",
+    "segments": [
+     [22,21,23]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 16",
+    "segments": [
+     [39,16,16]
+    ]
+   },
+   "link": "Isaiah 22:22 places the key of David's house on a chosen servant, who opens and shuts. Matthew 16:19 echoes it as Jesus gives Peter the keys of the Kingdom.",
+   "plain": "Jesus gave Peter keys to God's Kingdom, like a trusted helper in God's house."
+  },
+  {
+   "day": 284,
+   "date": "2027-10-11",
+   "first": {
+    "ref": "Isaiah 24–26",
+    "segments": [
+     [22,24,26]
+    ]
+   },
+   "second": {
+    "ref": "John 11:28–57",
+    "segments": [
+     [42,11,11,28,57]
+    ]
+   },
+   "link": "Isaiah 25:8 promises God will swallow up death and wipe away tears, and 26:19 says the dead shall live. John 11:35 and 11:43-44 show Jesus weeping, then calling Lazarus out alive.",
+   "plain": "Jesus cried with his friends. Then he brought Lazarus back to life."
+  },
+  {
+   "day": 285,
+   "date": "2027-10-12",
+   "first": {
+    "ref": "Isaiah 27–29",
+    "segments": [
+     [22,27,29]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 15:1–20",
+    "segments": [
+     [39,15,15,1,20]
+    ]
+   },
+   "link": "Isaiah 29:13 says people honor God with their lips while their hearts are far away. Jesus quotes it in Matthew 15:8-9 about rules made by men.",
+   "plain": "God wants our hearts, not just nice words."
+  },
+  {
+   "day": 286,
+   "date": "2027-10-13",
+   "first": {
+    "ref": "Isaiah 30–32",
+    "segments": [
+     [22,30,32]
+    ]
+   },
+   "second": {
+    "ref": "John 14:15–31",
+    "segments": [
+     [42,14,14,15,31]
+    ]
+   },
+   "link": "Isaiah 32:15 and 32:17 promise the Spirit poured from on high, bringing peace. John 14:16-17 and 14:26-27 confirm it as Jesus promises the Holy Spirit and his peace.",
+   "plain": "Jesus promised to send God's Spirit to help us and give us peace."
+  },
+  {
+   "day": 287,
+   "date": "2027-10-14",
+   "first": {
+    "ref": "Isaiah 33–35",
+    "segments": [
+     [22,33,35]
+    ]
+   },
+   "second": {
+    "ref": "Mark 7:24–37",
+    "segments": [
+     [40,7,7,24,37]
+    ]
+   },
+   "link": "Isaiah 35:5-6 promises the ears of the deaf unstopped and the tongue of the mute singing. Mark 7:35-37 shows it: Jesus opens a man's ears and frees his tongue.",
+   "plain": "God said deaf people would hear. Jesus made a deaf man hear and talk."
+  },
+  {
+   "day": 288,
+   "date": "2027-10-15",
+   "first": {
+    "ref": "Isaiah 36–37",
+    "segments": [
+     [22,36,37]
+    ]
+   },
+   "second": {
+    "ref": "Luke 22:39–71",
+    "segments": [
+     [41,22,22,39,71]
+    ]
+   },
+   "link": "Isaiah 37:14-20 shows Hezekiah spreading his trouble before God in prayer. Luke 22:41-43 echoes it as Jesus kneels to pray in his darkest hour, and an angel strengthens him.",
+   "plain": "When big trouble comes, talk to God. He gives us strength."
+  },
+  {
+   "day": 289,
+   "date": "2027-10-16",
+   "first": {
+    "ref": "Isaiah 38–40",
+    "segments": [
+     [22,38,40]
+    ]
+   },
+   "second": {
+    "ref": "Luke 3:1–20",
+    "segments": [
+     [41,3,3,1,20]
+    ]
+   },
+   "link": "Isaiah 40:3-5 calls, \"Prepare the way of Yahweh,\" and says all flesh will see it. Luke 3:4-6 quotes it about John the Baptist getting people ready for Jesus.",
+   "plain": "John told people to get ready, because Jesus was coming."
+  },
+  {
+   "day": 290,
+   "date": "2027-10-17",
+   "first": {
+    "ref": "Isaiah 41–42",
+    "segments": [
+     [22,41,42]
+    ]
+   },
+   "second": {
+    "ref": "Acts 26:1–18",
+    "segments": [
+     [43,26,26,1,18]
+    ]
+   },
+   "link": "Isaiah 42:6-7 calls God's servant a light for the nations, to open blind eyes. Acts 26:18 echoes it as Jesus sends Paul \"to open their eyes\" and turn them from darkness to light.",
+   "plain": "Jesus sent Paul to help people see God's light."
+  },
+  {
+   "day": 291,
+   "date": "2027-10-18",
+   "first": {
+    "ref": "Isaiah 43–44",
+    "segments": [
+     [22,43,44]
+    ]
+   },
+   "second": {
+    "ref": "Acts 22",
+    "segments": [
+     [43,22,22]
+    ]
+   },
+   "link": "In Isaiah 43:10 God tells his people, \"You are my witnesses.\" In Acts 22:15 the risen Jesus tells Paul, \"you will be a witness for him to all men of what you have seen and heard.\"",
+   "plain": "God wants his people to tell others what he has done. Paul did that everywhere he went."
+  },
+  {
+   "day": 292,
+   "date": "2027-10-19",
+   "first": {
+    "ref": "Isaiah 45–48",
+    "segments": [
+     [22,45,48]
+    ]
+   },
+   "second": {
+    "ref": "Philippians 2",
+    "segments": [
+     [49,2,2]
+    ]
+   },
+   "link": "Isaiah 45:23 says \"to me every knee shall bow, every tongue\" shall swear. Philippians 2:10-11 quotes it: every knee will bow at Jesus's name and every tongue confess he is Lord.",
+   "plain": "One day everyone will bow and say Jesus is Lord."
+  },
+  {
+   "day": 293,
+   "date": "2027-10-20",
+   "first": {
+    "ref": "Isaiah 49–51",
+    "segments": [
+     [22,49,51]
+    ]
+   },
+   "second": {
+    "ref": "Acts 26:19–32",
+    "segments": [
+     [43,26,26,19,32]
+    ]
+   },
+   "link": "Isaiah 49:6 calls God's servant \"a light to the nations.\" In Acts 26:23 Paul tells King Agrippa that Christ would rise and \"proclaim light\" to Israel and to the Gentiles.",
+   "plain": "God promised a light for every people. Jesus is that light for the whole world."
+  },
+  {
+   "day": 294,
+   "date": "2027-10-21",
+   "first": {
+    "ref": "Isaiah 52–55",
+    "segments": [
+     [22,52,55]
+    ]
+   },
+   "second": {
+    "ref": "Romans 15:14–33",
+    "segments": [
+     [44,15,15,14,33]
+    ]
+   },
+   "link": "Isaiah 52:15 says people never told will see and understand. Romans 15:21 quotes it to explain why Paul preaches where Christ has not yet been named.",
+   "plain": "God said far away people would hear about Him. Paul went to tell them."
+  },
+  {
+   "day": 295,
+   "date": "2027-10-22",
+   "first": {
+    "ref": "Isaiah 56–59",
+    "segments": [
+     [22,56,59]
+    ]
+   },
+   "second": {
+    "ref": "Mark 11:12–33",
+    "segments": [
+     [40,11,11,12,33]
+    ]
+   },
+   "link": "Isaiah 56:7 calls God's temple \"a house of prayer for all peoples.\" In Mark 11:17 Jesus quotes it as He clears the temple of its sellers.",
+   "plain": "God's house is for praying, for everyone. Jesus reminded people of that."
+  },
+  {
+   "day": 296,
+   "date": "2027-10-23",
+   "first": {
+    "ref": "Isaiah 60–63",
+    "segments": [
+     [22,60,63]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 19",
+    "segments": [
+     [65,19,19]
+    ]
+   },
+   "link": "Isaiah 63:3 shows the Lord treading the winepress with garments stained red. Revelation 19:13 and 19:15 show Christ in a garment sprinkled with blood, treading the winepress of God's wrath.",
+   "plain": "The King God promised comes back to win and set every wrong right."
+  },
+  {
+   "day": 297,
+   "date": "2027-10-24",
+   "first": {
+    "ref": "Isaiah 64–66",
+    "segments": [
+     [22,64,66]
+    ]
+   },
+   "second": {
+    "ref": "Mark 5:1–20",
+    "segments": [
+     [40,5,5,1,20]
+    ]
+   },
+   "link": "Isaiah 65:4 describes people who sit among the graves and eat pig's meat. Mark 5:3 and 5:13 echo it: a man living in the tombs, set free as the pigs rush into the sea.",
+   "plain": "Jesus found a hurting man who lived by graves and set him free."
+  },
+  {
+   "day": 298,
+   "date": "2027-10-25",
+   "first": {
+    "ref": "Jeremiah 1–2",
+    "segments": [
+     [23,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Galatians 1",
+    "segments": [
+     [47,1,1]
+    ]
+   },
+   "link": "Jeremiah 1:5 says God knew Jeremiah before the womb and sent him to the nations. Paul echoes this in Galatians 1:15 and 1:16: set apart from his mother's womb to preach among the Gentiles.",
+   "plain": "God knew us before we were born and has a job for each of us."
+  },
+  {
+   "day": 299,
+   "date": "2027-10-26",
+   "first": {
+    "ref": "Jeremiah 3–4",
+    "segments": [
+     [23,3,4]
+    ]
+   },
+   "second": {
+    "ref": "Mark 4:1–20",
+    "segments": [
+     [40,4,4,1,20]
+    ]
+   },
+   "link": "Jeremiah 4:3 warns, \"don't sow among thorns.\" Jesus echoes it in Mark 4:7 and 4:19, where seed among thorns is choked by worries and riches.",
+   "plain": "Worries can choke God's word like weeds choke a plant. Keep your heart clear."
+  },
+  {
+   "day": 300,
+   "date": "2027-10-27",
+   "first": {
+    "ref": "Jeremiah 5–6",
+    "segments": [
+     [23,5,6]
+    ]
+   },
+   "second": {
+    "ref": "Mark 8:1–26",
+    "segments": [
+     [40,8,8,1,26]
+    ]
+   },
+   "link": "Jeremiah 5:21 speaks of people \"who have eyes, and don't see.\" Jesus echoes those words to His own friends in Mark 8:18: \"Having eyes, don't you see?\"",
+   "plain": "God wants us to really look and really listen to what He shows us."
+  },
+  {
+   "day": 301,
+   "date": "2027-10-28",
+   "first": {
+    "ref": "Jeremiah 7–8",
+    "segments": [
+     [23,7,8]
+    ]
+   },
+   "second": {
+    "ref": "Luke 19:28–48",
+    "segments": [
+     [41,19,19,28,48]
+    ]
+   },
+   "link": "Jeremiah 7:11 asks if God's house has become \"a den of robbers.\" Jesus quotes those very words in Luke 19:46 as He drives out the sellers.",
+   "plain": "God's house is for praying, not for cheating people."
+  },
+  {
+   "day": 302,
+   "date": "2027-10-29",
+   "first": {
+    "ref": "Jeremiah 9–11",
+    "segments": [
+     [23,9,11]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 1",
+    "segments": [
+     [45,1,1]
+    ]
+   },
+   "link": "Jeremiah 9:24 says whoever boasts should boast that they know the Lord. Paul quotes it in 1 Corinthians 1:31: \"He who boasts, let him boast in the Lord.\"",
+   "plain": "Don't brag about yourself. Be glad that you know God."
+  },
+  {
+   "day": 303,
+   "date": "2027-10-30",
+   "first": {
+    "ref": "Jeremiah 12–14",
+    "segments": [
+     [23,12,14]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 13:1–23",
+    "segments": [
+     [39,13,13,1,23]
+    ]
+   },
+   "link": "Jeremiah 12:13 says the people \"sowed wheat, and have reaped thorns.\" Jesus echoes the thorns in Matthew 13:7 and 13:22, where worry and riches choke the word.",
+   "plain": "Good seed needs good ground. Don't let worries crowd out God's word."
+  },
+  {
+   "day": 304,
+   "date": "2027-10-31",
+   "first": {
+    "ref": "Jeremiah 15–17",
+    "segments": [
+     [23,15,17]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 7:25–40",
+    "segments": [
+     [45,7,7,25,40]
+    ]
+   },
+   "link": "God told Jeremiah not to marry in that hard time (Jeremiah 16:2). Paul echoes this in 1 Corinthians 7:26 and 7:27, advising people to stay as they are \"because of the distress.\"",
+   "plain": "In hard times, God may ask us to keep life simple and stay focused on Him."
+  },
+  {
+   "day": 305,
+   "date": "2027-11-01",
+   "first": {
+    "ref": "Jeremiah 18–21",
+    "segments": [
+     [23,18,21]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 27:1–31",
+    "segments": [
+     [39,27,27,1,31]
+    ]
+   },
+   "link": "Jeremiah 19:1 and 19:11 use a potter's jar and a place for burying. Matthew 27:7 to 27:9 says the potter's field, bought to bury strangers, fulfilled what was spoken through Jeremiah.",
+   "plain": "God's word came true, even about a field bought with sad money."
+  },
+  {
+   "day": 306,
+   "date": "2027-11-02",
+   "first": {
+    "ref": "Jeremiah 22–23",
+    "segments": [
+     [23,22,23]
+    ]
+   },
+   "second": {
+    "ref": "John 21",
+    "segments": [
+     [42,21,21]
+    ]
+   },
+   "link": "In Jeremiah 23:4 God promises shepherds \"who will feed them.\" In John 21:15 to 21:17 Jesus, risen, tells Peter, \"Feed my lambs... Feed my sheep.\"",
+   "plain": "God gives His people caring leaders. Jesus asked Peter to look after them."
+  },
+  {
+   "day": 307,
+   "date": "2027-11-03",
+   "first": {
+    "ref": "Jeremiah 24–26",
+    "segments": [
+     [23,24,26]
+    ]
+   },
+   "second": {
+    "ref": "1 Thessalonians 2",
+    "segments": [
+     [51,2,2]
+    ]
+   },
+   "link": "Jeremiah 26:23 tells how the prophet Uriah was killed for speaking God's word. Paul echoes this in 1 Thessalonians 2:15, where people \"killed both the Lord Jesus and their own prophets.\"",
+   "plain": "People have often hurt those who speak for God. Keep speaking the truth anyway."
+  },
+  {
+   "day": 308,
+   "date": "2027-11-04",
+   "first": {
+    "ref": "Jeremiah 27–29",
+    "segments": [
+     [23,27,29]
+    ]
+   },
+   "second": {
+    "ref": "Acts 13:1–12",
+    "segments": [
+     [43,13,13,1,12]
+    ]
+   },
+   "link": "Jeremiah 28:15 to 28:17 shows a false prophet, Hananiah, judged by God. Acts 13:6 and 13:11 echo it: the false prophet Bar Jesus is struck blind when he fights the truth.",
+   "plain": "God stops people who tell lies about Him and lead others the wrong way."
+  },
+  {
+   "day": 309,
+   "date": "2027-11-05",
+   "first": {
+    "ref": "Jeremiah 30–31",
+    "segments": [
+     [23,30,31]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 8",
+    "segments": [
+     [57,8,8]
+    ]
+   },
+   "link": "Jeremiah 31:31 promises \"a new covenant with the house of Israel.\" Hebrews 8:8 quotes the whole promise and says Jesus brings it.",
+   "plain": "God promised a new deal: He writes His ways on our hearts. Jesus brings it."
+  },
+  {
+   "day": 310,
+   "date": "2027-11-06",
+   "first": {
+    "ref": "Jeremiah 32–33",
+    "segments": [
+     [23,32,33]
+    ]
+   },
+   "second": {
+    "ref": "Luke 18:18–43",
+    "segments": [
+     [41,18,18,18,43]
+    ]
+   },
+   "link": "Jeremiah 32:17 says, \"There is nothing too hard for you.\" Jesus echoes it in Luke 18:27: \"The things which are impossible with men are possible with God.\"",
+   "plain": "Nothing is too hard for God."
+  },
+  {
+   "day": 311,
+   "date": "2027-11-07",
+   "first": {
+    "ref": "Jeremiah 34–36",
+    "segments": [
+     [23,34,36]
+    ]
+   },
+   "second": {
+    "ref": "Luke 8:1–21",
+    "segments": [
+     [41,8,8,1,21]
+    ]
+   },
+   "link": "The Rechabites obeyed (Jeremiah 35:18), but the king cut up and burned God's scroll (Jeremiah 36:23). Jesus echoes this in Luke 8:21: His family are those \"who hear the word of God, and do it.\"",
+   "plain": "Don't throw God's word away. Listen to it and do it."
+  },
+  {
+   "day": 312,
+   "date": "2027-11-08",
+   "first": {
+    "ref": "Jeremiah 37–39",
+    "segments": [
+     [23,37,39]
+    ]
+   },
+   "second": {
+    "ref": "Acts 24",
+    "segments": [
+     [43,24,24]
+    ]
+   },
+   "link": "Jeremiah sat in prison many days, and the king sent for him secretly to ask for a word (Jeremiah 37:15 to 37:17). Acts 24:26 and 24:27 echo this: Felix often talks with Paul but leaves him in chains.",
+   "plain": "Some people like to hear God's word but don't obey it."
+  },
+  {
+   "day": 313,
+   "date": "2027-11-09",
+   "first": {
+    "ref": "Jeremiah 40–43",
+    "segments": [
+     [23,40,43]
+    ]
+   },
+   "second": {
+    "ref": "Acts 27:1–26",
+    "segments": [
+     [43,27,27,1,26]
+    ]
+   },
+   "link": "In Jeremiah 42:11 God says, \"Don't be afraid,\" but the people call Jeremiah a liar (43:2). In Acts 27:11 and 27:21 Paul's warning is ignored, yet an angel tells him, \"Don't be afraid\" (27:24).",
+   "plain": "When people won't listen, God still says, do not be afraid. I am with you."
+  },
+  {
+   "day": 314,
+   "date": "2027-11-10",
+   "first": {
+    "ref": "Jeremiah 44–46",
+    "segments": [
+     [23,44,46]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 10:14–33",
+    "segments": [
+     [45,10,10,14,33]
+    ]
+   },
+   "link": "Jeremiah 44:17 shows people pouring drink offerings to a false goddess. Paul echoes the warning in 1 Corinthians 10:14 and 10:21: \"flee from idolatry,\" for you can't drink the Lord's cup and the cup of demons.",
+   "plain": "Love God only. Don't let anything else take His place."
+  },
+  {
+   "day": 315,
+   "date": "2027-11-11",
+   "first": {
+    "ref": "Jeremiah 47–48",
+    "segments": [
+     [23,47,48]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 3",
+    "segments": [
+     [65,3,3]
+    ]
+   },
+   "link": "Jeremiah 48:7 says Moab \"trusted in your works and in your treasures.\" Revelation 3:17 echoes this in the church that says, \"I am rich... and have need of nothing.\"",
+   "plain": "Having lots of stuff can fool us. We always need God."
+  },
+  {
+   "day": 316,
+   "date": "2027-11-12",
+   "first": {
+    "ref": "Jeremiah 49–50",
+    "segments": [
+     [23,49,50]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 14",
+    "segments": [
+     [65,14,14]
+    ]
+   },
+   "link": "Jeremiah 50:2 announces \"Babylon has been taken,\" and 49:12 speaks of nations who must drink God's cup. Revelation 14:8 and 14:10 echo both: \"Babylon the great has fallen\" and the cup of God's anger.",
+   "plain": "Proud cities that fight God will fall. God wins in the end."
+  },
+  {
+   "day": 317,
+   "date": "2027-11-13",
+   "first": {
+    "ref": "Jeremiah 51",
+    "segments": [
+     [23,51,51]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 18",
+    "segments": [
+     [65,18,18]
+    ]
+   },
+   "link": "Jeremiah 51:63 and 51:64 throw a stone into the river: \"Thus will Babylon sink.\" Revelation 18:21 echoes it as an angel throws a millstone into the sea, and 18:4 repeats Jeremiah 51:45's call to come out of her.",
+   "plain": "A big stone sinks fast. Evil will fall like that, so stay close to God."
+  },
+  {
+   "day": 318,
+   "date": "2027-11-14",
+   "first": {
+    "ref": "Jeremiah 52",
+    "segments": [
+     [23,52,52]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 24:1–28",
+    "segments": [
+     [39,24,24,1,28]
+    ]
+   },
+   "link": "Jeremiah 52:13 tells how Babylon burned the Lord's house in Jerusalem. In Matthew 24:2 Jesus echoes it, saying the temple will fall with \"not... one stone on another.\"",
+   "plain": "Buildings can fall down. God and His word never do."
+  },
+  {
+   "day": 319,
+   "date": "2027-11-15",
+   "first": {
+    "ref": "Lamentations 1–2",
+    "segments": [
+     [24,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Luke 13:18–35",
+    "segments": [
+     [41,13,13,18,35]
+    ]
+   },
+   "link": "Lamentations 1:1 and 1:16 weep over Jerusalem, sitting alone like a widow. In Luke 13:34 and 13:35 Jesus echoes that grief: \"Jerusalem, Jerusalem... your house is left to you desolate.\"",
+   "plain": "Jesus is sad when people push God away. He wants to gather them close."
+  },
+  {
+   "day": 320,
+   "date": "2027-11-16",
+   "first": {
+    "ref": "Lamentations 3",
+    "segments": [
+     [24,3,3]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 4",
+    "segments": [
+     [45,4,4]
+    ]
+   },
+   "link": "Lamentations 3:45 says, \"You have made us an off-scouring and refuse.\" Paul echoes it in 1 Corinthians 4:13: \"We are made as the filth of the world.\" Both still choose patience (Lamentations 3:30, 1 Corinthians 4:12).",
+   "plain": "Even when people treat us badly, we can stay kind and trust God."
+  },
+  {
+   "day": 321,
+   "date": "2027-11-17",
+   "first": {
+    "ref": "Lamentations 4–5",
+    "segments": [
+     [24,4,5]
+    ]
+   },
+   "second": {
+    "ref": "Luke 23:1–25",
+    "segments": [
+     [41,23,23,1,25]
+    ]
+   },
+   "link": "Lamentations 4:20 grieves that \"the anointed of Yahweh\" was captured. Luke 23:2 echoes it: Jesus, accused of claiming to be Christ, the Anointed King, is put on trial though Pilate finds \"no capital crime\" (23:22).",
+   "plain": "God's chosen King was taken away unfairly, even though He did nothing wrong."
+  },
+  {
+   "day": 322,
+   "date": "2027-11-18",
+   "first": {
+    "ref": "Ezekiel 1–3",
+    "segments": [
+     [25,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 10",
+    "segments": [
+     [65,10,10]
+    ]
+   },
+   "link": "In Ezekiel 3:3 the prophet eats a scroll \"as sweet as honey.\" John echoes it in Revelation 10:9 and 10:10, eating a little book sweet as honey in his mouth.",
+   "plain": "God's word is sweet. We take it in, then share it, even when it is hard."
+  },
+  {
+   "day": 323,
+   "date": "2027-11-19",
+   "first": {
+    "ref": "Ezekiel 4–7",
+    "segments": [
+     [25,4,7]
+    ]
+   },
+   "second": {
+    "ref": "Acts 21:1–16",
+    "segments": [
+     [43,21,21,1,16]
+    ]
+   },
+   "link": "Ezekiel 4:8 has the prophet tied with ropes as a living picture of what is coming. Acts 21:11 echoes this: Agabus ties his own hands and feet with Paul's belt to show what will happen to Paul.",
+   "plain": "Sometimes God shows His message with actions, not only words."
+  },
+  {
+   "day": 324,
+   "date": "2027-11-20",
+   "first": {
+    "ref": "Ezekiel 8–11",
+    "segments": [
+     [25,8,11]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 4",
+    "segments": [
+     [65,4,4]
+    ]
+   },
+   "link": "Ezekiel 10:1, 10:12 and 10:14 show a throne above living creatures full of eyes, with faces of a man, lion and eagle. Revelation 4:6 and 4:7 show the same around God's throne.",
+   "plain": "Ezekiel and John saw the same amazing throne of God in heaven."
+  },
+  {
+   "day": 325,
+   "date": "2027-11-21",
+   "first": {
+    "ref": "Ezekiel 12–14",
+    "segments": [
+     [25,12,14]
+    ]
+   },
+   "second": {
+    "ref": "1 Thessalonians 5",
+    "segments": [
+     [51,5,5]
+    ]
+   },
+   "link": "Ezekiel 13:10 warns of false prophets saying \"Peace\" when \"there is no peace.\" Paul echoes it in 1 Thessalonians 5:3: when they say \"Peace and safety,\" sudden ruin comes.",
+   "plain": "Don't trust easy words that say all is fine. Stay awake and ready for God."
+  },
+  {
+   "day": 326,
+   "date": "2027-11-22",
+   "first": {
+    "ref": "Ezekiel 15–16",
+    "segments": [
+     [25,15,16]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 17",
+    "segments": [
+     [65,17,17]
+    ]
+   },
+   "link": "Ezekiel 16:15 and 16:39 picture an unfaithful city left \"naked and bare\" by her lovers. Revelation 17:16 echoes it: the beast and his allies turn on the prostitute and \"strip her naked.\"",
+   "plain": "Turning away from God hurts us. The things we chase can turn on us."
+  },
+  {
+   "day": 327,
+   "date": "2027-11-23",
+   "first": {
+    "ref": "Ezekiel 17–18",
+    "segments": [
+     [25,17,18]
+    ]
+   },
+   "second": {
+    "ref": "John 9:1–23",
+    "segments": [
+     [42,9,9,1,23]
+    ]
+   },
+   "link": "Ezekiel 18:20 says, \"The son shall not bear the iniquity of the father.\" In John 9:2 and 9:3 Jesus echoes this: neither the blind man nor his parents sinned to cause it.",
+   "plain": "Bad things are not always someone's fault. God can do good in them."
+  },
+  {
+   "day": 328,
+   "date": "2027-11-24",
+   "first": {
+    "ref": "Ezekiel 19–20",
+    "segments": [
+     [25,19,20]
+    ]
+   },
+   "second": {
+    "ref": "Mark 2",
+    "segments": [
+     [40,2,2]
+    ]
+   },
+   "link": "Ezekiel 20:12 says God gave the Sabbath as a sign, a gift to His people. Jesus echoes this in Mark 2:27 and 2:28: \"The Sabbath was made for man,\" and He is its Lord.",
+   "plain": "God gave us a rest day as a gift. Jesus is Lord over it."
+  },
+  {
+   "day": 329,
+   "date": "2027-11-25",
+   "first": {
+    "ref": "Ezekiel 21–22",
+    "segments": [
+     [25,21,22]
+    ]
+   },
+   "second": {
+    "ref": "Mark 16",
+    "segments": [
+     [40,16,16]
+    ]
+   },
+   "link": "Ezekiel 21:27 says the crown waits \"until he comes whose right it is; and I will give it.\" Mark 16:6 and 16:19 show Jesus risen and seated \"at the right hand of God.\"",
+   "plain": "The crown belongs to Jesus. God raised Him up and made Him King."
+  },
+  {
+   "day": 330,
+   "date": "2027-11-26",
+   "first": {
+    "ref": "Ezekiel 23",
+    "segments": [
+     [25,23,23]
+    ]
+   },
+   "second": {
+    "ref": "2 Corinthians 11:1–15",
+    "segments": [
+     [46,11,11,1,15]
+    ]
+   },
+   "link": "Ezekiel 23:4 pictures two sisters who \"became mine\" but were unfaithful. Paul echoes this in 2 Corinthians 11:2 and 11:3, longing to present the church to Christ \"as a pure virgin.\"",
+   "plain": "God wants us to stay true to Him, like a faithful husband or wife."
+  },
+  {
+   "day": 331,
+   "date": "2027-11-27",
+   "first": {
+    "ref": "Ezekiel 24–26",
+    "segments": [
+     [25,24,26]
+    ]
+   },
+   "second": {
+    "ref": "Luke 9:1–27",
+    "segments": [
+     [41,9,9,1,27]
+    ]
+   },
+   "link": "In Ezekiel 24:16-18 the prophet loses his dear wife yet keeps obeying, and becomes a sign to the people (24:24). In Luke 9:23-24 Jesus says whoever loses his life for his sake will save it.",
+   "plain": "Ezekiel obeyed God even when it hurt. Jesus asks us to follow him, even when it costs us."
+  },
+  {
+   "day": 332,
+   "date": "2027-11-28",
+   "first": {
+    "ref": "Ezekiel 27–28",
+    "segments": [
+     [25,27,28]
+    ]
+   },
+   "second": {
+    "ref": "2 Thessalonians 2",
+    "segments": [
+     [52,2,2]
+    ]
+   },
+   "link": "Ezekiel 28:2 shows Tyre's prince saying, \"I am a god, I sit in the seat of God.\" Paul echoes it in 2 Thessalonians 2:4: the lawless one \"sits as God in the temple of God.\"",
+   "plain": "Some try to act like they are God. Only God is God."
+  },
+  {
+   "day": 333,
+   "date": "2027-11-29",
+   "first": {
+    "ref": "Ezekiel 29–31",
+    "segments": [
+     [25,29,31]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 12",
+    "segments": [
+     [65,12,12]
+    ]
+   },
+   "link": "Ezekiel 29:3 calls Pharaoh \"the great monster that lies in the middle of his rivers.\" Revelation 12:3 and 12:15 echo it in the great dragon that pours out water like a river.",
+   "plain": "God is stronger than the biggest monster. The bad dragon loses."
+  },
+  {
+   "day": 334,
+   "date": "2027-11-30",
+   "first": {
+    "ref": "Ezekiel 32–33",
+    "segments": [
+     [25,32,33]
+    ]
+   },
+   "second": {
+    "ref": "Acts 20:17–38",
+    "segments": [
+     [43,20,20,17,38]
+    ]
+   },
+   "link": "Ezekiel 33:6 and 33:8 say a silent watchman is guilty of the people's blood. Paul echoes this in Acts 20:26 and 20:27: \"I am clean from the blood of all men,\" for he declared God's whole counsel.",
+   "plain": "If we know danger is coming, we should warn others, like a lookout."
+  },
+  {
+   "day": 335,
+   "date": "2027-12-01",
+   "first": {
+    "ref": "Ezekiel 34–35",
+    "segments": [
+     [25,34,35]
+    ]
+   },
+   "second": {
+    "ref": "John 10:1–21",
+    "segments": [
+     [42,10,10,1,21]
+    ]
+   },
+   "link": "In Ezekiel 34:23 God promises \"one shepherd\" from David's line to feed His flock. Jesus fulfils it in John 10:11 and 10:16: \"I am the good shepherd,\" and there will be \"one flock with one shepherd.\"",
+   "plain": "Jesus is our Good Shepherd. He cares for us and gives His life for us."
+  },
+  {
+   "day": 336,
+   "date": "2027-12-02",
+   "first": {
+    "ref": "Ezekiel 36–37",
+    "segments": [
+     [25,36,37]
+    ]
+   },
+   "second": {
+    "ref": "Titus 3",
+    "segments": [
+     [55,3,3]
+    ]
+   },
+   "link": "Ezekiel 36:25-27 promises clean water, a new heart and God's own Spirit within. Titus 3:5-6 says God saved us \"through the washing of regeneration and renewing by the Holy Spirit,\" poured out richly through Jesus.",
+   "plain": "God promised to wash us clean and give us a new heart. Through Jesus, he does it."
+  },
+  {
+   "day": 337,
+   "date": "2027-12-03",
+   "first": {
+    "ref": "Ezekiel 38–39",
+    "segments": [
+     [25,38,39]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 20",
+    "segments": [
+     [65,20,20]
+    ]
+   },
+   "link": "Ezekiel 38:2 and 38:22 name Gog of Magog, judged with fire and sulfur. Revelation 20:8 and 20:9 echo it: \"Gog and Magog\" gather for war, and fire from heaven ends them.",
+   "plain": "At the very end, God beats every enemy for good."
+  },
+  {
+   "day": 338,
+   "date": "2027-12-04",
+   "first": {
+    "ref": "Ezekiel 40–41",
+    "segments": [
+     [25,40,41]
+    ]
+   },
+   "second": {
+    "ref": "Acts 28:17–31",
+    "segments": [
+     [43,28,28,17,31]
+    ]
+   },
+   "link": "Ezekiel 40:4 is told to \"see with your eyes, and hear with your ears\" and tell Israel. Acts 28:27 echoes those words: a dull heart that will not see with its eyes or hear with its ears.",
+   "plain": "God shows us His ways. We need open eyes, open ears and an open heart."
+  },
+  {
+   "day": 339,
+   "date": "2027-12-05",
+   "first": {
+    "ref": "Ezekiel 42–44",
+    "segments": [
+     [25,42,44]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 1",
+    "segments": [
+     [65,1,1]
+    ]
+   },
+   "link": "Ezekiel 43:2 says God's voice was \"like the sound of many waters,\" and Ezekiel fell on his face. John echoes it in Revelation 1:15 and 1:17: a voice \"like the voice of many waters,\" and he fell down.",
+   "plain": "God's voice is big and strong like a rushing river. Jesus says, do not be afraid."
+  },
+  {
+   "day": 340,
+   "date": "2027-12-06",
+   "first": {
+    "ref": "Ezekiel 45–46",
+    "segments": [
+     [25,45,46]
+    ]
+   },
+   "second": {
+    "ref": "Luke 16:1–18",
+    "segments": [
+     [41,16,16,1,18]
+    ]
+   },
+   "link": "Ezekiel 45:10 commands \"just balances,\" honest measures of grain and oil. Jesus echoes this in Luke 16:6 and 16:10: a manager changes bills of oil, and \"he who is faithful in a very little is faithful also in much.\"",
+   "plain": "Be honest, even with small things. God sees it all."
+  },
+  {
+   "day": 341,
+   "date": "2027-12-07",
+   "first": {
+    "ref": "Ezekiel 47–48",
+    "segments": [
+     [25,47,48]
+    ]
+   },
+   "second": {
+    "ref": "John 7:25–53",
+    "segments": [
+     [42,7,7,25,53]
+    ]
+   },
+   "link": "Ezekiel 47:1 and 47:9 show water flowing from the temple, bringing life wherever it goes. Jesus echoes it in John 7:38: \"from within him will flow rivers of living water.\"",
+   "plain": "Jesus gives us life like fresh water, and it flows out to others."
+  },
+  {
+   "day": 342,
+   "date": "2027-12-08",
+   "first": {
+    "ref": "Daniel 1–2",
+    "segments": [
+     [26,1,2]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 2",
+    "segments": [
+     [45,2,2]
+    ]
+   },
+   "link": "Daniel 2:22 and 2:28 say God \"reveals the deep and secret things\" no wise man could. Paul echoes it in 1 Corinthians 2:7 and 2:10: the Spirit searches \"the deep things of God.\"",
+   "plain": "God knows secret things, and He shows them to His people."
+  },
+  {
+   "day": 343,
+   "date": "2027-12-09",
+   "first": {
+    "ref": "Daniel 3–4",
+    "segments": [
+     [26,3,4]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 13",
+    "segments": [
+     [65,13,13]
+    ]
+   },
+   "link": "Daniel 3:5 and 3:6 command all to worship a golden image or die. Revelation 13:15 echoes it: everyone who will not worship the image of the beast is to be killed.",
+   "plain": "Some will try to make us bow to fake gods. Stay true to the real God."
+  },
+  {
+   "day": 344,
+   "date": "2027-12-10",
+   "first": {
+    "ref": "Daniel 5–6",
+    "segments": [
+     [26,5,6]
+    ]
+   },
+   "second": {
+    "ref": "Acts 5:17–42",
+    "segments": [
+     [43,5,5,17,42]
+    ]
+   },
+   "link": "Daniel kept praying despite the law (Daniel 6:10), and God's angel shut the lions' mouths (6:22). In Acts 5:19 and 5:29 an angel frees the apostles, who say, \"We must obey God rather than men.\"",
+   "plain": "Obey God first. He can send help when you need it."
+  },
+  {
+   "day": 345,
+   "date": "2027-12-11",
+   "first": {
+    "ref": "Daniel 7–8",
+    "segments": [
+     [26,7,8]
+    ]
+   },
+   "second": {
+    "ref": "Mark 14:32–72",
+    "segments": [
+     [40,14,14,32,72]
+    ]
+   },
+   "link": "Daniel 7:13 sees \"one like a son of man\" coming \"with the clouds of the sky.\" At His trial in Mark 14:62 Jesus echoes those words, saying they will see the Son of Man \"coming with the clouds.\"",
+   "plain": "Jesus is the King Daniel saw. One day He will come back."
+  },
+  {
+   "day": 346,
+   "date": "2027-12-12",
+   "first": {
+    "ref": "Daniel 9–10",
+    "segments": [
+     [26,9,10]
+    ]
+   },
+   "second": {
+    "ref": "Mark 13:1–23",
+    "segments": [
+     [40,13,13,1,23]
+    ]
+   },
+   "link": "Daniel 9:27 speaks of abominations and \"one who makes desolate.\" In Mark 13:14 Jesus points back to it: \"the abomination of desolation, spoken of by Daniel the prophet.\"",
+   "plain": "Jesus said what Daniel warned about would come. Be watchful and ready."
+  },
+  {
+   "day": 347,
+   "date": "2027-12-13",
+   "first": {
+    "ref": "Daniel 11–12",
+    "segments": [
+     [26,11,12]
+    ]
+   },
+   "second": {
+    "ref": "John 5:19–47",
+    "segments": [
+     [42,5,5,19,47]
+    ]
+   },
+   "link": "Daniel 12:2 says those who sleep in the dust will awake, \"some to everlasting life.\" Jesus echoes it in John 5:28 and 5:29: all in the tombs will hear His voice and come out.",
+   "plain": "One day Jesus will call and the dead will wake up. He gives life."
+  },
+  {
+   "day": 348,
+   "date": "2027-12-14",
+   "first": {
+    "ref": "Hosea 1–5",
+    "segments": [
+     [27,1,5]
+    ]
+   },
+   "second": {
+    "ref": "Romans 9:19–33",
+    "segments": [
+     [44,9,9,19,33]
+    ]
+   },
+   "link": "Hosea 2:23 and 1:10 promise that those called \"not my people\" will be God's people. Paul quotes both in Romans 9:25 and 9:26.",
+   "plain": "God said, You were not my people, but now you are. He welcomes us in."
+  },
+  {
+   "day": 349,
+   "date": "2027-12-15",
+   "first": {
+    "ref": "Hosea 6–9",
+    "segments": [
+     [27,6,9]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 12:1–21",
+    "segments": [
+     [39,12,12,1,21]
+    ]
+   },
+   "link": "Hosea 6:6 says, \"I desire mercy, and not sacrifice.\" Jesus quotes it in Matthew 12:7 when His hungry disciples are judged for picking grain.",
+   "plain": "God cares more that we are kind than that we follow rules for show."
+  },
+  {
+   "day": 350,
+   "date": "2027-12-16",
+   "first": {
+    "ref": "Hosea 10–14",
+    "segments": [
+     [27,10,14]
+    ]
+   },
+   "second": {
+    "ref": "1 Corinthians 15:35–58",
+    "segments": [
+     [45,15,15,35,58]
+    ]
+   },
+   "link": "Hosea 13:14 promises redemption from death: \"Death, where are your plagues?\" Paul quotes it in 1 Corinthians 15:55: \"Death, where is your sting?\"",
+   "plain": "Because Jesus rose, death does not win. God is stronger."
+  },
+  {
+   "day": 351,
+   "date": "2027-12-17",
+   "first": {
+    "ref": "Joel 1–3",
+    "segments": [
+     [28,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Acts 2:1–21",
+    "segments": [
+     [43,2,2,1,21]
+    ]
+   },
+   "link": "Joel 2:28 promises, \"I will pour out my Spirit on all flesh.\" On the day of Pentecost Peter quotes it in Acts 2:16 and 2:17: \"this is what has been spoken through the prophet Joel.\"",
+   "plain": "God promised to give His Spirit to everyone. On that day He did."
+  },
+  {
+   "day": 352,
+   "date": "2027-12-18",
+   "first": {
+    "ref": "Amos 1–5",
+    "segments": [
+     [29,1,5]
+    ]
+   },
+   "second": {
+    "ref": "Acts 7:30–60",
+    "segments": [
+     [43,7,7,30,60]
+    ]
+   },
+   "link": "Amos 5:25 to 5:27 rebukes Israel for carrying idols in the wilderness. Stephen quotes it in Acts 7:42 and 7:43 to show how often the people turned away.",
+   "plain": "People kept turning from God. He wants our whole heart."
+  },
+  {
+   "day": 353,
+   "date": "2027-12-19",
+   "first": {
+    "ref": "Amos 6–9",
+    "segments": [
+     [29,6,9]
+    ]
+   },
+   "second": {
+    "ref": "Acts 15:1–21",
+    "segments": [
+     [43,15,15,1,21]
+    ]
+   },
+   "link": "Amos 9:11 and 9:12 promise God will rebuild David's fallen tent so the nations bear His name. James quotes it in Acts 15:16 and 15:17 to welcome the Gentiles.",
+   "plain": "God promised to bring all kinds of people into His family."
+  },
+  {
+   "day": 354,
+   "date": "2027-12-20",
+   "first": {
+    "ref": "Obadiah 1",
+    "segments": [
+     [30,1,1]
+    ]
+   },
+   "second": {
+    "ref": "Galatians 6",
+    "segments": [
+     [47,6,6]
+    ]
+   },
+   "link": "Obadiah 1:15 warns, \"As you have done, it will be done to you.\" Paul echoes it in Galatians 6:7: \"whatever a man sows, that he will also reap.\"",
+   "plain": "What we plant is what we grow. So plant kindness."
+  },
+  {
+   "day": 355,
+   "date": "2027-12-21",
+   "first": {
+    "ref": "Jonah 1–4",
+    "segments": [
+     [31,1,4]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 12:22–50",
+    "segments": [
+     [39,12,12,22,50]
+    ]
+   },
+   "link": "Jonah 1:17 puts Jonah in the fish three days and nights, and Nineveh repents (3:5). In Matthew 12:40 and 12:41 Jesus retells both and says \"someone greater than Jonah is here.\"",
+   "plain": "Jonah was in a fish three days. Jesus rose after three days."
+  },
+  {
+   "day": 356,
+   "date": "2027-12-22",
+   "first": {
+    "ref": "Micah 1–4",
+    "segments": [
+     [32,1,4]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 23:1–12",
+    "segments": [
+     [39,23,23,1,12]
+    ]
+   },
+   "link": "Micah 3:11 condemns leaders who teach for a price yet claim God is with them. Jesus echoes it in Matthew 23:3 and 23:5: leaders who \"say, and don't do\" and act to be seen.",
+   "plain": "Leaders should do what they say, and serve, not show off."
+  },
+  {
+   "day": 357,
+   "date": "2027-12-23",
+   "first": {
+    "ref": "Micah 5–7",
+    "segments": [
+     [32,5,7]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 10:26–42",
+    "segments": [
+     [39,10,10,26,42]
+    ]
+   },
+   "link": "Micah 7:6 warns that \"a man's enemies are the men of his own house.\" Jesus quotes it in Matthew 10:35 and 10:36 about the cost of following Him.",
+   "plain": "Following Jesus can be hard, even at home. Keep loving Him first."
+  },
+  {
+   "day": 358,
+   "date": "2027-12-24",
+   "first": {
+    "ref": "Nahum 1–3",
+    "segments": [
+     [33,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Romans 10",
+    "segments": [
+     [44,10,10]
+    ]
+   },
+   "link": "Nahum 1:15 praises \"the feet of him who brings good news, who publishes peace.\" Paul echoes those words in Romans 10:15: \"How beautiful are the feet of those who preach the Good News of peace.\"",
+   "plain": "People who share God's good news are a beautiful gift."
+  },
+  {
+   "day": 359,
+   "date": "2027-12-25",
+   "first": {
+    "ref": "Habakkuk 1–3",
+    "segments": [
+     [34,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Romans 1:1–17",
+    "segments": [
+     [44,1,1,1,17]
+    ]
+   },
+   "link": "Habakkuk 2:4 says, \"the righteous will live by his faith.\" Paul quotes it in Romans 1:17 as the heart of the good news.",
+   "plain": "We live by trusting God every day."
+  },
+  {
+   "day": 360,
+   "date": "2027-12-26",
+   "first": {
+    "ref": "Zephaniah 1–3",
+    "segments": [
+     [35,1,3]
+    ]
+   },
+   "second": {
+    "ref": "Luke 15:1–10",
+    "segments": [
+     [41,15,15,1,10]
+    ]
+   },
+   "link": "Zephaniah 3:17 and 3:19 say God will \"rejoice over you with joy\" and gather the lost. Jesus echoes it in Luke 15:4 to 15:7: the shepherd finds his lost sheep, and heaven rejoices.",
+   "plain": "God is so happy when a lost person comes home to Him."
+  },
+  {
+   "day": 361,
+   "date": "2027-12-27",
+   "first": {
+    "ref": "Haggai 1–2",
+    "segments": [
+     [36,1,2]
+    ]
+   },
+   "second": {
+    "ref": "Hebrews 12",
+    "segments": [
+     [57,12,12]
+    ]
+   },
+   "link": "Haggai 2:6 promises God will again \"shake the heavens, the earth.\" Hebrews 12:26 quotes it: \"Yet once more I will shake not only the earth, but also the heavens.\"",
+   "plain": "God will shake everything that can fall. His kingdom will stand."
+  },
+  {
+   "day": 362,
+   "date": "2027-12-28",
+   "first": {
+    "ref": "Zechariah 1–5",
+    "segments": [
+     [37,1,5]
+    ]
+   },
+   "second": {
+    "ref": "Revelation 11",
+    "segments": [
+     [65,11,11]
+    ]
+   },
+   "link": "Zechariah 4:3 and 4:14 show two olive trees, two anointed ones by \"the Lord of the whole earth.\" Revelation 11:4 echoes it: \"the two olive trees and the two lamp stands.\"",
+   "plain": "God has helpers who shine His light, even in hard times."
+  },
+  {
+   "day": 363,
+   "date": "2027-12-29",
+   "first": {
+    "ref": "Zechariah 6–9",
+    "segments": [
+     [37,6,9]
+    ]
+   },
+   "second": {
+    "ref": "John 12:1–19",
+    "segments": [
+     [42,12,12,1,19]
+    ]
+   },
+   "link": "Zechariah 9:9 says, \"Behold, your King comes to you... riding on a donkey.\" John 12:15 quotes it as Jesus rides a young donkey into Jerusalem.",
+   "plain": "Jesus came as a humble King, riding a little donkey."
+  },
+  {
+   "day": 364,
+   "date": "2027-12-30",
+   "first": {
+    "ref": "Zechariah 10–14",
+    "segments": [
+     [37,10,14]
+    ]
+   },
+   "second": {
+    "ref": "Matthew 26:1–35",
+    "segments": [
+     [39,26,26,1,35]
+    ]
+   },
+   "link": "Zechariah 13:7 says, \"Strike the shepherd, and the sheep will be scattered.\" Jesus quotes it in Matthew 26:31, and 26:15 echoes the thirty pieces of silver in Zechariah 11:12.",
+   "plain": "God knew ahead what would happen to Jesus. His friends ran, but He stayed."
+  },
+  {
+   "day": 365,
+   "date": "2027-12-31",
+   "first": {
+    "ref": "Malachi 1–4",
+    "segments": [
+     [38,1,4]
+    ]
+   },
+   "second": {
+    "ref": "Mark 1:1–20",
+    "segments": [
+     [40,1,1,1,20]
+    ]
+   },
+   "link": "Malachi 3:1 says, \"I send my messenger, and he will prepare the way.\" Mark 1:2 quotes it about John the Baptist, who gets people ready for Jesus.",
+   "plain": "God sent a helper first, to get people ready for Jesus."
+  }
+ ]
+}
