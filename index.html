@@ -68,6 +68,16 @@ header.top .sub{font-size:13px;color:#c9c4f2}
 .chap h4{font-family:Fraunces,Georgia,serif;font-size:19px;margin:16px 0 6px}
 .chap .sup{font-style:italic;color:var(--soft);font-size:.92em}
 .verses{font-size:var(--rs,18px);line-height:1.7}
+.verses .v{border-radius:4px;transition:background .2s}
+.verses .v.now{background:light-dark(#ffe9a8,#4a3f7a)}
+.eli{display:flex;gap:12px;align-items:center}
+.eli svg{width:64px;height:64px;flex:none}
+.eli .t{font-weight:800}
+.eliStep{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.eliStep summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.eliStep p{margin:6px 0}
+.eliRef{font-weight:700}
+.eliThink{border-left:3px solid #f2b134;padding-left:10px;font-weight:600}
 .verses sup{font-size:.62em;color:var(--gold-ink);font-weight:700;margin-right:3px}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
@@ -206,6 +216,7 @@ body.sabbath .prog{display:none}
     <button class="btn ghost small" id="sizeUp" aria-label="Bigger text">A+</button>
   </div>
   <div class="passage" id="passage"></div>
+  <div class="card" id="eliBox" style="margin-top:14px"></div>
   <button class="btn gold wide" id="markRead">Mark day as read</button>
   <div class="card" id="reflBox" style="margin-top:14px">
     <label class="label" for="refl" id="reflLabel">My reflection (optional)</label>
@@ -552,7 +563,7 @@ let cur=clampDay(todayNum()),cache={};
 let size=store.get('size',18);
 function setSize(){document.documentElement.style.setProperty('--rs',size+'px');store.set('size',size)}
 async function book(b){if(cache[b])return cache[b];const r=await fetch('bible/'+String(b+1).padStart(2,'0')+'.json');if(!r.ok)throw new Error('load');return cache[b]=await r.json()}
-function chapHTML(bk,c,v1,v2){const vs=bk.c[c-1]||[],a=v1||1,z=v2||vs.length;return '<div class="chap"><h4>'+esc(bk.n==='Psalms'?'Psalm':bk.n)+' '+c+(v1?':'+a+'–'+z:'')+'</h4>'+(bk.h[c]&&a===1?'<p class="sup">'+esc(bk.h[c])+'</p>':'')+'<div class="verses">'+vs.map((t,i)=>t&&i+1>=a&&i+1<=z?'<sup>'+(i+1)+'</sup>'+esc(t)+' ':'').join('')+'</div></div>'}
+function chapHTML(bk,c,v1,v2){const vs=bk.c[c-1]||[],a=v1||1,z=v2||vs.length;return '<div class="chap"><h4>'+esc(bk.n==='Psalms'?'Psalm':bk.n)+' '+c+(v1?':'+a+'–'+z:'')+'</h4>'+(bk.h[c]&&a===1?'<p class="sup">'+esc(bk.h[c])+'</p>':'')+'<div class="verses">'+vs.map((t,i)=>t&&i+1>=a&&i+1<=z?'<span class="v" data-say="'+esc(t)+'"><sup>'+(i+1)+'</sup>'+esc(t)+' </span>':'').join('')+'</div></div>'}
 async function showSegs(segs,title){
   const box=$('passage');box.innerHTML='<p class="note">Loading…</p>';
   try{let h='';for(const [b,c1,c2,v1,v2] of segs){const bk=await book(b);for(let c=c1;c<=c2;c++)h+=chapHTML(bk,c,v1,v2)}box.innerHTML=(title?'<h3>'+esc(title)+'</h3>':'')+h}
@@ -567,6 +578,51 @@ async function showPair(d){
       '<p class="label" style="margin-top:18px">Second reading · '+esc(refText(P[1]))+' (this one confirms the first)</p>'+B}
   catch(e){box.innerHTML='<div class="card"><p>The Bible text could not load just now. Check your connection and try again.</p><button class="btn small" id="retry">Try again</button></div>';$('retry').onclick=()=>showPair(d)}
 }
+
+// Read with Eli: Eli reads the day's paired chapters aloud with the phone's own voice and explains them with the 4 steps of Make Room.
+const eliCache={};
+async function eliMonth(m){if(eliCache[m])return eliCache[m];const r=await fetch('eli/'+String(m).padStart(2,'0')+'.json');if(!r.ok)throw new Error('eli');return eliCache[m]=await r.json()}
+const ELI_SVG='<svg viewBox="70 20 160 240" aria-hidden="true"><line x1="150" y1="50" x2="150" y2="74" stroke="#dfe8f2" stroke-width="5"/><path d="M150 50 C141 38 133 34 131 22 C146 24 155 36 150 50Z" fill="#7bc950"/><rect x="86" y="74" width="128" height="98" rx="30" fill="#3b82c4"/><rect x="101" y="90" width="98" height="66" rx="20" fill="#0f1c33"/><g fill="#5ee0ff"><rect x="120" y="104" width="16" height="20" rx="8"/><rect x="164" y="104" width="16" height="20" rx="8"/></g><path class="eliMouth" d="M138 138 Q150 146 162 138" stroke="#5ee0ff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="108" y="178" width="84" height="72" rx="20" fill="#3b82c4"/><circle cx="150" cy="210" r="15" fill="#f2b134"/></svg>';
+let eliTalking=false,eliDay=0;
+const canSpeak=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+function eliVoice(){const v=speechSynthesis.getVoices();return v.find(x=>/^en(-|_)US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+function eliStop(){eliTalking=false;if(canSpeak)speechSynthesis.cancel();document.querySelectorAll('#passage .v.now').forEach(x=>x.classList.remove('now'));const s=$('eliState');if(s)s.textContent='Ready'}
+const eliSaid=r=>String(r).replace(/:(\d+)-(\d+)/,', verses $1 to $2').replace(/:(\d+)/,', verse $1');
+function eliSay(text){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);const v=eliVoice();if(v)u.voice=v;u.rate=0.95;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+async function eliRead(){
+  eliStop();if(!canSpeak){$('eliState').textContent='This phone has no read-aloud voice.';return}
+  eliTalking=true;$('eliState').textContent='Reading';
+  const vs=[...document.querySelectorAll('#passage .v')];
+  for(const el of vs){if(!eliTalking)break;document.querySelectorAll('#passage .v.now').forEach(x=>x.classList.remove('now'));el.classList.add('now');el.scrollIntoView({block:'center',behavior:'smooth'});await eliSay(el.dataset.say)}
+  const done=eliTalking;eliStop();if(done)$('eliState').textContent='Done reading. Tap Hear Eli explain.';
+}
+function eliLines(n){const D=n.deconstruct;return [
+  "Here's what today's reading shows us.",
+  'Step 1, Deconstruct: the words, the people and the times.',
+  ...D.words.map(w=>eliSaid(w.ref)+'. The '+w.lang+' word '+w.word+'. '+w.meaning),
+  'Who first read it. '+D.audience,'What was happening. '+D.times,
+  'Step 2, Diagnose: what it shows about God and about us.',...n.diagnose.map(x=>eliSaid(x.ref)+'. '+x.text),n.diagnose_summary,
+  'Step 3, Develop: how the two readings confirm each other.',...n.develop.map(x=>eliSaid(x.ref)+'. '+x.text),n.develop_summary,
+  'Step 4, Deliver: live it out today. '+n.deliver,'Think about it. '+n.think]}
+async function eliExplain(n){eliStop();if(!canSpeak){$('eliState').textContent='This phone has no read-aloud voice.';return}eliTalking=true;$('eliState').textContent='Explaining';for(const t of eliLines(n)){if(!eliTalking)break;await eliSay(t)}eliStop()}
+function eliItems(a){return a.map(x=>'<p><span class="eliRef">'+esc(x.ref)+'</span> '+esc(x.text)+'</p>').join('')}
+async function renderEli(d){
+  eliStop();eliDay=d;const box=$('eliBox');
+  box.innerHTML='<div class="eli">'+ELI_SVG+'<div><div class="t">Read with Eli</div><div class="note" id="eliState">Loading Eli\'s notes…</div></div></div>';
+  let n;try{const m=dayDate(d).getMonth()+1;n=(await eliMonth(m)).find(x=>x.day===d)}catch(e){n=null}
+  if(eliDay!==d)return;
+  if(!n){$('eliState').textContent='Eli\'s notes could not load just now. Check your connection and try again.';return}
+  const D=n.deconstruct;
+  box.innerHTML='<div class="eli">'+ELI_SVG+'<div><div class="t">Read with Eli</div><div class="note" id="eliState">Ready</div></div></div>'+
+   '<div class="row" style="margin-top:10px"><button class="btn small" id="eliRead">Read with Eli</button><button class="btn small ghost" id="eliExplain">Hear Eli explain</button><button class="btn small ghost" id="eliStop">Stop</button></div>'+
+   '<p class="note">Eli explains today\'s two readings with the 4 steps of Make Room.</p>'+
+   '<details class="eliStep" open><summary>1. Deconstruct: the words, the people, the times</summary>'+D.words.map(w=>'<p><span class="eliRef">'+esc(w.ref)+'</span> <b>'+esc(w.word)+'</b> <span class="note">'+esc(w.lang)+'</span><br>'+esc(w.meaning)+'</p>').join('')+'<p><b>Who first read it.</b> '+esc(D.audience)+'</p><p><b>What was happening.</b> '+esc(D.times)+'</p></details>'+
+   '<details class="eliStep"><summary>2. Diagnose: what it shows about God and about us</summary>'+eliItems(n.diagnose)+'<p>'+esc(n.diagnose_summary)+'</p></details>'+
+   '<details class="eliStep"><summary>3. Develop: how the two readings confirm each other</summary>'+eliItems(n.develop)+'<p>'+esc(n.develop_summary)+'</p></details>'+
+   '<details class="eliStep"><summary>4. Deliver: live it out today</summary><p>'+esc(n.deliver)+'</p><p class="eliThink">'+esc(n.think)+'</p></details>'+
+   '<p class="note" style="margin-top:12px">Eli uses your phone\'s own voice, so it costs nothing. Once a month\'s notes have opened, Eli keeps working without internet, so a charged phone keeps reading if the power or Wi-Fi goes out.</p>';
+  $('eliRead').onclick=eliRead;$('eliExplain').onclick=()=>eliExplain(n);$('eliStop').onclick=eliStop;
+}
 function renderDay(scroll){
   if(!PAIRS){$('passage').innerHTML='<p class="note">'+(planFailed?'The reading plan could not load just now. Check your connection and open the app again.':'Loading the reading plan…')+'</p>';return}
   const read=new Set(store.get('read',[]));
@@ -577,7 +633,7 @@ function renderDay(scroll){
   const mr=$('markRead');mr.hidden=false;mr.textContent=read.has(cur)?'Read ✓  Tap to undo':'Mark day '+cur+' as read';mr.classList.toggle('ghost',read.has(cur));mr.classList.toggle('gold',!read.has(cur));
   $('prevDay').disabled=cur<=1;$('nextDay').disabled=cur>=365;
   $('reflBox').hidden=false;renderRefl();
-  showPair(cur);
+  showPair(cur);renderEli(cur);
   if(scroll)window.scrollTo(0,0);
 }
 $('prevDay').onclick=()=>{cur=clampDay(cur-1);renderDay(1)};
