@@ -497,8 +497,8 @@ const META={"books":[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36
 const VERSES={"Psalm 46:10": "“Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.”", "Matthew 6:6": "But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret, and your Father who sees in secret will reward you openly.", "3 John 1:2": "Beloved, I pray that you may prosper in all things and be healthy, even as your soul prospers.", "1 Corinthians 6:19": "Or don’t you know that your body is a temple of the Holy Spirit who is in you, whom you have from God? You are not your own,", "Matthew 11:28": "“Come to me, all you who labor and are heavily burdened, and I will give you rest.", "Ecclesiastes 3:1": "For everything there is a season, and a time for every purpose under heaven:", "Ephesians 4:32": "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.", "Hebrews 10:24": "Let’s consider how to provoke one another to love and good works,", "2 Corinthians 9:7": "Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver.", "Acts 20:35": "In all things I gave you an example, that so laboring you ought to help the weak, and to remember the words of the Lord Jesus, that he himself said, ‘It is more blessed to give than to receive.’”", "Joshua 1:9": "Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.”", "Micah 6:8": "He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?", "Proverbs 13:22": "A good man leaves an inheritance to his children’s children, but the wealth of the sinner is stored for the righteous.", "Psalm 145:4": "One generation will commend your works to another, and will declare your mighty acts.", "Exodus 20:8": "“Remember the Sabbath day, to keep it holy.", "Mark 2:27": "He said to them, “The Sabbath was made for man, not man for the Sabbath."};
 const BOOKS=META.books;
 // The paired 365-day plan lives in plan.json, the one source for the app and for Eli's read-along.
-let PAIRS=null,PLAN=null,planFailed=false;
-const planLoad=fetch('plan.json').then(r=>{if(!r.ok)throw new Error('plan');return r.json()}).then(j=>{PAIRS=j.days.map(x=>[x.first.segments,x.second.segments,x.link,x.plain]);PLAN=PAIRS.map(d=>d[0].concat(d[1]));if($('v-today').classList.contains('on'))renderToday();if(bibleShown)renderDay(0)}).catch(()=>{planFailed=true;if($('v-today').classList.contains('on'))renderToday();if(bibleShown)renderDay(0)});
+let PAIRS=null,PLAN=null,PLANREFS=null,planFailed=false;
+const planLoad=fetch('plan.json').then(r=>{if(!r.ok)throw new Error('plan');return r.json()}).then(j=>{PAIRS=j.days.map(x=>[x.first.segments,x.second.segments,x.link,x.plain]);PLANREFS=j.days.map(x=>[x.first.ref,x.second.ref]);PLAN=PAIRS.map(d=>d[0].concat(d[1]));if($('v-today').classList.contains('on'))renderToday();if(bibleShown)renderDay(0)}).catch(()=>{planFailed=true;if($('v-today').classList.contains('on'))renderToday();if(bibleShown)renderDay(0)});
 const YEAR=2027;
 const LENS=[['Bibliology','Genesis, Exodus, and the foundations of Scripture.'],['Theology Proper',"God's character, covenant, holiness, and faithfulness."],['Cosmology',"Creation, humanity, the fall, and God's created order."],['Christology','The promises, prophecies, and identity of the Messiah.'],['Christology and Soteriology','The life, death, and resurrection of Jesus.'],['Soteriology','Grace, faith, repentance, redemption, and transformed living.'],['Pneumatology','The Holy Spirit, spiritual gifts, and Christian character.'],['Ecclesiology','The early church, fellowship, worship, and discipleship.'],['Ecclesiology','Church leadership, service, unity, and spiritual maturity.'],['Eschatology','Prophecy, the kingdom, resurrection, and judgment.'],['Eschatology',"The hope of Christ's return and God's final restoration."],['Whole-Bible Review','Connecting the biblical story from Genesis to Revelation.']];
 const RHYTHM=['Presence','Wholeness','Balance','Connection','Generosity','Courage','Legacy','Presence and Wholeness','Balance and Connection','Generosity and Courage','Legacy','Renewal'];
@@ -649,13 +649,66 @@ function eliVoicePick(){const vs=eliVoices();if(!vs.length)return '';const cur=(
 document.addEventListener('change',e=>{if(e.target.matches('[data-elivoice]')){store.set('eliVoice',e.target.value);eliStop()}if(e.target.matches('[data-elipitch]')){store.set('eliPitch',+e.target.value);eliStop()}});
 if(canSpeak&&'onvoiceschanged' in speechSynthesis)speechSynthesis.onvoiceschanged=()=>document.querySelectorAll('[data-elivoicebox]').forEach(b=>b.innerHTML=eliVoicePick());
 // one Eli card: box = container, n = note, textBox = where the verse spans are, opts.title/opts.blurb/opts.step3/opts.before
+// Ask Eli: members ask about the reading. Eli answers from the day's study notes, which works offline and costs nothing.
+// Full answers to any question: set ELI_AI_URL to the ask-eli server function's address. Until then it stays off.
+const ELI_AI_URL='';
+function eliFacts(n){const D=n.deconstruct,f=[];
+  D.words.forEach(w=>f.push({k:'word',ref:w.ref,w:w.word,t:'The '+w.lang+' word '+w.word+'. '+w.meaning}));
+  f.push({k:'who',t:D.audience},{k:'times',t:D.times});
+  n.diagnose.forEach(x=>f.push({k:'god',ref:x.ref,t:x.text}));f.push({k:'god',t:n.diagnose_summary});
+  n.develop.forEach(x=>f.push({k:'link',ref:x.ref,t:x.text}));f.push({k:'link',t:n.develop_summary});
+  f.push({k:'live',t:n.deliver},{k:'live',t:n.think});return f.filter(x=>x.t)}
+const ELI_INTENTS=[
+  ['who',/\b(who (wrote|write)|wrote (it|this)|author|written (to|for|by)|first read|audience|who (is|was) (it|this) (for|to))/i,'Here is who wrote it and who first read it.'],
+  ['word',/\b(mean(s|ing)?|words?|hebrew|greek|aramaic|original|translat\w*|defin\w*)\b/i,'Here are the key words in the original language.'],
+  ['times',/\b(when|what was happening|histor\w*|cultur\w*|customs?|archa?eolog\w*|ancient|empire|setting|background|time period|back then|times?)\b/i,"Here's what was happening back then."],
+  ['link',/\b(jesus|christ|connect\w*|confirm\w*|rest of (the )?(bible|scripture)|new testament|old testament|fulfil\w*|prophec\w*|other (verses|scriptures?))\b/i,'Here is how the rest of Scripture connects to it.'],
+  ['live',/\b(apply|live|my life|practical|what should|how (can|do|should) (i|we)|obey|use (it|this))\b/i,"Here's how to live it out."],
+  ['god',/\b(god|lord|teach\w*|lessons?|learn|shows?|sin|problem|main (idea|point)|themes?|about)\b/i,'Here is what it shows about God and about us.']];
+const ELI_STOP=new Set('a an and are as at be but by can did do does for from had has have he her him his how i if in into is it its me my of on or our she so that the their them then there they this to was we were what when where which who why will with you your about does mean means tell please eli say said'.split(' '));
+const eliStem=w=>w.toLowerCase().replace(/[^a-z]/g,'').slice(0,6);
+function eliAnswerFromNotes(n,q){const f=eliFacts(n),Q=String(q);
+  // a verse number: "verse 27" or "1:27"
+  const vm=Q.match(/(\d+):(\d+)/)||Q.match(/\bverses? (\d+)/i);
+  if(vm){const v=vm[2]||vm[1],c=vm[2]?vm[1]:null;const hit=f.filter(x=>x.ref&&new RegExp((c?' '+c+':':':')+'(\\d+-)?'+v+'(\\b|-)').test(x.ref));if(hit.length)return{lead:'Here is what the notes say about that verse.',items:hit}}
+  const wd=f.filter(x=>x.w&&new RegExp('\\b'+x.w.replace(/[^a-z]/gi,'')+'\\b','i').test(Q));if(wd.length)return{lead:'Here is what that word means.',items:wd};
+  for(const [k,re,lead] of ELI_INTENTS)if(re.test(Q)){const items=f.filter(x=>x.k===k);if(items.length)return{lead,items:k==='god'||k==='link'?items.slice(-3):items}}
+  const qs=new Set(Q.split(/\s+/).map(eliStem).filter(w=>w.length>2&&!ELI_STOP.has(w)));
+  const sc=f.map(x=>({x,s:x.t.split(/\s+/).map(eliStem).filter(w=>qs.has(w)).length})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  if(sc.length)return{lead:'Here is the closest thing in today\'s notes.',items:sc.slice(0,2).map(o=>o.x)};
+  return null}
+// check every Bible reference in an answer against the Bible in the app
+async function eliCheckRefs(text){const out=[],re=/\b((?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?) (\d+):(\d+)(?:-(\d+))?/g;let m;
+  while((m=re.exec(text))){let nm=m[1];if(nm==='Psalm')nm='Psalms';if(nm==='Song of Songs')nm='Song of Solomon';const b=BOOKS.findIndex(x=>x[0]===nm);let ok=false;
+    if(b>=0){try{const bk=await book(b),ch=bk.c[+m[2]-1];ok=!!(ch&&ch[+m[3]-1]&&(!m[4]||ch[+m[4]-1]))}catch(e){ok=true}}
+    if(!ok)out.push(m[0])}return out}
+async function eliAskAI(q,n,refs){if(!ELI_AI_URL||!navigator.onLine)return null;
+  try{const r=await fetch(ELI_AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:String(q).slice(0,500),readings:refs||[],notes:n})});
+    if(!r.ok)return null;const j=await r.json();return j&&j.answer?String(j.answer):null}catch(e){return null}}
+function eliAskHTML(){return '<details class="eliStep" data-eliask><summary>Ask Eli a question</summary>'+
+  '<p class="note" style="margin-top:0">Ask about who wrote it, what was happening then, what a word means, how it connects to Jesus, or how to live it out.</p>'+
+  '<div class="row" style="flex-wrap:wrap;gap:6px">'+['Who wrote this?','What was happening then?','What do the key words mean?','How does this connect to Jesus?','How do I live this out?'].map(t=>'<button class="btn small ghost" data-eliq="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>'+
+  '<label class="label" style="margin-top:10px">Your question</label><textarea data-eliqtext maxlength="500" rows="2" placeholder="Type your question"></textarea>'+
+  '<div class="row" style="margin-top:8px"><button class="btn small" data-eliqgo>Ask Eli</button></div><div data-elians aria-live="polite"></div>'+
+  '<p class="note">'+(ELI_AI_URL?'Eli answers any question when you\'re online, and answers from today\'s study notes when you\'re not.':'Eli answers from today\'s study notes, so it works without internet and costs nothing.')+' Eli is a helper, not a pastor. Bring big questions to Bible study too.</p></details>'}
+function eliAskMount(box,n,refs){const w=box.querySelector('[data-eliask]');if(!w)return;const ta=w.querySelector('[data-eliqtext]'),out=w.querySelector('[data-elians]');
+  const ask=async q=>{q=String(q||'').trim();if(!q){toast('Type a question first');return}eliStop();out.innerHTML='<p class="note">Eli is thinking…</p>';
+    let lines=[],html='';const ai=await eliAskAI(q,n,refs);
+    if(ai){lines=ai.split(/\n+/).filter(Boolean);html=lines.map(l=>'<p>'+esc(l)+'</p>').join('');const bad=await eliCheckRefs(ai);if(bad.length)html+='<p class="note">Eli could not find '+esc(bad.join(', '))+' in the Bible here, so check that one.</p>'}
+    else{const a=eliAnswerFromNotes(n,q);if(!a){const m='I don\'t have an answer to that one in today\'s notes. Try asking it another way, or bring it to Bible study.';lines=[m];html='<p>'+esc(m)+'</p>'}
+      else{lines=[a.lead,...a.items.map(x=>(x.ref?eliSaid(x.ref)+'. ':'')+x.t)];html='<p><b>'+esc(a.lead)+'</b></p>'+a.items.map(x=>'<p>'+(x.ref?'<span class="eliRef">'+esc(x.ref)+'</span> ':'')+esc(x.t)+'</p>').join('')}}
+    out.innerHTML='<div class="card" style="margin:10px 0 0"><p class="label" style="margin-top:0">You asked: '+esc(q)+'</p>'+html+(canSpeak?'<div class="row"><button class="btn small ghost" data-elisayans>Hear it again</button><button class="btn small ghost" data-elistopans>Stop</button></div>':'')+'</div>';
+    const say=async()=>{if(!canSpeak)return;eliStop();const run=++eliRun;eliTalking=true;for(const t of lines){if(!(eliTalking&&run===eliRun))return;await eliSay(t)}if(eliTalking&&run===eliRun)eliStop()};
+    const b1=out.querySelector('[data-elisayans]'),b2=out.querySelector('[data-elistopans]');if(b1)b1.onclick=say;if(b2)b2.onclick=eliStop;say()};
+  w.querySelectorAll('[data-eliq]').forEach(b=>b.onclick=()=>{ta.value=b.dataset.eliq;ask(ta.value)});w.querySelector('[data-eliqgo]').onclick=()=>ask(ta.value)}
 function eliCard(box,n,textBox,opts){opts=opts||{};
   box.innerHTML='<div class="eli">'+ELI_SVG+'<div><div class="t">'+esc(opts.title||'Read with Eli')+'</div><div class="note" data-elistate>Ready</div></div></div>'+
    '<div class="row" style="margin-top:10px"><button class="btn small" data-eligo="read">Read with Eli</button><button class="btn small ghost" data-eligo="explain">Hear Eli explain</button><button class="btn small ghost" data-eligo="stop">Stop</button></div>'+
    '<p class="note">'+esc(opts.blurb||'Read with Eli reads it out loud, then explains it out loud with the 4 steps of Make Room. Hear Eli explain skips straight to the teaching.')+'</p>'+
-   eliStepsHTML(n,opts.step3)+'<div data-elivoicebox>'+eliVoicePick()+'</div>'+
+   eliStepsHTML(n,opts.step3)+eliAskHTML()+'<div data-elivoicebox>'+eliVoicePick()+'</div>'+
    '<p class="note" style="margin-top:12px">Eli uses your phone\'s own voice, so it costs nothing. Once these notes have opened, Eli keeps working without internet, so a charged phone keeps reading if the power or Wi-Fi goes out.</p>';
   box.querySelectorAll('[data-eligo]').forEach(b=>b.onclick=()=>{const m=b.dataset.eligo;if(m==='stop')eliStop();else eliGo(box,textBox,n,m,opts.before)});
+  eliAskMount(box,n,opts.refs);
 }
 function eliLoading(box,title){box.innerHTML='<div class="eli">'+ELI_SVG+'<div><div class="t">'+esc(title||'Read with Eli')+'</div><div class="note" data-elistate>Loading Eli\'s notes…</div></div></div>'}
 function eliFail(box){const s=box.querySelector('[data-elistate]');if(s)s.textContent='Eli\'s notes could not load just now. Check your connection and try again.'}
@@ -667,7 +720,7 @@ async function renderEli(d){
   eliStop();eliDay=d;const box=$('eliBox');eliLoading(box);
   let n;try{n=(await eliMonth(dayDate(d).getMonth()+1)).find(x=>x.day===d)}catch(e){n=null}
   if(eliDay!==d)return;if(!n){eliFail(box);return}
-  eliCard(box,n,$('passage'),{blurb:'Read with Eli reads both chapters out loud, then explains them out loud with the 4 steps of Make Room. Hear Eli explain skips straight to the teaching.',step3:'how the two readings confirm each other'});
+  eliCard(box,n,$('passage'),{blurb:'Read with Eli reads both chapters out loud, then explains them out loud with the 4 steps of Make Room. Hear Eli explain skips straight to the teaching.',step3:'how the two readings confirm each other',refs:(PLANREFS&&PLANREFS[d-1])||[]});
 }
 // Guard Your Gates and 1% better: today's reading, read and explained by Eli (one reading for each day of the week)
 async function renderEliWeek(kind){
@@ -677,7 +730,7 @@ async function renderEliWeek(kind){
   let n,P;try{const X=await eliExtras();n=X[kind].find(x=>x.day===w+1);P=X.plan[kind].find(x=>x.day===w+1)}catch(e){n=null}
   if(!n||!P){eliFail(box);return}
   const tb=document.createElement('div');let txt='';try{txt=await refsHTML(P.readings)}catch(e){}
-  eliCard(box,n,tb,{title:kind==='gates'?'Eli on today\'s gate':'Eli on growing 1% better',before:[(kind==='gates'?'Guard Your Gates. ':'One percent better. ')+P.title+'.']});
+  eliCard(box,n,tb,{title:kind==='gates'?'Eli on today\'s gate':'Eli on growing 1% better',before:[(kind==='gates'?'Guard Your Gates. ':'One percent better. ')+P.title+'.'],refs:P.readings});
   const head=document.createElement('div');head.innerHTML='<p class="label" style="margin-top:12px">'+esc(P.weekday)+' · '+esc(P.title)+'</p><p class="note" style="margin-top:0">'+esc(P.readings.join('; '))+'</p>';
   tb.className='verses';tb.innerHTML=txt||'<p class="note">The verses could not load just now.</p>';
   const det=document.createElement('details');det.className='eliStep';det.innerHTML='<summary>Today\'s verses</summary>';det.appendChild(tb);
@@ -705,7 +758,7 @@ async function renderWisdom(d){
   try{$('wisText').innerHTML=chapHTML(await book(19),d)}catch(e){$('wisText').innerHTML='<p class="note">Proverbs '+d+' could not load just now. Check your connection and try again.</p>'}
   let n;try{n=(await eliExtras()).proverbs.find(x=>x.day===d)}catch(e){n=null}
   if(wisDay!==d)return;if(!n){eliFail(box);return}
-  eliCard(box,n,$('wisText'),{title:'Read Proverbs with Eli',blurb:'Read with Eli reads the chapter out loud, then explains it out loud with the 4 steps of Make Room. Hear Eli explain skips straight to the teaching.'});
+  eliCard(box,n,$('wisText'),{title:'Read Proverbs with Eli',refs:['Proverbs '+d],blurb:'Read with Eli reads the chapter out loud, then explains it out loud with the 4 steps of Make Room. Hear Eli explain skips straight to the teaching.'});
   $('wisBottom').innerHTML=eliJournalHTML('wisdom.'+wisKey()+'.'+d,n.journal)+'<button class="btn gold wide" style="margin-top:12px" data-wdone="'+d+'">'+(done.has(d)?'Read ✓  Tap to undo':'I read Proverbs '+d)+'</button>';
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wday]');if(a){renderWisdom(+a.dataset.wday);return}
