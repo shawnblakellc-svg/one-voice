@@ -1,9 +1,10 @@
 // Ask Eli, full version: answers any question about the day's reading with Claude.
-// OFF until Pastor Shawn says yes. To turn on:
-//   1. Run supabase/ask-eli.sql once in the Supabase SQL editor (daily limit counter).
-//   2. supabase secrets set ANTHROPIC_API_KEY=... (optional: ELI_DAILY_LIMIT, ELI_MODEL, ELI_EFFORT)
-//   3. supabase functions deploy ask-eli --no-verify-jwt
-//   4. In index.html set ELI_AI_URL to https://<project>.supabase.co/functions/v1/ask-eli
+// Turned on at Pastor Shawn's request (Jan 1, 2027). Setup:
+//   1. supabase/ask-eli.sql (daily limit counter) — applied.
+//   2. Function deployed as ask-eli, JWT check off (it is public; the daily limit protects the cost).
+//   3. Pastor Shawn adds ANTHROPIC_API_KEY under Edge Functions > Secrets (optional: ELI_DAILY_LIMIT, ELI_MODEL, ELI_EFFORT).
+//   4. index.html ELI_AI_URL = https://qqxwloykepvuviytwtib.supabase.co/functions/v1/ask-eli
+//   Until the key is added, the function answers {answer:null, reason:"not_set_up"} and the app answers from the notes.
 import Anthropic from "npm:@anthropic-ai/sdk";
 
 const MODEL = Deno.env.get("ELI_MODEL") ?? "claude-opus-5-6";
@@ -52,6 +53,7 @@ Deno.serve(async (req) => {
   const readings = Array.isArray(body.readings) ? body.readings.map(String).slice(0, 6) : [];
   const notes = JSON.stringify(body.notes ?? {}).slice(0, 12000);
   if (!question) return json({ error: "no question" }, 400, h);
+  if (!Deno.env.get("ANTHROPIC_API_KEY")) return json({ answer: null, reason: "not_set_up" }, 503, h);
   if (!(await underLimit())) return json({ answer: null, reason: "limit" }, 429, h);
 
   const client = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") });

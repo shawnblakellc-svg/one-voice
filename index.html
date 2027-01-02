@@ -650,8 +650,8 @@ document.addEventListener('change',e=>{if(e.target.matches('[data-elivoice]')){s
 if(canSpeak&&'onvoiceschanged' in speechSynthesis)speechSynthesis.onvoiceschanged=()=>document.querySelectorAll('[data-elivoicebox]').forEach(b=>b.innerHTML=eliVoicePick());
 // one Eli card: box = container, n = note, textBox = where the verse spans are, opts.title/opts.blurb/opts.step3/opts.before
 // Ask Eli: members ask about the reading. Eli answers from the day's study notes, which works offline and costs nothing.
-// Full answers to any question: set ELI_AI_URL to the ask-eli server function's address. Until then it stays off.
-const ELI_AI_URL='';
+// Full answers to any question come from the ask-eli server function (supabase/functions/ask-eli). If it can't answer, Eli uses the notes.
+const ELI_AI_URL='https://qqxwloykepvuviytwtib.supabase.co/functions/v1/ask-eli';
 function eliFacts(n){const D=n.deconstruct,f=[];
   D.words.forEach(w=>f.push({k:'word',ref:w.ref,w:w.word,t:'The '+w.lang+' word '+w.word+'. '+w.meaning}));
   f.push({k:'who',t:D.audience},{k:'times',t:D.times});
@@ -690,7 +690,7 @@ function eliAskHTML(){return '<details class="eliStep" data-eliask><summary>Ask 
   '<div class="row" style="flex-wrap:wrap;gap:6px">'+['Who wrote this?','What was happening then?','What do the key words mean?','How does this connect to Jesus?','How do I live this out?'].map(t=>'<button class="btn small ghost" data-eliq="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>'+
   '<label class="label" style="margin-top:10px">Your question</label><textarea data-eliqtext maxlength="500" rows="2" placeholder="Type your question"></textarea>'+
   '<div class="row" style="margin-top:8px"><button class="btn small" data-eliqgo>Ask Eli</button></div><div data-elians aria-live="polite"></div>'+
-  '<p class="note">'+(ELI_AI_URL?'Eli answers any question when you\'re online, and answers from today\'s study notes when you\'re not.':'Eli answers from today\'s study notes, so it works without internet and costs nothing.')+' Eli is a helper, not a pastor. Bring big questions to Bible study too.</p></details>'}
+  '<p class="note">'+(ELI_AI_URL?'Online, Eli can answer any question about the reading. Without internet, he answers from today\'s study notes.':'Eli answers from today\'s study notes, so it works without internet and costs nothing.')+' Eli is a helper, not a pastor. Bring big questions to Bible study too.</p></details>'}
 function eliAskMount(box,n,refs){const w=box.querySelector('[data-eliask]');if(!w)return;const ta=w.querySelector('[data-eliqtext]'),out=w.querySelector('[data-elians]');
   const ask=async q=>{q=String(q||'').trim();if(!q){toast('Type a question first');return}eliStop();out.innerHTML='<p class="note">Eli is thinking…</p>';
     let lines=[],html='';const ai=await eliAskAI(q,n,refs);
