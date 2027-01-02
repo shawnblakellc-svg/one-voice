@@ -1,0 +1,7 @@
+-- Eli's weekday reminders (applied Jan 2, 2027 on the One Voice Supabase project).
+-- eli_reminder_settings (one row): enabled (false until Pastor Shawn says yes), from_email, from_name,
+--   the web push keys and the daily job's key. Those keys live only in the database, never in this repo.
+-- eli_reminder_subs: each member's sign-up (name, email + confirmed, push address), with RLS on and no public access.
+-- pg_cron job 'eli-weekday-reminders': '0 13 * * 1-5' (8 AM Eastern in winter) posts {"action":"send"} to the function.
+-- To turn on: update public.eli_reminder_settings set enabled = true, from_email = '<verified Brevo sender>' where id = 1;
+-- Email also needs the BREVO_API_KEY Edge Function secret.
