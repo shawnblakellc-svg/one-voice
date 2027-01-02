@@ -26,8 +26,10 @@ How to answer:
 - You are a helper, not a pastor. For personal crises, health, legal or money decisions, encourage them to talk with Pastor Shawn or a leader. If someone may be in danger or thinking of suicide, tell them to call or text 988 now.
 - No lists of more than 4 items, no headings, no markdown. Plain sentences, short paragraphs.`;
 
+// One Voice (GitHub Pages) and the Vineyard app (Lovable) share this server and its daily limit.
+const LOVABLE = /^https:\/\/[a-z0-9-]+\.(lovable\.app|lovableproject\.com)$/;
 function cors(origin: string | null) {
-  const ok = origin && ORIGINS.includes(origin) ? origin : ORIGINS[0];
+  const ok = origin && (ORIGINS.includes(origin) || LOVABLE.test(origin)) ? origin : ORIGINS[0];
   return { "Access-Control-Allow-Origin": ok, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin" };
 }
 const json = (body: unknown, status: number, h: Record<string, string>) =>
